@@ -1,0 +1,61 @@
+---
+/**
+ * Footer: the last screen of every page (FR-10). Row 1 the close (the main action and the name set
+ * large), row 2 the links and the legal row with the privacy statement link.
+ */
+import Arrow from './Arrow.astro';
+import { localizedPath, useTranslations, type Lang } from '../i18n/utils';
+
+interface Props { lang: Lang }
+const { lang } = Astro.props;
+const tr = useTranslations(lang);
+const name = tr('meta.siteName');
+const year = 2026;
+const GITHUB = 'https://github.com/Kasymking';
+---
+<footer class="footer closing footer--dark ground-inverse" aria-labelledby="close-h">
+  <div class="wrap">
+    <div class="closing__cta close--word">
+      <div class="section-head--split">
+        <div><h2 id="close-h">{tr('close.title')}</h2><p class="t-lead">{tr('close.lead')}</p></div>
+        <a class="btn btn--primary" href={localizedPath(lang, 'contact')}>{tr('close.cta')}<Arrow /></a>
+      </div>
+      <p class="close__word" aria-hidden="true">{name.split(' ')[0]}</p>
+    </div>
+    <div class="closing__links">
+      <div class="grid">
+        <div class="span-6 stack-4">
+          <a class="footer__mark" href={localizedPath(lang)}>{name}</a>
+          <p class="t-small muted">{tr('footer.lede')}</p>
+        </div>
+        <div class="span-2 footer__col">
+          <h3>{tr('footer.colSite')}</h3>
+          <ul>
+            <li><a href={localizedPath(lang, 'about')}>{tr('nav.about')}</a></li>
+            <li><a href={localizedPath(lang, 'portfolio')}>{tr('nav.portfolio')}</a></li>
+            <li><a href={localizedPath(lang, 'projects')}>{tr('nav.projects')}</a></li>
+          </ul>
+        </div>
+        <div class="span-2 footer__col">
+          <h3>{tr('footer.colMore')}</h3>
+          <ul>
+            <li><a href={localizedPath(lang, 'activities')}>{tr('nav.activities')}</a></li>
+            <li><a href={localizedPath(lang, 'plans')}>{tr('nav.plans')}</a></li>
+            <li><a href={localizedPath(lang, 'contact')}>{tr('nav.contact')}</a></li>
+          </ul>
+        </div>
+        <div class="span-2 footer__col">
+          <h3>{tr('footer.colElsewhere')}</h3>
+          <ul>
+            <li><a href={GITHUB} target="_blank" rel="noopener noreferrer">{tr('footer.github')}</a></li>
+            <li><a href={`${localizedPath(lang, 'contact')}#privacy`}>{tr('footer.privacy')}</a></li>
+          </ul>
+        </div>
+      </div>
+      <div class="footer__legal">
+        <span>&copy; {year} {name} &nbsp; <a href={`${localizedPath(lang, 'contact')}#privacy`}>{tr('footer.privacy')}</a></span>
+        <span class="t-small muted">{tr('footer.rights')}</span>
+      </div>
+    </div>
+  </div>
+</footer>

@@ -1,0 +1,46 @@
+---
+/**
+ * PhotoSlot: a place for one of the author's own photographs (docs/PHOTOS.md lists every slot).
+ * If the file exists in public/img/ at build time it is shown; until then a calm ground with a
+ * large letter stands in, so the page still looks finished. In `npm run dev` a yellow note names
+ * the file to add; the note never reaches the built site.
+ */
+import fs from 'node:fs';
+import path from 'node:path';
+
+interface Props {
+  /** file name inside public/img/, e.g. "profile.webp" */
+  file: string;
+  alt: string;
+  /** the letter or short word shown until the photo exists */
+  mark?: string;
+  /** CSS object-position of the subject */
+  position?: string;
+  priority?: boolean;
+  width?: number;
+  height?: number;
+}
+
+const { file, alt, mark = '', position = '50% 40%', priority = false, width = 1200, height = 1500 } = Astro.props;
+const exists = fs.existsSync(path.join(process.cwd(), 'public', 'img', file));
+const isDev = import.meta.env.DEV;
+---
+{exists ? (
+  <img
+    class="frame__img"
+    src={`/img/${file}`}
+    alt={alt}
+    width={width}
+    height={height}
+    style={`object-position:${position}`}
+    loading={priority ? 'eager' : 'lazy'}
+    fetchpriority={priority ? 'high' : undefined}
+    decoding="async"
+    data-source="client"
+  />
+) : (
+  <div class="slot" role="img" aria-label={alt} data-photo-slot={file}>
+    <span class="slot__mark" aria-hidden="true">{mark}</span>
+    {isDev && <span class="slot__note">public/img/{file}</span>}
+  </div>
+)}

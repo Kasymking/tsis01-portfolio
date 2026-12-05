@@ -1,0 +1,54 @@
+---
+/**
+ * PageHero: the first screen of every inner page (the kit's "statement" hero): a kicker,
+ * one h1, a lead, one button to the first section, and four facts docked at the foot.
+ */
+import Arrow from './Arrow.astro';
+import { useTranslations, type Lang } from '../i18n/utils';
+
+interface Props {
+  lang: Lang;
+  /** i18n prefix, e.g. "about" reads about.hero.* */
+  page: string;
+  /** id of the first section the button jumps to */
+  target: string;
+  /** a CSS ground from the kit (bg-horizon, bg-deep ...) */
+  ground?: string;
+  /** the page number shown large behind the words, e.g. "02" */
+  index?: string;
+  /** set false when the page has no facts row */
+  facts?: boolean;
+}
+const { lang, page, target, ground = 'bg-liquid', facts = true, index } = Astro.props;
+const tr = useTranslations(lang);
+const k = (s: string) => tr(`${page}.hero.${s}`);
+---
+<section class={`hero hero--statement ${ground}`} data-enter aria-labelledby="hero-h">
+  {index && <span class="hero__index" aria-hidden="true">{index}<small>/06</small></span>}
+  <div class="wrap"><div class="hero-text hero__in">
+    <div>
+      <p class="hero__kicker"><span class="dot" aria-hidden="true"></span>{k('kicker')}</p>
+      <h1 id="hero-h">{k('title')}</h1>
+      <p class="hero__lead">{k('lead')}</p>
+      <div class="btn-row"><a class="btn btn--primary" href={`#${target}`}>{k('cta')}<Arrow /></a></div>
+    </div>
+    {facts && (
+      <dl class="hero__facts">
+        {[1, 2, 3, 4].map((n) => (
+          <div><dt>{k(`f${n}`)}</dt><dd>{k(`f${n}v`)}</dd></div>
+        ))}
+      </dl>
+    )}
+  </div></div>
+</section>
+<style>
+  .hero__index {
+    position: absolute; right: max(var(--gut), (100% - 1280px) / 2); top: calc(var(--nav) + 32px); z-index: 0;
+    font: var(--display-weight) clamp(160px, 26vw, 400px)/.8 var(--font-display); letter-spacing: -0.07em;
+    color: transparent; -webkit-text-stroke: 1.5px color-mix(in oklab, var(--accent) 55%, transparent);
+    pointer-events: none; user-select: none;
+  }
+  .hero__index small { font-size: .18em; letter-spacing: 0; -webkit-text-stroke: 0; color: var(--muted); margin-left: .2em; font-family: var(--font-mono); }
+  @media (max-width: 1023px) { .hero__index { top: auto; bottom: 24px; font-size: 160px; opacity: .6; } }
+  @media (max-width: 639px) { .hero__index { display: none; } }
+</style>

@@ -1,0 +1,67 @@
+---
+/**
+ * Header: the fixed bar on every page (FR-10). Logo, five page words (one opens a panel),
+ * the language switcher and theme toggle (always visible), the main action, and the menu button
+ * that the kit's system.js turns into a full-screen sheet on a phone.
+ */
+import LangSwitcher from './LangSwitcher.astro';
+import ThemeToggle from './ThemeToggle.astro';
+import Arrow from './Arrow.astro';
+import { localizedPath, useTranslations, type Lang } from '../i18n/utils';
+
+interface Props { lang: Lang; slug: string }
+const { lang, slug } = Astro.props;
+const tr = useTranslations(lang);
+const name = tr('meta.siteName').split(' ')[0];
+const current = (s: string) => (slug === s ? 'page' : undefined);
+const words = [
+  { slug: 'portfolio', key: 'nav.portfolio' },
+  { slug: 'projects', key: 'nav.projects' },
+  { slug: 'activities', key: 'nav.activities' },
+  { slug: 'plans', key: 'nav.plans' },
+];
+---
+<header class="nav">
+  <div class="wrap nav__bar">
+    <a class="skip-link" href="#top">{tr('nav.skip')}</a>
+    <a class="nav__logo" href={localizedPath(lang)} translate="no"><span class="mark mark--initial" aria-hidden="true">{name.charAt(0)}</span><span class="nav__name">{name}</span></a>
+    <nav class="nav__links" aria-label={tr('nav.main')}>
+      <div class="nav__item">
+        <a class="nav__link" href={localizedPath(lang, 'about')} aria-current={current('about')}>{tr('nav.about')} <svg class="chev" viewBox="0 0 12 12" aria-hidden="true"><path d="M3 4.5l3 3 3-3" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
+        <div class="nav__menu">
+          <div class="wrap grid">
+            <div class="menu-col span-4">
+              <p class="t-label">{tr('nav.aboutGroup')}</p>
+              <a href={localizedPath(lang, 'about')}>{tr('nav.aboutItem')}<span>{tr('nav.aboutItemLine')}</span></a>
+              <a href={localizedPath(lang, 'portfolio')}>{tr('nav.portfolio')}<span>{tr('nav.portfolioItemLine')}</span></a>
+              <a href={localizedPath(lang, 'plans')}>{tr('nav.plans')}<span>{tr('nav.plansItemLine')}</span></a>
+            </div>
+            <a class="menu-card span-3 start-10" href={localizedPath(lang, 'about')}>
+              <div class="panel menu-panel" aria-hidden="true"><span class="menu-panel__route">Taraz → Almaty</span></div>
+              <span class="t-card">{tr('nav.aboutCardTitle')}</span>
+              <span class="t-small muted">{tr('nav.aboutCardLine')}</span>
+            </a>
+          </div>
+        </div>
+      </div>
+      {words.map((w) => (
+        <div class="nav__item"><a class="nav__link" href={localizedPath(lang, w.slug)} aria-current={current(w.slug)}>{tr(w.key)}</a></div>
+      ))}
+    </nav>
+    <div class="nav__tools">
+      <LangSwitcher lang={lang} />
+      <ThemeToggle label={tr('nav.themeLabel')} />
+    </div>
+    <div class="nav__actions">
+      <a class="btn btn--primary" href={localizedPath(lang, 'contact')} aria-current={current('contact')}>{tr('nav.contact')}<Arrow /></a>
+    </div>
+    <button class="nav__toggle" type="button" aria-expanded="false" aria-label={tr('nav.menu')}>
+      <svg width="18" height="18" viewBox="0 0 18 18" aria-hidden="true"><path d="M2 5h14M2 13h14" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg>
+    </button>
+  </div>
+</header>
+<style>
+  .menu-panel { display: grid; place-items: end start; padding: var(--s-4); background:
+    radial-gradient(120% 90% at 10% 0%, color-mix(in oklab, var(--accent) 40%, transparent), transparent 65%), var(--surface); }
+  .menu-panel__route { font: 500 var(--t-small)/1 var(--font-mono); color: var(--ink); }
+</style>

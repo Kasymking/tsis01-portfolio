@@ -1,0 +1,202 @@
+/* Global styles for the site.
+   Order on the page: the design-system kit (public/assets/*.css, plain files) first, then this file.
+   Tailwind 4 is loaded without its preflight reset, because system.css already resets the page;
+   its utilities carry the tw: prefix (tw:flex), so they never collide with the kit's class names
+   (.grid, .start-7, .container), and they sit in cascade layers below the kit's rules. */
+@import "tailwindcss/theme.css" layer(theme) prefix(tw);
+@import "tailwindcss/utilities.css" layer(utilities);
+/* the kit ships its own CSS in public/: Tailwind never scans it */
+@source not "../../public";
+
+/* Self-hosted variable fonts (SIL OFL 1.1). Both cover Cyrillic Extended, so the Kazakh letters
+   Ә Ғ Қ Ң Ө Ұ Ү Һ І render in the real face (NFR-08). */
+@import "@fontsource-variable/onest";
+@import "@fontsource-variable/jetbrains-mono";
+
+/* Tailwind design tokens mapped to the palette, so utilities such as text-muted or bg-surface
+   follow the active theme. */
+@theme inline {
+  --color-bg: var(--bg);
+  --color-surface: var(--surface);
+  --color-ink: var(--ink);
+  --color-muted: var(--muted);
+  --color-accent: var(--accent);
+}
+
+/* ---- palette (dealt: blue-black-cornflower) and type (dealt: onest, the first pairing with Kazakh letters) */
+:root {
+  --p-bg: #0a0d14; --p-surface: #131824; --p-ink: #e9edf3; --p-muted: #8891a1;
+  --p-accent: #5ab9fc; --p-accent-ink: #0a0d14; --p-action: #5ab9fc; --p-action-ink: #0a0d14;
+  --p-inv-bg: #e9edf3; --p-inv-surface: #d7dbe1; --p-inv-ink: #0a0d14; --p-inv-muted: #54575f;
+  --p-inv-accent: #0a0d14; --p-inv-accent-ink: #e9edf3; --p-inv-action: #0a0d14; --p-inv-action-ink: #e9edf3;
+  --font-display: "Onest Variable", "Onest", system-ui, sans-serif;
+  --font-text: "Onest Variable", "Onest", system-ui, sans-serif;
+  --font-mono: "JetBrains Mono Variable", "JetBrains Mono", ui-monospace, Menlo, Consolas, monospace;
+  --display-weight: 400;
+  --display-tracking: -0.035em;
+  --display-tracking-xl: -0.04em;
+  color-scheme: dark;
+}
+
+/* Light theme: the same hues turned over; the accent darkens to keep 4.5:1 on the pale ground. */
+:root[data-theme="light"] {
+  --p-bg: #f3f5f8; --p-surface: #e3e8ef; --p-ink: #0a0d14; --p-muted: #4f5664;
+  --p-accent: #0b63b0; --p-accent-ink: #ffffff; --p-action: #0b63b0; --p-action-ink: #ffffff;
+  --p-inv-bg: #0a0d14; --p-inv-surface: #131824; --p-inv-ink: #e9edf3; --p-inv-muted: #9aa3b2;
+  --p-inv-accent: #5ab9fc; --p-inv-accent-ink: #0a0d14; --p-inv-action: #5ab9fc; --p-inv-action-ink: #0a0d14;
+  color-scheme: light;
+}
+
+/* ---- page transitions between documents (DD-05): native, no library, off under reduced motion */
+@view-transition { navigation: auto; }
+::view-transition-old(root) { animation: vt-out 220ms cubic-bezier(.22,1,.36,1) both; }
+::view-transition-new(root) { animation: vt-in 320ms cubic-bezier(.22,1,.36,1) both; }
+@keyframes vt-out { to { opacity: 0; } }
+@keyframes vt-in { from { opacity: 0; } }
+@media (prefers-reduced-motion: reduce) {
+  @view-transition { navigation: none; }
+  ::view-transition-old(root), ::view-transition-new(root) { animation: none; }
+}
+
+/* ---- header tools: the language switcher and the theme toggle, visible at every width (FR-02, NFR-02) */
+.nav__tools { display: flex; align-items: center; gap: var(--s-1); flex: none; margin-left: var(--s-4); }
+.lang-switch { display: flex; align-items: center; gap: 2px; padding: 2px; border: 1px solid var(--line); border-radius: 999px; }
+.lang-switch a {
+  display: inline-grid; place-items: center; min-width: 44px; height: 36px; padding-inline: var(--s-2);
+  border-radius: 999px; font: 500 var(--t-label)/1 var(--font-mono); color: var(--muted); text-decoration: none;
+  transition: color var(--dur, 160ms) ease, background-color var(--dur, 160ms) ease;
+}
+.lang-switch a:hover { color: var(--ink); }
+.lang-switch a[aria-current="true"] { color: var(--accent); text-decoration: underline; text-decoration-thickness: 2px; text-underline-offset: 6px; }
+.theme-switch {
+  display: inline-grid; place-items: center; width: 44px; height: 44px; border: 1px solid var(--line); border-radius: 999px;
+  background: none; color: var(--ink); cursor: pointer;
+}
+.theme-switch svg { width: 18px; height: 18px; }
+.theme-switch .i-sun { display: none; }
+:root[data-theme="light"] .theme-switch .i-sun { display: block; }
+:root[data-theme="light"] .theme-switch .i-moon { display: none; }
+@media (max-width: 1279px) { .nav__tools { margin-left: var(--s-2); } }
+@media (max-width: 1023px) {
+  .nav__tools { margin-left: auto; }
+  .nav__tools + .nav__actions { margin-left: var(--s-2); }
+}
+@media (max-width: 639px) {
+  .lang-switch a { min-width: 40px; height: 40px; padding-inline: 4px; }
+  .nav:not(.is-open) .nav__actions { display: none; }
+  .nav__tools { gap: 4px; }
+  .nav.is-open .nav__tools { display: none; }
+}
+
+/* ---- the terminal line in the hero's float card: types once on load, rests under reduced motion */
+.whoami { font-family: var(--font-mono); }
+.whoami__out { display: inline-block; overflow: hidden; white-space: nowrap; vertical-align: bottom; }
+html.m-ready .whoami__out[data-typed] { animation: type-in 1.6s steps(var(--chars, 28), end) .5s both; }
+.whoami__caret { display: inline-block; width: .55em; height: 1.1em; margin-left: 2px; vertical-align: -0.15em; background: var(--accent); animation: caret 1s steps(1) 4 2.1s both; }
+@keyframes type-in { from { max-width: 0; } to { max-width: 100%; } }
+@keyframes caret { 50% { opacity: 0; } }
+@media (prefers-reduced-motion: reduce) {
+  html.m-ready .whoami__out[data-typed] { animation: none; }
+  .whoami__caret { animation: none; }
+}
+
+/* ---- a photograph slot the author fills later (docs/PHOTOS.md): a finished-looking ground until then */
+.slot {
+  position: absolute; inset: 0; display: grid; place-items: center; overflow: hidden;
+  background:
+    radial-gradient(120% 80% at 20% 10%, color-mix(in oklab, var(--accent) 34%, transparent), transparent 60%),
+    radial-gradient(90% 70% at 90% 100%, color-mix(in oklab, var(--accent) 18%, transparent), transparent 70%),
+    var(--surface);
+}
+.slot__mark { font: var(--display-weight) clamp(96px, 16vw, 220px)/1 var(--font-display); letter-spacing: -0.06em; color: color-mix(in oklab, var(--ink) 14%, transparent); user-select: none; }
+.slot__note { position: absolute; left: var(--s-4); bottom: var(--s-4); padding: 6px 10px; border-radius: 6px; font: 500 13px/1.3 var(--font-mono); background: #ffd54a; color: #111; }
+
+/* ---- the commit-log timeline on About */
+.gitlog { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: var(--s-6) var(--s-5); counter-reset: c; }
+.gitlog li { position: relative; padding-top: var(--s-6); border-top: 1px solid var(--line); }
+.gitlog li::before {
+  content: ""; position: absolute; top: -6px; left: 0; width: 11px; height: 11px; border-radius: 50%;
+  background: var(--bg); border: 2px solid var(--accent);
+}
+.gitlog li:last-child::before { background: var(--accent); box-shadow: 0 0 0 6px color-mix(in oklab, var(--accent) 22%, transparent); }
+.gitlog__hash { font: 500 var(--t-label)/1 var(--font-mono); color: var(--accent); }
+.gitlog__when { font: 500 var(--t-label)/1 var(--font-mono); color: var(--muted); margin-left: var(--s-2); }
+.gitlog h3 { margin-top: var(--s-3); font-size: var(--t-card); line-height: 1.3; }
+.gitlog p { margin-top: var(--s-2); color: var(--ink); max-width: 36ch; }
+@media (max-width: 1023px) { .gitlog { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+@media (max-width: 639px) { .gitlog { grid-template-columns: 1fr; gap: var(--s-5); } .gitlog li { padding-top: var(--s-4); } }
+
+/* ---- education facts as definition rows */
+.facts-card { padding: var(--s-7); border-radius: var(--r-lg); background: var(--surface); }
+.facts-card dl { margin: var(--s-5) 0 0; display: grid; gap: 0; }
+.facts-card dl > div { display: grid; grid-template-columns: 11rem 1fr; gap: var(--s-4); padding-block: var(--s-3); border-bottom: 1px solid var(--line); }
+.facts-card dt { color: var(--muted); font-size: var(--t-small); padding-top: 2px; }
+.facts-card dd { margin: 0; }
+.facts-card h3 { font-size: var(--t-h3); line-height: 1.15; }
+@media (max-width: 639px) { .facts-card { padding: var(--s-5); } .facts-card dl > div { grid-template-columns: 1fr; gap: 2px; } }
+
+/* ---- course rows (Learning Portfolio) */
+.courses { list-style: none; margin: 0; padding: 0; }
+.courses li { display: grid; grid-template-columns: 3rem minmax(0, 5fr) minmax(0, 7fr); gap: var(--s-5); padding-block: var(--s-6); border-bottom: 1px solid var(--line); }
+.courses li:first-child { border-top: 1px solid var(--line); }
+.courses__n { font: 500 var(--t-label)/1.9 var(--font-mono); color: var(--accent); }
+.courses h3 { font-size: var(--t-card); line-height: 1.3; }
+.courses p { color: var(--ink); }
+@media (max-width: 1023px) { .courses li { grid-template-columns: 2.5rem minmax(0, 1fr); } .courses p { grid-column: 2; } }
+
+/* ---- project cards and skill chips */
+.project__stack { font: 500 var(--t-label)/1.5 var(--font-mono); color: var(--muted); }
+.project__links { display: flex; flex-wrap: wrap; gap: var(--s-4); }
+.skillset { row-gap: var(--s-7); }
+.skillset__group { padding-top: var(--s-5); border-top: 1px solid var(--line); }
+.skillset__group h3 { font-size: var(--t-card); }
+.skillset__group p { margin-top: var(--s-2); color: var(--ink); }
+.chips { display: flex; flex-wrap: wrap; gap: var(--s-2); margin-top: var(--s-4); }
+.chip { display: inline-flex; align-items: center; gap: var(--s-2); height: 36px; padding-inline: 10px 12px; border: 1px solid var(--line); border-radius: 999px; font-size: var(--t-small); }
+.chip img { width: 18px; height: 18px; }
+@media (min-width: 640px) and (max-width: 1023px) { .skillset__group.span-4 { grid-column: auto / span 6; } }
+@media (max-width: 639px) { .skillset { row-gap: var(--s-4); } }
+
+/* ---- the giant title word on Activities */
+.bigword { font: var(--display-weight) clamp(120px, 24vw, 360px)/.8 var(--font-display); letter-spacing: -0.06em; color: var(--accent); }
+
+/* ---- the roadmap on Plans */
+.road { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: var(--s-5); }
+.road li { padding: var(--s-6); border-radius: var(--r-lg); background: var(--surface); display: grid; align-content: start; gap: var(--s-3); min-height: 320px; }
+.road__when { font: 500 var(--t-label)/1 var(--font-mono); color: var(--accent); }
+.road__n { font: var(--display-weight) 72px/1 var(--font-display); letter-spacing: -0.05em; color: color-mix(in oklab, var(--ink) 22%, transparent); }
+.road h3 { font-size: var(--t-h3); line-height: 1.15; }
+@media (max-width: 1023px) { .road { grid-template-columns: 1fr; } .road li { min-height: 0; } .road__n { font-size: 48px; } }
+
+
+/* ---- 404 page: one block per language, the script shows the visitor's */
+.nf-block[hidden] { display: none; }
+@media (max-width: 639px) {
+  .ly-float__title.whoami { font-size: 13px; }
+  .whoami__out { white-space: normal; }
+  html.m-ready .whoami__out[data-typed] { animation: none; }
+}
+
+/* the diagram sits on the lit (pale) panel: its words take the dark ink there */
+.panel[data-visual] { --ink: #0a0d14; --muted: #54575f; color: var(--ink); }
+
+/* the name set large in the close: room for Cyrillic and Kazakh capitals (Қ) above the cap line */
+.close__word { line-height: 1.02; padding-top: .04em; }
+
+/* the narrowest phones (320-379px): the mark alone stands for the name, so the tools and the menu button fit */
+@media (max-width: 379px) {
+  .nav__name { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+  .lang-switch a { min-width: 36px; }
+  .theme-switch { width: 40px; height: 40px; }
+}
+
+/* touch: no double-tap zoom delay on controls, a tap flash in the accent rather than the browser's grey */
+a, button, input, textarea, label { touch-action: manipulation; }
+html { -webkit-tap-highlight-color: color-mix(in oklab, var(--accent) 20%, transparent); }
+/* section anchors land below the sticky bar */
+main section[id] { scroll-margin-top: calc(var(--nav, 72px) + 8px); }
+
+/* the whoami card grows to its one typed line (the kit's 300px cut "Software Engineering" off), never past the photo */
+@media (min-width: 640px) {
+  .hero__media > .ly-float { width: max-content; max-width: calc(100% - 2 * var(--s-5)); }
+}

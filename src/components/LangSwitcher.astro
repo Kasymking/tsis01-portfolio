@@ -1,0 +1,23 @@
+---
+/**
+ * LangSwitcher (FR-02, FR-03): ҚАЗ / РУС / ENG. Each link opens the same page in the other
+ * language (/ru/projects/ -> /kk/projects/); src/scripts/site.ts remembers the choice.
+ * Plain links, so it works without JavaScript.
+ */
+import { languages, switchLangPath, htmlLang, t, type Lang } from '../i18n/utils';
+
+interface Props { lang: Lang }
+const { lang } = Astro.props;
+---
+<nav class="lang-switch" aria-label={t(lang, 'nav.langLabel')}>
+  {languages.map((l) => (
+    <a
+      href={switchLangPath(Astro.url, l)}
+      hreflang={htmlLang[l]}
+      lang={htmlLang[l]}
+      data-lang-link={l}
+      aria-current={l === lang ? 'true' : undefined}
+      aria-label={t(l, `lang.${l}Full`)}
+    >{t(l, `lang.${l}`)}</a>
+  ))}
+</nav>
