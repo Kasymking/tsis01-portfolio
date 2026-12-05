@@ -262,7 +262,7 @@
       "lead": "Kod dışında spor yapıyor ve video çekiyorum. Bir spor unvanı, üç hobi ve bir sertifika, hepsi aşağıda.",
       "cta": "Başarıyı gör",
       "f1": "Spor unvanı",
-      "f1v": "KMS, bilek güreşi",
+      "f1v": "Spor ustalığı adayı",
       "f2": "Takım sporu",
       "f2v": "Futbol",
       "f3": "Medya",
@@ -273,8 +273,8 @@
     "sport": {
       "title": "Bilek güreşinde spor ustalığı adayı.",
       "titleMuted": "9. sınıfta kazanıldı.",
-      "big": "KMS",
-      "text": "KMS (spor ustalığı adayı, Kazakçası ‘СШК’) ulusal bir spor unvanıdır. Bilek güreşinde 9. sınıftayken kazandım.",
+      "big": "Bilek güreşi",
+      "text": "Spor ustalığı adayı (KMS, Kazakçası ‘СШК’) ulusal bir spor unvanıdır. Bilek güreşinde 9. sınıftayken kazandım.",
       "photoAlt": "Kasymzhomart bir bilek güreşi yarışmasında"
     },
     "hobbies": {

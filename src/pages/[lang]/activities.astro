@@ -18,7 +18,7 @@ const hobbies = [
 ];
 ---
 <BaseLayout lang={lang} page="activities" slug="activities">
-  <PageHero lang={lang} page="activities" target="sport" ground="bg-halo" index="04" />
+  <PageHero lang={lang} page="activities" target="sport" />
 
   <section class="section" id="sport" aria-labelledby="sport-h">
     <div class="wrap">
@@ -32,7 +32,7 @@ const hobbies = [
         </div>
         <!-- PHOTO SLOT: public/img/armwrestling.webp (only if nobody else is in the frame or they agreed) -->
         <div class="frame frame--photo span-6 start-7 sport-photo">
-          <PhotoSlot file="armwrestling.webp" alt={tr('activities.sport.photoAlt')} mark={tr('activities.sport.big')} />
+          <PhotoSlot file="armwrestling.webp" alt={tr('activities.sport.photoAlt')} mark={tr('activities.sport.big').charAt(0)} />
         </div>
       </div>
     </div>
@@ -59,8 +59,9 @@ const hobbies = [
 
 <style>
   .sport-text { display: grid; align-content: space-between; gap: var(--s-6); min-height: 100%; min-width: 0; }
-  /* three letters at most (CMS / КМС / СШК / KMS): sized to stay inside its half, never under the photograph */
-  .sport-text .bigword { font-size: clamp(88px, 11vw, 190px); }
+  /* the sport's name (Armwrestling / Армрестлинг / Bilek güreşi): sized from its own half, so it never runs under the photograph */
+  .sport-text { container-type: inline-size; }
+  .sport-text .bigword { font-size: clamp(44px, 15cqi, 150px); line-height: .9; overflow-wrap: anywhere; }
   .sport-photo { position: relative; aspect-ratio: 4 / 3; border-radius: var(--r-lg); overflow: hidden; }
   .sport-photo :global(.slot__mark) { font-size: 160px; }
   #hobbies .tile__media :global(.slot__mark) { font-size: 96px; }

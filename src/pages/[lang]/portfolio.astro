@@ -15,7 +15,7 @@ const semesters = [
 ];
 ---
 <BaseLayout lang={lang} page="portfolio" slug="portfolio">
-  <PageHero lang={lang} page="portfolio" target="fall" ground="bg-halo" index="02" />
+  <PageHero lang={lang} page="portfolio" target="fall" />
 
   {semesters.map((s, si) => (
     <section class={`section ${si % 2 ? 'ground-surface' : ''}`} id={s.id} aria-labelledby={`${s.id}-h`}>

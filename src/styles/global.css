@@ -108,7 +108,7 @@ html.mo-js .whoami__out[data-typed] { animation: type-in .95s steps(var(--chars,
   position: absolute; inset: 0; display: grid; place-items: center; overflow: hidden;
   background: var(--surface);
 }
-.slot__mark { font: var(--display-weight) clamp(96px, 16vw, 220px)/1 var(--font-display); letter-spacing: -0.06em; color: color-mix(in oklab, var(--ink) 9%, transparent); user-select: none; }
+.slot__mark { font: var(--display-weight) clamp(96px, 16vw, 220px)/1 var(--font-display); letter-spacing: -0.06em; color: color-mix(in oklab, var(--ink) 9%, transparent); user-select: none; padding-inline: .08em; }
 .slot__note { position: absolute; left: var(--s-4); bottom: var(--s-4); padding: 6px 10px; border-radius: 6px; font: 500 13px/1.3 var(--font-mono); background: #ffd54a; color: #111; }
 
 /* ---- the commit-log timeline on About */

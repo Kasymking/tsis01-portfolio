@@ -116,7 +116,7 @@
       "e1Text": "Finished a web layout course and defended a final project: a website in HTML, CSS and JavaScript.",
       "e2When": "9th grade",
       "e2Title": "Candidate Master of Sport",
-      "e2Text": "Earned the CMS title in armwrestling.",
+      "e2Text": "Earned the title in armwrestling.",
       "e3When": "Lyceum",
       "e3Title": "Bilim-Innovation Lyceum, Taraz",
       "e3Text": "Profile subjects for the UNT: mathematics and computer science.",
@@ -262,7 +262,7 @@
       "lead": "Outside of code I do sport and make videos. One sports title, three hobbies and one certificate, all listed below.",
       "cta": "See the achievement",
       "f1": "Sport title",
-      "f1v": "CMS, armwrestling",
+      "f1v": "Candidate Master of Sport",
       "f2": "Team sport",
       "f2v": "Football",
       "f3": "Media",
@@ -273,8 +273,8 @@
     "sport": {
       "title": "Candidate Master of Sport in armwrestling.",
       "titleMuted": "Earned in 9th grade.",
-      "big": "CMS",
-      "text": "CMS (Candidate Master of Sport, in Kazakh ‘СШК’) is a national sports title. I earned it in armwrestling while in 9th grade.",
+      "big": "Armwrestling",
+      "text": "Candidate Master of Sport (CMS, in Kazakh ‘СШК’) is a national sports title. I earned it in armwrestling while in 9th grade.",
       "photoAlt": "Kasymzhomart at an armwrestling competition"
     },
     "hobbies": {

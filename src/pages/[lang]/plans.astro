@@ -11,7 +11,7 @@ const lang = Astro.params.lang as Lang;
 const tr = useTranslations(lang);
 ---
 <BaseLayout lang={lang} page="plans" slug="plans" moments={['word-highlight']}>
-  <PageHero lang={lang} page="plans" target="plan" ground="bg-liquid" index="05" />
+  <PageHero lang={lang} page="plans" target="plan" />
 
   <section class="section" id="plan" aria-labelledby="plan-h">
     <div class="wrap">
