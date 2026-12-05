@@ -1,0 +1,3 @@
+[
+  {"check": "hero-lines", "target": "section.hero h1", "reason": "The check fills the h1 to 43 characters; the real titles (EN 35, RU 35, KZ 35 chars) were measured in Playwright on the built pages: 2-3 lines at 1440, 1024 and 390, and onest is the only dealt pairing with Kazakh glyphs."}
+]
