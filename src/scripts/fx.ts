@@ -4,6 +4,7 @@
  * 1. Hover preview: over a list [data-hover-img] a picture follows the pointer on a WebGL quad that bends
  *    with the pointer's speed, inside a dotted frame, and wipes on a curve from one row's picture to the next.
  * 2. Dither develop: section photos appear as 1-bit dots that grow finer, then the photograph itself.
+ * 4. Neon trail: inside cards the pointer leaves a blue dot-matrix glow.
  * 3. Smooth wheel scrolling: the wheel sets a target and the page eases to it.
  * Nothing runs with reduced motion or data-motion="off"; without JavaScript every page reads as written.
  */
@@ -414,9 +415,85 @@ function smoothWheel() {
   }, { passive: true });
 }
 
+/* ------------------------------------------------------------------ 4. neon trail */
+/* Inside a card the pointer leaves a glowing trail on a dot matrix, in neon blue: each cell of a 7px grid
+   holds a glow that the pointer stamps along its path and that fades frame by frame. The canvas sits under
+   the card's own content (z-index -1 in the card's stacking context), so text stays on top. */
+function neonTrail(card: HTMLElement) {
+  const canvas = document.createElement('canvas');
+  canvas.className = 'neon-trail';
+  canvas.setAttribute('aria-hidden', 'true');
+  card.prepend(canvas);
+  card.classList.add('has-neon');
+  const ctx = canvas.getContext('2d')!;
+  const CELL = 8, RADIUS = 52, FADE = 0.95;
+  let cols = 0, rows = 0, glow = new Float32Array(0), W = 0, H = 0, dpr = 1;
+  let last: { x: number; y: number } | null = null, raf = 0, inside = false;
+  const size = () => {
+    W = card.clientWidth; H = card.clientHeight; dpr = Math.min(2, devicePixelRatio || 1);
+    canvas.width = Math.round(W * dpr); canvas.height = Math.round(H * dpr);
+    cols = Math.ceil(W / CELL); rows = Math.ceil(H / CELL);
+    glow = new Float32Array(cols * rows);
+  };
+  const stamp = (x: number, y: number) => {
+    const r = Math.ceil(RADIUS / CELL), cx = Math.floor(x / CELL), cy = Math.floor(y / CELL);
+    for (let j = cy - r; j <= cy + r; j++) for (let i = cx - r; i <= cx + r; i++) {
+      if (i < 0 || j < 0 || i >= cols || j >= rows) continue;
+      const d = Math.hypot((i + 0.5) * CELL - x, (j + 0.5) * CELL - y) / RADIUS;
+      if (d >= 1) continue;
+      const k = j * cols + i;
+      glow[k] = Math.min(1, glow[k] + (1 - d) * (1 - d) * 0.7);
+    }
+  };
+  // neon blue on the dark theme, a deeper blue on the light one so it still reads
+  const tint = () => (html.dataset.theme === 'light' ? ['2, 132, 199', '56, 189, 248'] : ['56, 189, 248', '200, 240, 255']);
+  const loop = () => {
+    const [base, core] = tint();
+    const cap = html.dataset.theme === 'light' ? 0.6 : 1;   // on the light ground the glow stays behind the words
+    ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+    ctx.clearRect(0, 0, W, H);
+    let alive = false;
+    for (let j = 0; j < rows; j++) for (let i = 0; i < cols; i++) {
+      const k = j * cols + i, g = glow[k];
+      if (g < 0.02) { glow[k] = 0; continue; }
+      alive = true;
+      // a dim square for every lit cell, a bright core that grows with the glow: the dot-matrix look
+      const s = (CELL - 1.5) * (0.45 + g * 0.55), o = (CELL - s) / 2;
+      ctx.fillStyle = `rgba(${base}, ${(Math.min(1, g * 1.1) * cap).toFixed(3)})`;
+      ctx.fillRect(i * CELL + o, j * CELL + o, s, s);
+      if (g > 0.45) {
+        ctx.fillStyle = `rgba(${core}, ${(Math.min(1, (g - 0.45) * 1.6) * cap).toFixed(3)})`;
+        ctx.fillRect(i * CELL + CELL / 2 - 1.5, j * CELL + CELL / 2 - 1.5, 3, 3);
+      }
+      glow[k] = g * FADE;
+    }
+    raf = alive || inside ? requestAnimationFrame(loop) : 0;
+  };
+  card.addEventListener('pointerenter', (e) => {
+    if (e.pointerType === 'touch') return;
+    if (canvas.width !== Math.round(card.clientWidth * dpr) || !cols) size();
+    inside = true; last = null;
+    if (!raf) raf = requestAnimationFrame(loop);
+  });
+  card.addEventListener('pointermove', (e) => {
+    if (e.pointerType === 'touch') return;
+    const r = card.getBoundingClientRect();
+    const p = { x: (e.clientX - r.left) * (W / r.width), y: (e.clientY - r.top) * (H / r.height) };
+    // stamp along the way, so a fast stroke leaves a solid trail and not a row of blobs
+    const steps = last ? Math.max(1, Math.ceil(Math.hypot(p.x - last.x, p.y - last.y) / (CELL * 1.5))) : 1;
+    for (let n = 1; n <= steps; n++) stamp(last ? last.x + ((p.x - last.x) * n) / steps : p.x, last ? last.y + ((p.y - last.y) * n) / steps : p.y);
+    last = p;
+  });
+  card.addEventListener('pointerleave', () => { inside = false; last = null; });
+  addEventListener('resize', () => { if (cols) size(); });
+}
+
 /* ------------------------------------------------------------------ start */
 if (!reduced()) {
   document.querySelectorAll<HTMLElement>('h1[data-px]').forEach(pixelTitle);
-  if (matchMedia('(hover: hover) and (pointer: fine)').matches) document.querySelectorAll<HTMLElement>('[data-hover-img]').forEach(hoverPreview);
+  if (matchMedia('(hover: hover) and (pointer: fine)').matches) {
+    document.querySelectorAll<HTMLElement>('[data-hover-img]').forEach(hoverPreview);
+    document.querySelectorAll<HTMLElement>('main :is(.card, .facts-card, .menu-card, .t-card)').forEach(neonTrail);
+  }
   if (!matchMedia('(pointer: coarse)').matches) smoothWheel();
 } else html.classList.remove('px-wait');
