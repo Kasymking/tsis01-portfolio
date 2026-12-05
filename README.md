@@ -1,6 +1,6 @@
 # Kasym Akhali: personal portfolio (TSIS #01)
 
-A trilingual (Kazakh, Russian, English) personal website for the course *Software Engineering*, TSIS #01
+A personal website in Kazakh, Russian, English and Turkish for the course *Software Engineering*, TSIS #01
 "Vibe-Coded Personal Website". Author: Akhali Kasymzhomart, KBTU.
 
 **Public URL:** https://24b031661.freedev.app *(replace with the real InfinityFree subdomain after deploy)*
@@ -12,7 +12,7 @@ A trilingual (Kazakh, Russian, English) personal website for the course *Softwar
 | Site generator | Astro 5, static output (`dist/`) |
 | Styles | Tailwind CSS 4 (prefixed `tw:` utilities) + design tokens in `src/styles/global.css` + the design kit in `public/assets/` |
 | Language | TypeScript (strict) |
-| i18n | Astro i18n routing, `/kk/`, `/ru/`, `/en/`, texts in `src/i18n/{kk,ru,en}.json` |
+| i18n | Astro i18n routing, `/kk/`, `/ru/`, `/en/`, `/tr/`, texts in `src/i18n/{kk,ru,en,tr}.json` |
 | Server code | one file, `public/contact.php` (PHP 8) |
 | Hosting | InfinityFree (Apache, HTTPS) |
 
@@ -23,7 +23,7 @@ npm install          # once
 npm run dev          # local dev server at http://localhost:4321 (photo slots show their file names here)
 npm run build        # static site into dist/
 npm run preview      # serve dist/ (no PHP: the form will not send)
-npm run check        # i18n check: same keys in kk/ru/en, no empty strings, no placeholders
+npm run check        # i18n check: same keys in kk/ru/en/tr, no empty strings, no placeholders
 npm run images       # docs/photos/* -> public/img/*.webp (resized, EXIF stripped)
 ```
 
@@ -46,7 +46,7 @@ The FTP password is kept only in a password manager: never in this repo, in `.en
 
 ```text
 src/
-  i18n/            kk.json ru.json en.json (identical keys, page.section.item), utils.ts
+  i18n/            kk.json ru.json en.json tr.json (identical keys, page.section.item), utils.ts
   layouts/         BaseLayout.astro: <html lang>, title, meta, canonical, hreflang, header, footer
   components/      Header, LangSwitcher, ThemeToggle, PageHero, PhotoSlot, Footer, Arrow
   pages/           index.astro (root redirect), 404.astro, [lang]/{index,about,portfolio,projects,activities,plans,contact}.astro
@@ -65,10 +65,10 @@ docs/              TZ.md, content.md, PHOTOS.md, TO-FILL.md, uml/*.puml, wirefra
 
 ## How the language switch works
 
-Every page is built three times, once per language, so the HTML already carries the right `<html lang>`, title,
+Every page is built four times, once per language, so the HTML already carries the right `<html lang>`, title,
 description and `hreflang` links. The switcher links to the same page under another prefix (`/en/projects/` ->
 `/kk/projects/`) and saves the choice in `localStorage`. The root `/` redirects to the saved language, else the
-browser's language, else English; without JavaScript it shows three links. See `docs/uml/language_switch.puml`.
+browser's language, else English; without JavaScript it shows four links. See `docs/uml/language_switch.puml`.
 
 ## Privacy
 
@@ -83,7 +83,7 @@ The privacy statement is on the Contact page (`/<lang>/contact/#privacy`).
 | [Astro](https://astro.build) | site generator | MIT |
 | [Tailwind CSS](https://tailwindcss.com) | utility CSS | MIT |
 | [Onest](https://fonts.google.com/specimen/Onest) via @fontsource-variable | body and display font (has Kazakh letters) | SIL OFL 1.1 |
-| [JetBrains Mono](https://www.jetbrains.com/lp/mono/) via @fontsource-variable | code and labels | SIL OFL 1.1 |
+| [IBM Plex Mono](https://github.com/IBM/plex) via @fontsource | code and labels (has Kazakh and Turkish letters) | SIL OFL 1.1 |
 | [gilbarbara/logos](https://github.com/gilbarbara/logos) | technology logos in `public/img/icons/` | CC0 1.0 (logos are trademarks of their owners) |
 | [Lucide](https://lucide.dev) | line icons (navigation cards, diagram) | ISC |
 | tasteskill design kit (`public/assets/`) | layout system, motion, grounds, diagram and terminal fragments | used under the skill's terms; files copied unchanged |

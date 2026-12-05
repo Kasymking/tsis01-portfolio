@@ -3,7 +3,7 @@
 const { chromium } = require('playwright');
 const BASE = process.env.TARGET_URL || 'http://127.0.0.1:8080';
 const SHOTS = process.env.PW_ARTIFACT_DIR || require('node:os').tmpdir();
-const langs = ['kk', 'ru', 'en'];
+const langs = ['kk', 'ru', 'en', 'tr'];
 const pages = ['', 'about/', 'portfolio/', 'projects/', 'activities/', 'plans/', 'contact/'];
 const results = [];
 const ok = (id, pass, note = '') => { results.push({ id, pass, note }); console.log(`${pass ? 'PASS' : 'FAIL'} ${id} ${note}`); };
@@ -23,7 +23,7 @@ const ok = (id, pass, note = '') => { results.push({ id, pass, note }); console.
         const r = await page.goto(`${BASE}/${l}/${p}`);
         const h1 = await page.locator('h1').count();
         const lang = await page.getAttribute('html', 'lang');
-        if (r.status() !== 200 || h1 !== 1 || lang !== { kk: 'kk', ru: 'ru', en: 'en' }[l]) bad.push(`${l}/${p} status=${r.status()} h1=${h1} lang=${lang}`);
+        if (r.status() !== 200 || h1 !== 1 || lang !== { kk: 'kk', ru: 'ru', en: 'en', tr: 'tr' }[l]) bad.push(`${l}/${p} status=${r.status()} h1=${h1} lang=${lang}`);
       }
       ok('TC-01 pages, h1, lang', bad.length === 0, bad.join('; '));
       ok('TC-02 no console errors', errors.length === 0, errors.slice(0, 5).join(' | '));

@@ -1,9 +1,9 @@
 ---
 /**
- * 404 (FR-10, TC-12): one page in all three languages. The script shows the block for the
+ * 404 (FR-10, TC-12): one page in all four languages. The script shows the block for the
  * language in the URL (/kk/..., /ru/..., /en/...), else the saved one, else English, and sets
- * <html lang>. An unknown prefix (/xx/) also lands here with links to KZ / RU / EN.
- * Without JavaScript all three blocks show.
+ * <html lang>. An unknown prefix (/xx/) also lands here with links to KZ / RU / EN / TR.
+ * Without JavaScript all four blocks show.
  */
 import '../styles/global.css';
 import Arrow from '../components/Arrow.astro';
@@ -53,7 +53,7 @@ const titles = Object.fromEntries(languages.map((l) => [l, t(l, 'notFound.title'
 </main>
 <script is:inline define:vars={{ titles }}>
   (function () {
-    var langs = ['kk', 'ru', 'en'];
+    var langs = ['kk', 'ru', 'en', 'tr'];
     var first = location.pathname.split('/')[1];
     var pick = langs.indexOf(first) >= 0 ? first : null;
     if (!pick) { try { pick = localStorage.getItem('lang'); } catch (e) {} }

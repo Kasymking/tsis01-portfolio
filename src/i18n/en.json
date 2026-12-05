@@ -28,9 +28,11 @@
     "kk": "ҚАЗ",
     "ru": "РУС",
     "en": "ENG",
+    "tr": "TÜR",
     "kkFull": "Қазақша",
     "ruFull": "Русский",
-    "enFull": "English"
+    "enFull": "English",
+    "trFull": "Türkçe"
   },
   "footer": {
     "lede": "Software Engineering student at KBTU in Almaty, heading toward backend development.",
@@ -48,7 +50,7 @@
   },
   "home": {
     "title": "Kasymzhomart Akhali: Software Engineering student at KBTU",
-    "description": "Personal site of Kasymzhomart Akhali, a 3rd-year Software Engineering student at KBTU in Almaty: courses, projects and plans in Kazakh, Russian and English.",
+    "description": "Personal site of Kasymzhomart Akhali, a 3rd-year Software Engineering student at KBTU in Almaty: courses, projects and plans in Kazakh, Russian, English and Turkish.",
     "hero": {
       "kicker": "3rd year at KBTU, Almaty",
       "title": "Kasymzhomart, Software Engineering student",
@@ -66,7 +68,7 @@
       "s1Label": "KBTU courses completed in 2025–2026",
       "s2": "4",
       "s2Label": "projects, from a school site to a team product",
-      "s3": "3",
+      "s3": "4",
       "s3Label": "languages this site is written in",
       "s4": "8",
       "s4Label": "grade: when I built my first website"
@@ -229,7 +231,7 @@
       "p3Stack": "PHP · JavaScript · XML/JSON · AJAX",
       "p3Alt": "Screenshot of the health-monitoring website",
       "p4Title": "This website",
-      "p4Text": "A trilingual Astro site built with Claude Code and deployed on InfinityFree, with a PHP contact form.",
+      "p4Text": "A four-language Astro site built with Claude Code and deployed on InfinityFree, with a PHP contact form.",
       "p4Stack": "Astro · Tailwind CSS · TypeScript · PHP",
       "p4Link": "Source on GitHub",
       "newTab": "opens in a new tab"

@@ -13,7 +13,7 @@ export default defineConfig({
   trailingSlash: 'always',
   build: { format: 'directory', inlineStylesheets: 'auto' },
   i18n: {
-    locales: ['kk', 'ru', 'en'],
+    locales: ['kk', 'ru', 'en', 'tr'],
     defaultLocale: 'en',
     routing: { prefixDefaultLocale: true, redirectToDefaultLocale: false },
   },

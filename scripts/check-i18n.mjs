@@ -1,7 +1,7 @@
 #!/usr/bin/env node
 /**
- * npm run check: verifies the three dictionaries (AC-07, TC-04, NFR-07).
- *   - kk.json, ru.json and en.json have exactly the same keys
+ * npm run check: verifies the four dictionaries (AC-07, TC-04, NFR-07).
+ *   - kk.json, ru.json, en.json and tr.json have exactly the same keys
  *   - no value is empty
  *   - no value still holds a TODO, "Lorem ipsum" or a [bracketed placeholder]
  *   - the Kazakh file really uses Kazakh letters (a sign it is not a copy of Russian)
@@ -12,7 +12,7 @@ import { fileURLToPath } from 'node:url';
 import path from 'node:path';
 
 const dir = path.join(path.dirname(fileURLToPath(import.meta.url)), '..', 'src', 'i18n');
-const langs = ['kk', 'ru', 'en'];
+const langs = ['kk', 'ru', 'en', 'tr'];
 
 function flatten(obj, prefix = '', out = {}) {
   for (const [key, value] of Object.entries(obj)) {
@@ -54,4 +54,4 @@ if (problems.length) {
   for (const p of problems) console.error(`  - ${p}`);
   process.exit(1);
 }
-console.log(`\n✓ ${allKeys.size} keys in kk, ru and en: same keys, none empty, no placeholders.`);
+console.log(`\n✓ ${allKeys.size} keys in ${langs.join(', ')}: same keys, none empty, no placeholders.`);

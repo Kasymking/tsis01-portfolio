@@ -23,18 +23,18 @@ Hosting: InfinityFree, only `dist/` is uploaded; no Node.js on the server.
 npm install
 npm run dev       # http://localhost:4321
 npm run build     # dist/
-npm run check     # i18n keys: identical in kk/ru/en, none empty, no placeholders; must pass before every commit
+npm run check     # i18n keys: identical in kk/ru/en/tr, none empty, no placeholders; must pass before every commit
 php -l public/contact.php
 ```
 
 ## Folder structure (TZ 8.4)
 
 ```text
-src/i18n/{kk,ru,en}.json, utils.ts       texts and helpers: t(), getLangFromUrl(), localizedPath(), switchLangPath()
+src/i18n/{kk,ru,en,tr}.json, utils.ts    texts and helpers: t(), getLangFromUrl(), localizedPath(), switchLangPath()
 src/layouts/BaseLayout.astro             <html lang>, title, meta, canonical, hreflang, header, footer
 src/components/                          Header, LangSwitcher, ThemeToggle, PageHero, PhotoSlot, Footer, Arrow
 src/pages/[lang]/                        index, about, portfolio, projects, activities, plans, contact
-src/pages/index.astro, 404.astro         root redirect, three-language 404
+src/pages/index.astro, 404.astro         root redirect, four-language 404
 src/styles/global.css                    Tailwind + design tokens
 public/contact.php, public/.htaccess     form handler, HTTPS / 404 / data protection
 docs/                                    TZ.md, content.md, uml/*.puml, wireframes/, screenshots/, ai-log/
@@ -44,7 +44,7 @@ docs/                                    TZ.md, content.md, uml/*.puml, wirefram
 
 - Small components, one job each; every page uses `BaseLayout`.
 - Semantic HTML: `header`, `nav`, `main`, `section`, `article`, `footer`; exactly one `h1` per page.
-- All visible text lives in `src/i18n/*.json`, keys `page.section.item` (e.g. `home.hero.title`); the three files keep identical keys.
+- All visible text lives in `src/i18n/*.json`, keys `page.section.item` (e.g. `home.hero.title`); the four files keep identical keys.
 - Styles: tokens and classes in `global.css` and the kit; Tailwind utilities use the `tw:` prefix. No inline styles except CSS custom properties.
 - JavaScript only for the switchers, animations and the form; with JS off every text is still visible.
 - No passwords, tokens or FTP data in code or Git history.

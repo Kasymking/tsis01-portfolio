@@ -21,7 +21,7 @@ const MIN_MESSAGE = 10;
 const MAX_MESSAGE = 2000;
 const RATE_WINDOW = 600;   // seconds
 const RATE_MAX = 3;        // messages per IP per window
-const LANGS = ['kk', 'ru', 'en'];
+const LANGS = ['kk', 'ru', 'en', 'tr'];
 
 $dataDir = __DIR__ . '/data';
 $csvFile = $dataDir . '/messages.csv';

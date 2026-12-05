@@ -8,10 +8,13 @@
 /* the kit ships its own CSS in public/: Tailwind never scans it */
 @source not "../../public";
 
-/* Self-hosted variable fonts (SIL OFL 1.1). Both cover Cyrillic Extended, so the Kazakh letters
-   Ә Ғ Қ Ң Ө Ұ Ү Һ І render in the real face (NFR-08). */
+/* Self-hosted fonts (SIL OFL 1.1). Both have every Kazakh letter (Ә Ғ Қ Ң Ө Ұ Ү Һ І) and every Turkish one
+   (Ç Ğ İ ı Ö Ş Ü), checked in the browser (NFR-08). JetBrains Mono was dropped: it has no Қ, which then
+   came from a system font. The mono stack falls back to Onest for the arrows Plex Mono lacks. */
 @import "@fontsource-variable/onest";
-@import "@fontsource-variable/jetbrains-mono";
+@import "@fontsource/ibm-plex-mono/400.css";
+@import "@fontsource/ibm-plex-mono/500.css";
+@import "@fontsource/ibm-plex-mono/600.css";
 
 /* Tailwind design tokens mapped to the palette, so utilities such as text-muted or bg-surface
    follow the active theme. */
@@ -31,7 +34,7 @@
   --p-inv-accent: #0a0d14; --p-inv-accent-ink: #e9edf3; --p-inv-action: #0a0d14; --p-inv-action-ink: #e9edf3;
   --font-display: "Onest Variable", "Onest", system-ui, sans-serif;
   --font-text: "Onest Variable", "Onest", system-ui, sans-serif;
-  --font-mono: "JetBrains Mono Variable", "JetBrains Mono", ui-monospace, Menlo, Consolas, monospace;
+  --font-mono: "IBM Plex Mono", "Onest Variable", ui-monospace, Menlo, Consolas, monospace;
   --display-weight: 400;
   --display-tracking: -0.035em;
   --display-tracking-xl: -0.04em;

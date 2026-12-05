@@ -1,7 +1,7 @@
 ---
 /**
  * BaseLayout: the one shell every page uses.
- * - <html lang>, translated <title>, meta description, Open Graph and hreflang for the three languages
+ * - <html lang>, translated <title>, meta description, Open Graph and hreflang for the four languages
  * - the design-system kit (public/assets) and the site's own global.css
  * - the shared Header and Footer; the page fills <main> through the default slot
  */
@@ -87,7 +87,7 @@ const ogImage = `${site}/share.jpg`;
 <!-- type: software (a student's personal site, built as the kit's software kind)
      deal: hero split, nav-mega, close-word, footer-dark, rhythm dark-band, buttons pill, mark initial, ground sand
      palette blue-black-cornflower (the deal's first; dark like an editor, a sky-blue accent close to the Kazakh flag's blue)
-     type onest + JetBrains Mono (the first dealt pairing with Cyrillic Extended for the Kazakh letters)
+     type onest + IBM Plex Mono (JetBrains Mono, the dealt mono, lacks the Kazakh Қ)
      moments: liquid-hover (Home hero photo), counter-rolls (Home figures); effect: silk-folds (Projects frame) -->
 <Header lang={lang} slug={slug} />
 <main id="top">

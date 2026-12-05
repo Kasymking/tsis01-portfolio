@@ -1,14 +1,15 @@
 import en from './en.json';
 import ru from './ru.json';
 import kk from './kk.json';
+import tr from './tr.json';
 
-export const languages = ['kk', 'ru', 'en'] as const;
+export const languages = ['kk', 'ru', 'en', 'tr'] as const;
 export type Lang = (typeof languages)[number];
 export const defaultLang: Lang = 'en';
 
-const dictionaries: Record<Lang, unknown> = { kk, ru, en };
+const dictionaries: Record<Lang, unknown> = { kk, ru, en, tr };
 
-/** Page slugs shared by all three languages ('' is Home). */
+/** Page slugs shared by all four languages ('' is Home). */
 export const pages = ['', 'about', 'portfolio', 'projects', 'activities', 'plans', 'contact'] as const;
 export type PageSlug = (typeof pages)[number];
 
@@ -51,4 +52,4 @@ export function switchLangPath(url: URL, target: Lang): string {
 }
 
 /** BCP 47 tags for <html lang> and hreflang. */
-export const htmlLang: Record<Lang, string> = { kk: 'kk', ru: 'ru', en: 'en' };
+export const htmlLang: Record<Lang, string> = { kk: 'kk', ru: 'ru', en: 'en', tr: 'tr' };
