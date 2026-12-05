@@ -1,0 +1,463 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>01_Report: Akhali Kasymzhomart, TSIS #01</title>
+<!-- Source of 01_Report.pdf. Render: open in Chrome → Print → Save as PDF, or with Playwright page.pdf(). -->
+<style>
+ @page { size: A4; margin: 16mm 14mm; }
+ body { font: 10.5pt/1.45 "Segoe UI", Arial, sans-serif; color: #111; max-width: 190mm; margin: 0 auto; }
+ h1 { font-size: 22pt; margin: 0 0 6px; } h2 { font-size: 15pt; border-bottom: 2px solid #222; padding-bottom: 3px; margin: 22px 0 8px; page-break-after: avoid; }
+ h3 { font-size: 11.5pt; margin: 14px 0 5px; page-break-after: avoid; }
+ .chapter { page-break-before: always; }
+ table { border-collapse: collapse; width: 100%; margin: 6px 0 10px; page-break-inside: auto; } tr { page-break-inside: avoid; }
+ td, th { border: 1px solid #b9b9b9; padding: 3px 6px; text-align: left; vertical-align: top; font-size: 9.2pt; } th { background: #ececec; }
+ code { font: 9pt Consolas, monospace; background: #f1f1f1; padding: 0 2px; }
+ pre { font: 8.4pt/1.3 Consolas, monospace; background: #f5f5f5; padding: 6px 8px; white-space: pre-wrap; page-break-inside: avoid; }
+ .pass { color: #13702b; font-weight: 600; } .part { color: #9a6200; font-weight: 600; } .todo { background: #fff4d6; }
+ img { max-width: 100%; border: 1px solid #ccc; } .shots { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; } .shots figure { margin: 0; } figcaption { font-size: 8.5pt; color: #555; }
+ .mob { display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 8px; } .mob img { max-height: 120mm; object-fit: cover; object-position: top; }
+ .cover { height: 250mm; display: flex; flex-direction: column; justify-content: center; }
+ .muted { color: #555; } ul { margin: 4px 0 8px; padding-left: 20px; }
+</style>
+</head>
+<body>
+
+<section class="cover">
+  <p class="muted">Software Engineering · Teacher-Supervised Individual Study #01</p>
+  <h1>Vibe-Coded Personal Website: Report</h1>
+  <p style="font-size:13pt">Akhali Kasymzhomart · Software Engineering, KBTU</p>
+  <table style="width:auto;margin-top:18px">
+    <tr><th>Public HTTPS URL</th><td>https://qsportfolio.freedev.app/</td></tr>
+    <tr><th>Repository</th><td>https://github.com/Kasymking/tsis01-portfolio</td></tr>
+    <tr><th>Final commit</th><td><code>f42136c353965560513cf6904a4347bb327585cf</code>, tag <code>v1.1</code></td></tr>
+    <tr><th>Launch date</th><td>6 December 2026</td></tr>
+    <tr><th>Languages</th><td>Kazakh, Russian, English (required) + Turkish (optional)</td></tr>
+    <tr><th>Stack</th><td>Astro 5, Tailwind CSS 4, TypeScript, one PHP file; InfinityFree hosting</td></tr>
+    <tr><th>AI tool / model</th><td>Claude Code (VS Code extension), Claude Opus 5.5 (<code>claude-opus-5-5</code>)</td></tr>
+    <tr><th>Package</th><td>01_Report.pdf · 02 repository link · 03_AI_Evidence.pdf · 04_Demo.txt</td></tr>
+  </table>
+  <h3>Contents</h3>
+  <p>1 Requirements baseline · 2 Agile plan and iterations · 3 Content, privacy and ethics · 4 Design and UML · 5 Implementation ·
+  6 Testing, security and traceability · 7 AI workflow and agentic review · 8 Deployment and launch evidence · 9 Reflection</p>
+</section>
+
+<!-- ============================================================ 1 -->
+<section class="chapter">
+<h2>1. Requirements baseline (T1)</h2>
+<p>The baseline was written before any code was generated (<code>docs/TZ.md</code>, sections 2–5). It was given to the AI agent as its context.</p>
+<p><b>Goal.</b> Publish an original, truthful, trilingual personal website that presents me as a KBTU Software Engineering student, built through a documented and traceable vibe-coding workflow.</p>
+<p><b>Target audience.</b> The course teacher and TAs, who assess the site and the evidence. Internship recruiters in Kazakhstan, who look for skills, projects and contacts. Classmates. Kazakh-, Russian- and English-speaking visitors on desktop and mobile.</p>
+<p><b>User goals.</b> Understand quickly who the author is, read in their own language, see education, skills and projects, and contact the author safely.</p>
+<p><b>In scope.</b> The Home, About &amp; Education, Learning Portfolio, Projects &amp; Skills, Activities &amp; Achievements, Future Plans and Contact &amp; Privacy pages. A language switcher on every page, a responsive layout, animations, and a contact form with validation and a privacy statement.</p>
+<p><b>Out of scope.</b> Authentication and private areas (optional, and skipped to reduce risk). A paid domain or hosting, a CMS, a database, comments and analytics trackers. Grades, documents, phone number, home address and personal IDs.</p>
+<p><b>Constraints.</b> The InfinityFree free plan (static files and PHP, ads and an anti-bot check, mail limits). Free tokens only. Individual work. Deadline 6 Dec 2026, 23:59.</p>
+
+<h3>Risks</h3>
+<table><tr><th>ID</th><th>Risk</th><th>Mitigation</th></tr>
+<tr><td>R-01</td><td>Short time before the deadline</td><td>Minimal viable scope first, enhancements after it worked</td></tr>
+<tr><td>R-02</td><td>The AI invents claims or leaves placeholder text</td><td>All facts come from <code>docs/content.md</code>; the agent rule "never invent facts"; manual review</td></tr>
+<tr><td>R-03</td><td>Poor Kazakh translation</td><td>Self-review; native-speaker check during the user test</td></tr>
+<tr><td>R-04</td><td>Hosting downtime or slow activation</td><td>Git and GitHub as the backup; release zip kept locally</td></tr>
+<tr><td>R-05</td><td>Oversharing personal data</td><td>Public/private/omitted classification (section 3)</td></tr>
+<tr><td>R-06</td><td>Site too similar to a classmate's</td><td>Own design, texts, photos and project screenshots; AI history kept as proof</td></tr></table>
+
+<h3>Functional requirements (10)</h3>
+<table><tr><th>ID</th><th>Requirement</th><th>Priority</th></tr>
+<tr><td>FR-01</td><td>The Home page shows the author's name, photo, a 2–3 sentence introduction and a visible language selector.</td><td>Must</td></tr>
+<tr><td>FR-02</td><td>A language switcher in the header of every page keeps the visitor on the same page after switching.</td><td>Must</td></tr>
+<tr><td>FR-03</td><td>The selected language is remembered (localStorage); the root URL redirects to it.</td><td>Should</td></tr>
+<tr><td>FR-04</td><td>The Education page presents KBTU, the major, the year of study and the previous high school.</td><td>Must</td></tr>
+<tr><td>FR-05</td><td>The Learning Portfolio lists completed subjects with short, accurate descriptions.</td><td>Must</td></tr>
+<tr><td>FR-06</td><td>The Projects page shows projects with descriptions, stack, and links only when safe to publish.</td><td>Must</td></tr>
+<tr><td>FR-07</td><td>The Activities page presents hobbies, achievements and extracurricular activities.</td><td>Must</td></tr>
+<tr><td>FR-08</td><td>The Future Plans page describes study and career plans.</td><td>Must</td></tr>
+<tr><td>FR-09</td><td>The Contact page offers a form (name, e-mail, message) with client- and server-side validation, localized messages, and professional links.</td><td>Must</td></tr>
+<tr><td>FR-10</td><td>Every page has navigation (collapsible on mobile), a footer with a privacy link, and a custom 404 page in every language.</td><td>Must</td></tr></table>
+
+<h3>Non-functional requirements (8)</h3>
+<table><tr><th>ID</th><th>Category</th><th>Requirement</th><th>How verified</th></tr>
+<tr><td>NFR-01</td><td>Responsiveness</td><td>No horizontal scroll from 320 to 1920 px</td><td>Viewport tests 320/390/768/1024/1440</td></tr>
+<tr><td>NFR-02</td><td>Usability</td><td>Every main page within 2 clicks of Home; language switch visible without scrolling</td><td>Manual test, user test</td></tr>
+<tr><td>NFR-03</td><td>Accessibility</td><td>WCAG 2.1 AA basics: alt text, contrast, keyboard, visible focus, correct <code>lang</code></td><td>Automated DOM checks, keyboard pass</td></tr>
+<tr><td>NFR-04</td><td>Privacy</td><td>No phone, address, grades, IDs or documents; personal e-mail not exposed</td><td>Content inventory review</td></tr>
+<tr><td>NFR-05</td><td>Security</td><td>HTTPS only; input validated and escaped server-side; no secrets in the repo</td><td>HTTPS check, XSS test, repo review</td></tr>
+<tr><td>NFR-06</td><td>Performance</td><td>Home under 3 s on simulated 4G; page weight under 1.5 MB; WebP images</td><td>Throttled load on the live URL</td></tr>
+<tr><td>NFR-07</td><td>Maintainability</td><td>Content in language files, shared header/footer, consistent naming, README + AGENTS.md</td><td>Agentic review</td></tr>
+<tr><td>NFR-08</td><td>Compatibility &amp; i18n</td><td>Current browsers; UTF-8; Kazakh letters Ә Ғ Қ Ң Ө Ұ Ү Һ І render correctly</td><td>Live-site check</td></tr></table>
+
+<h3>User stories and acceptance criteria (8 stories, 12 criteria)</h3>
+<table><tr><th>Story</th><th>Acceptance criteria (Given / When / Then)</th><th>Covers</th></tr>
+<tr><td>US-01 As a visitor, I want a short introduction on Home so that I quickly understand who the author is.</td><td>AC-01 Given I open the site URL, when Home loads, then I see the name, a short intro and the navigation above the fold.</td><td>FR-01</td></tr>
+<tr><td>US-02 As a Kazakh-speaking visitor, I want to switch the site to Kazakh so that I can read it in my language.</td><td>AC-02 Given I am on any page in English, when I click ҚАЗ, then the same page opens in Kazakh with <code>&lt;html lang="kk"&gt;</code> and translated title/meta.<br>AC-03 Given I chose Kazakh, when I open another page or return later, then Kazakh is still selected.</td><td>FR-02, FR-03</td></tr>
+<tr><td>US-03 As a recruiter, I want to see education and completed subjects so that I can evaluate the author's background.</td><td>AC-04 Given I open Education, when it loads, then KBTU, major, year and previous high school are shown.<br>AC-05 Given I open Learning Portfolio, when it loads, then each subject has a name and a 1–2 sentence description.</td><td>FR-04, FR-05</td></tr>
+<tr><td>US-04 As a recruiter, I want to see projects and skills so that I can judge practical experience.</td><td>AC-06 Given I open Projects, when it loads, then each project shows a title, description, stack and a safe public link that opens in a new tab.</td><td>FR-06</td></tr>
+<tr><td>US-05 As a classmate, I want to read about hobbies, achievements and plans so that I know the author better.</td><td>AC-07 Given I open Activities or Plans, when it loads, then the content is in the selected language with no untranslated text.</td><td>FR-07, FR-08</td></tr>
+<tr><td>US-06 As a visitor, I want to send a message through a form so that I can contact the author without seeing personal data.</td><td>AC-08 Given an empty field or an invalid e-mail, when I submit, then a localized error appears next to the field and nothing is sent.<br>AC-09 Given valid input, when I submit, then I see a localized success message.<br>AC-10 Given input with <code>&lt;script&gt;</code>, when it is saved, then it is escaped and never executed.</td><td>FR-09, NFR-05</td></tr>
+<tr><td>US-07 As a mobile user, I want a readable layout and a collapsible menu so that I can use the site on my phone.</td><td>AC-11 Given a 360 px screen, when I open any page, then there is no horizontal scroll and the menu opens with a button.</td><td>FR-10, NFR-01</td></tr>
+<tr><td>US-08 As a keyboard or screen-reader user, I want accessible navigation so that I can use the site without a mouse.</td><td>AC-12 Given I use only Tab/Enter, when I navigate, then every link and button is reachable with visible focus, and every image has alt text.</td><td>NFR-03</td></tr></table>
+</section>
+
+<!-- ============================================================ 2 -->
+<section class="chapter">
+<h2>2. Agile plan, backlog and iterations (T1)</h2>
+<table><tr><th>#</th><th>Backlog item</th><th>Linked</th><th>Priority</th><th>Iteration</th><th>Status / commit</th></tr>
+<tr><td>B-01</td><td>Page skeleton, shared header/footer, navigation</td><td>FR-10</td><td>Must</td><td>1</td><td>Done <code>7012fff</code></td></tr>
+<tr><td>B-02</td><td>Trilingual mechanism + language files</td><td>FR-02, FR-03</td><td>Must</td><td>1</td><td>Done <code>60fa56f</code>, <code>12bb8dd</code></td></tr>
+<tr><td>B-03</td><td>Home, Education, Portfolio content</td><td>FR-01, 04, 05</td><td>Must</td><td>1</td><td>Done <code>07d6a42</code>, <code>2fb3492</code></td></tr>
+<tr><td>B-04</td><td>Projects, Activities, Plans content</td><td>FR-06–08</td><td>Must</td><td>1</td><td>Done <code>07d6a42</code>, <code>a8b799d</code></td></tr>
+<tr><td>B-05</td><td>Responsive CSS + mobile menu</td><td>NFR-01</td><td>Must</td><td>1</td><td>Done; gaps fixed <code>6fd4166</code></td></tr>
+<tr><td>B-06</td><td>Deploy to InfinityFree (HTTPS)</td><td>T8</td><td>Must</td><td>1→2</td><td>Done <code>3a585fc</code> (moved to the end, see below)</td></tr>
+<tr><td>B-07</td><td>Contact form with validation</td><td>FR-09, NFR-05</td><td>Must</td><td>2</td><td>Done <code>d13249d</code>, hardened <code>5baa25b</code></td></tr>
+<tr><td>B-08</td><td>Accessibility pass</td><td>NFR-03</td><td>Must</td><td>2</td><td>Done (section 6)</td></tr>
+<tr><td>B-09</td><td>Image optimization, performance</td><td>NFR-06</td><td>Should</td><td>2</td><td>Done: WebP, 319 KB home page</td></tr>
+<tr><td>B-10</td><td>Custom 404, privacy statement</td><td>FR-10, NFR-04</td><td>Should</td><td>2</td><td>Done <code>07d6a42</code></td></tr>
+<tr><td>B-11</td><td>Agentic code review + fixes</td><td>T7</td><td>Must</td><td>2</td><td>Done <code>5baa25b</code>, <code>docs/review.md</code></td></tr>
+<tr><td>B-12</td><td>Animations respecting <code>prefers-reduced-motion</code></td><td>—</td><td>Could</td><td>2</td><td>Done <code>3b7f721</code>, <code>7d44a7b</code>, <code>773d061</code></td></tr>
+<tr><td>B-13</td><td>Extra language (Turkish)</td><td>—</td><td>Won't → Could</td><td>2</td><td>Done <code>f6d5532</code> (re-prioritised)</td></tr></table>
+
+<h3>Change log by checkpoint</h3>
+<p>The course asks for one submission by e-mail, so the five checkpoints were used as self-review stages. After each one I recorded what changed, below.</p>
+<table><tr><th>Checkpoint</th><th>What was shown</th><th>What changed after it</th></tr>
+<tr><td>#01 Requirements</td><td>Scope, public/private content, stories, AC, backlog (<code>docs/TZ.md</code>)</td><td>Authentication moved out of scope (no credit for a cosmetic login, extra risk). The personal e-mail was classified private, so contact goes through a form.</td></tr>
+<tr><td>#02 Design</td><td>Sitemap, wireframes, UML, i18n plan</td><td>Path-based i18n chosen over runtime JSON swapping (DD-02). One PHP endpoint instead of a third-party form service (DD-03).</td></tr>
+<tr><td>#03 Prototype (Iteration 1, 5 Dec)</td><td>First working version: 9 commits <code>41680df</code>…<code>9b431b6</code>, 14/14 tests</td><td>Full first name used, and CapCut, Java and Python added from my facts. My own profile photo added. The Kazakh glyph defect fixed (font change). <b>Turkish added</b>: B-13 moved from Won't to Could, because a 4th language was cheap with path-based i18n.</td></tr>
+<tr><td>#04 Quality (Iteration 2, 5–6 Dec)</td><td>Traceability, tests, defects, agentic review</td><td>Motion layer and project screenshots added. Pixel-title bug fixed properly after a failed first attempt. Telegram removed for privacy. Blank gaps on phones and tablets fixed. Review fixes <code>5baa25b</code>. Student ID removed from the public brief <code>bd0e5a3</code>.</td></tr>
+<tr><td>#05 Launch (6 Dec)</td><td>Public URL, evidence, reflection</td><td>Subdomain chosen without the student ID (DD-06). Deployed (<code>v1.0</code>), redeployed after the review (<code>v1.1</code>). Live form verified.</td></tr></table>
+</section>
+
+<!-- ============================================================ 3 -->
+<section class="chapter">
+<h2>3. Content, privacy and ethical review (T2)</h2>
+<h3>Content inventory</h3>
+<p>All texts live in <code>src/i18n/kk.json</code>, <code>ru.json</code>, <code>en.json</code> and <code>tr.json</code>: 330 keys, the same in every language. <code>npm run check</code> confirms that no key is missing, empty or a placeholder.</p>
+<table><tr><th>Item</th><th>Page</th><th>KZ</th><th>RU</th><th>EN</th><th>Source</th><th>Owner / licence</th></tr>
+<tr><td>Intro, about, plans texts</td><td>Home, About, Plans</td><td>✔</td><td>✔</td><td>✔</td><td>My facts (<code>docs/content.md</code>), AI-drafted wording, reviewed by me</td><td>Author</td></tr>
+<tr><td>Subject descriptions</td><td>Portfolio</td><td>✔</td><td>✔</td><td>✔</td><td>Author, from the KBTU course contents</td><td>Author</td></tr>
+<tr><td>Profile photo</td><td>Home</td><td colspan="3">—</td><td>Own photo</td><td>Author</td></tr>
+<tr><td>Project screenshots (Dium, health monitoring, STUDbudget, this site, school project)</td><td>Home, Projects</td><td colspan="3">—</td><td>Own screenshots; no personal data in them</td><td>Author</td></tr>
+<tr><td>Activity photos (armwrestling, football, filming, gaming)</td><td>Activities</td><td colspan="3">—</td><td>Wikimedia Commons stand-ins: Tino.morales (CC BY-SA 4.0), Speedrunz (CC BY 4.0), Jacek Halicki (CC BY-SA 4.0), Shixart1985 (CC BY 2.0)</td><td>Their authors; listed in <code>docs/PHOTOS.md</code></td></tr>
+<tr><td>Technology logos</td><td>Home</td><td colspan="3">—</td><td>gilbarbara/logos</td><td>CC0 1.0 (trademarks of their owners)</td></tr>
+<tr><td>Line icons</td><td>Home</td><td colspan="3">—</td><td>Lucide</td><td>ISC</td></tr>
+<tr><td>Fonts</td><td>All</td><td colspan="3">—</td><td>Onest, IBM Plex Mono (both cover Kazakh and Turkish letters)</td><td>SIL OFL 1.1</td></tr>
+<tr><td>UI strings, page titles, meta, validation messages</td><td>All</td><td>✔</td><td>✔</td><td>✔</td><td>Language files</td><td>Author</td></tr></table>
+
+<h3>Classification of personal details</h3>
+<table><tr><th>Detail</th><th>Class</th><th>Reason</th></tr>
+<tr><td>Name, university, major, year</td><td>Public</td><td>Required content</td></tr>
+<tr><td>Previous high school (name + city)</td><td>Public</td><td>Required content</td></tr>
+<tr><td>Hobbies, achievements, activities, plans</td><td>Public</td><td>Required content</td></tr>
+<tr><td>GitHub, LinkedIn</td><td>Public</td><td>Professional links</td></tr>
+<tr><td>Personal e-mail</td><td>Private</td><td>Replaced by the contact form</td></tr>
+<tr><td>Telegram</td><td>Omitted</td><td>My decision during Iteration 2 (<code>807be61</code>): a direct messenger handle is not needed</td></tr>
+<tr><td>Student ID</td><td>Omitted</td><td>Private identifier. Kept out of the subdomain (DD-06) and removed from the public brief (<code>bd0e5a3</code>)</td></tr>
+<tr><td>Phone, home address, birth date</td><td>Omitted</td><td>Not needed, privacy risk</td></tr>
+<tr><td>Grades, GPA, UNT score, documents</td><td>Omitted</td><td>Forbidden by the brief</td></tr>
+<tr><td>Photos of other people</td><td>Omitted unless they consent</td><td>Required by the brief. Team projects are shown by screenshots only, not team photos</td></tr></table>
+
+<h3>Privacy and ethical risk assessment</h3>
+<ul>
+<li><b>Oversharing:</b> handled by the classification above and a content review before each deploy. Telegram and the student ID were removed when I noticed them.</li>
+<li><b>Copyright:</b> own photos and screenshots, licensed icons and fonts. Every reused component is listed with its licence in the README. The stand-in activity photos are CC BY / CC BY-SA. Their authors are credited in <code>docs/PHOTOS.md</code> and here, and they are to be replaced by my own photos (section 9).</li>
+<li><b>False claims:</b> no invented achievements, certificates, skill percentages or job titles. The agent was told to use only <code>docs/content.md</code>. A team project (Dium) is described as a team project, and my part links to my own commits.</li>
+<li><b>Bias in generated text:</b> I reread the AI-drafted texts for self-praise, stereotypes and wrong facts about KBTU and Kazakhstan, and rewrote them where needed.</li>
+<li><b>Account security:</b> GitHub, InfinityFree and e-mail use their own passwords. No credentials are in the repository or in 04_Demo.txt. The AI agent never entered my passwords; I logged in myself.</li>
+</ul>
+<p><b>Contact method:</b> a contact form whose messages are stored server-side and never shown publicly, plus GitHub and LinkedIn links. A short privacy statement is on the Contact page and linked from every footer.</p>
+</section>
+
+<!-- ============================================================ 4 -->
+<section class="chapter">
+<h2>4. Software design and UML (T3)</h2>
+<h3>Sitemap</h3>
+<pre>/                       picks a language (saved → browser language → English) and redirects to /&lt;lang&gt;/
+/&lt;lang&gt;/                Home                      (&lt;lang&gt; = kk | ru | en | tr)
+/&lt;lang&gt;/about/          About &amp; Education (timeline: school → KBTU)
+/&lt;lang&gt;/portfolio/      Learning Portfolio (completed subjects)
+/&lt;lang&gt;/projects/       Projects &amp; Skills
+/&lt;lang&gt;/activities/     Activities &amp; Achievements
+/&lt;lang&gt;/plans/          Future Plans
+/&lt;lang&gt;/contact/        Contact &amp; Privacy (form)
+/404.html               error page in every language
+/contact.php            form endpoint (server)</pre>
+<h3>Low-fidelity wireframes (desktop and mobile)</h3>
+<p class="muted">Source: <code>docs/wireframes/wireframes.html</code> (rendered to <code>wireframes.png</code>).</p>
+<img src="../wireframes/wireframes.png" alt="Low-fidelity wireframes of the home page and an inner page on desktop, and the home and contact pages on mobile">
+
+<h3>Architecture</h3>
+<p>Astro 5 builds static HTML at build time, with one copy of every page per language. Pages are built from shared components (<code>BaseLayout</code>, <code>Header</code>, <code>LangSwitcher</code>, <code>PageHero</code>, <code>Footer</code>, <code>PhotoSlot</code>), and every text is read from the language JSON files with <code>t(lang, key)</code>. Tailwind CSS 4 and design tokens hold the presentation. Client-side TypeScript (<code>site.ts</code>, <code>fx.ts</code>) adds the theme toggle, the language memory, reveal and hover animations and the form logic. Every animation is switched off under <code>prefers-reduced-motion</code>. The only server code is <code>public/contact.php</code>. The output folder <code>dist/</code> is uploaded to <code>htdocs</code> on InfinityFree.</p>
+<p><b>Navigation:</b> a header menu on every page (collapsible on mobile), plus a section map on Home and the footer links. Every main page is one click from any page (NFR-02).</p>
+<p><b>Language switching:</b> the language is the first URL segment. Each page is generated once per language with the correct <code>&lt;html lang&gt;</code>, <code>&lt;title&gt;</code>, meta description and <code>hreflang</code>. The switcher links to the same page with another prefix (<code>/ru/projects/</code> → <code>/kk/projects/</code>), so it works without JavaScript. The choice is saved in <code>localStorage</code>, and <code>/</code> redirects to it.</p>
+<p><b>Storage:</b> texts in JSON files in the repository, with no database. Theme and language in <code>localStorage</code>. Form messages appended by <code>contact.php</code> to <code>data/messages.csv</code>. The <code>data/</code> folder is denied to browsers twice: by a root <code>.htaccess</code> rule and by <code>data/.htaccess</code>. It is never committed.</p>
+
+<h3>Design decisions and trade-offs</h3>
+<table><tr><th>ID</th><th>Decision</th><th>Alternatives</th><th>Trade-off</th></tr>
+<tr><td>DD-01</td><td>Astro static site generator</td><td>Hand-written HTML; React SPA</td><td>+ component reuse, static HTML, little JS. − needs a Node build step, and deploy means uploading <code>dist/</code>.</td></tr>
+<tr><td>DD-02</td><td>Path-based i18n (<code>/kk/ /ru/ /en/ /tr/</code>) generated at build time</td><td>Runtime text swapping from JSON; <code>?lang=</code></td><td>+ correct lang and meta per page, shareable links, works without JS. − 4× pages in the output (generated, no manual copies).</td></tr>
+<tr><td>DD-03</td><td>One PHP endpoint writing a CSV file</td><td>Formspree / Web3Forms; <code>mailto:</code>; MySQL</td><td>+ server-side validation, no third party stores visitor data, no database to secure. − not testable with <code>npm run dev</code>; messages are read from the File Manager, not e-mailed.</td></tr>
+<tr><td>DD-04</td><td>Tailwind CSS with own design tokens and an MIT design kit</td><td>Bootstrap; hand-written CSS</td><td>+ consistent spacing and colour, small CSS. − risk of a generic look, countered by my own palette, fonts and layout.</td></tr>
+<tr><td>DD-05</td><td>Own canvas/WebGL and CSS animations, plus native View Transitions</td><td>GSAP, Lenis, Framer Motion</td><td>+ no extra dependencies, easy to respect reduced motion. − more own code to maintain and debug (the pixel-title bug, section 6).</td></tr>
+<tr><td>DD-06</td><td>Subdomain <code>qsportfolio.freedev.app</code> without the student ID</td><td><code>&lt;studentID&gt;.freedev.app</code> (the brief's example)</td><td>+ no private identifier in a public URL (NFR-04). − the teacher cannot tell the student from the URL alone; my name is on every page.</td></tr></table>
+<p><b>Reuse and licences:</b> Astro (MIT), Tailwind CSS (MIT), the tasteskill design kit in <code>public/assets</code> (MIT-style), Onest and IBM Plex Mono (SIL OFL 1.1), Lucide (ISC), gilbarbara/logos (CC0). All are listed in the README. My own code is MIT (<code>LICENSE</code>), and texts and photos are all rights reserved.</p>
+
+<h3>UML (editable PlantUML in <code>docs/uml/</code>)</h3>
+<p><b>Sequence diagram: sending a message</b> (<code>contact_form.puml</code>)</p>
+<pre>@startuml contact_form
+actor Visitor
+participant "Contact page (JS)" as F
+participant "contact.php" as Api
+database "data/messages.csv" as Csv
+Visitor -> F : focus the form
+F -> Api : GET /contact.php?token=1
+Api --> F : {token} (bound to the PHP session)
+Visitor -> F : submit
+alt fields invalid in the browser
+  F --> Visitor : localized error next to the field, nothing sent
+else fields valid
+  F -> Api : POST name, email, message, csrf, lang, website(honeypot)
+  Api -> Api : same origin? CSRF? honeypot empty? under 3 per 10 min? field rules?
+  alt every check passes
+    Api -> Api : htmlspecialchars + neutralise = + - @
+    Api -> Csv : append one row (flock)
+    Api --> F : 200 {ok:true}
+    F --> Visitor : localized success message
+  else a check fails
+    Api --> F : 403 / 422 / 429
+    F --> Visitor : localized error, text kept
+  end
+end
+@enduml</pre>
+<p><b>Sequence diagram: switching the language</b> (<code>language_switch.puml</code>) and <b>component diagram</b> (<code>components.puml</code>)</p>
+<pre>@startuml language_switch
+actor Visitor
+participant "Browser" as B
+participant "LangSwitcher (JS)" as LS
+participant "InfinityFree (static files)" as Host
+Visitor -> B : open /en/projects/
+B -> Host : GET /en/projects/
+Host --> B : prebuilt HTML (lang="en")
+Visitor -> LS : click "ҚАЗ"
+LS -> B : localStorage.lang = "kk"
+LS -> B : navigate to /kk/projects/
+B -> Host : GET /kk/projects/
+Host --> B : prebuilt HTML (lang="kk")
+B --> Visitor : same page in Kazakh (view transition)
+@enduml
+
+@startuml components
+node "Build time (Astro)" {
+  [pages/[lang]/*.astro] as Pages
+  [BaseLayout] as Layout
+  [UI components] as UI
+  [i18n utils] as I18n
+  [kk/ru/en/tr.json] as Dict
+  Pages --> Layout
+  Pages --> UI
+  Layout --> I18n
+  UI --> I18n
+  I18n --> Dict
+}
+node "InfinityFree (htdocs)" {
+  [Static HTML/CSS/JS /kk /ru /en /tr] as Static
+  [contact.php] as Api
+  database "data/messages.csv" as Store
+  Api --> Store : append validated message
+}
+actor Visitor
+Pages ..> Static : npm run build → dist/
+Visitor --> Static : HTTPS GET
+Visitor --> Api : HTTPS POST (form)
+@enduml</pre>
+</section>
+
+<!-- ============================================================ 5 -->
+<section class="chapter">
+<h2>5. Vibe-coded implementation (T4)</h2>
+<p><b>Tool:</b> Claude Code (VS Code extension), model Claude Opus 5.5, on 5–6 December 2026. No paid subscription was bought for this task.</p>
+<p><b>Exact initial prompt</b> (written in Russian; the brief <code>docs/TZ.md</code> was in the workspace as context):</p>
+<pre>мне нужно вебсайт вот тз
+используй все скиллы которых скачал из гитхаба
+сайт должен быть очень необычным
+оставь место для моих фотографий, тексты которые требует мои данные и тд, я потом дополню их</pre>
+<p class="muted">Translation: "I need a website, here is the brief. Use all the skills downloaded from GitHub. The site should be very unusual. Leave room for my photos and for the texts that need my data; I will fill them in later."</p>
+<p><b>First usable output:</b> 9 commits <code>41680df</code>…<code>9b431b6</code>. They contain the Astro project with i18n routing, the kk/ru/en dictionaries with a key-parity check, the layout, header, switcher, theme toggle and footer, all 7 pages and the 404 page, <code>contact.php</code> with CSRF, honeypot, rate limit and escaping, the e2e tests, the UML, the README and AGENTS.md. The full exchange is in 03_AI_Evidence.pdf, exchange 1.</p>
+<p><b>Repository:</b> https://github.com/Kasymking/tsis01-portfolio, 33 commits, tags <code>v1.0</code> and <code>v1.1</code>.</p>
+<ul>
+<li><b>Instruction files:</b> <code>README.md</code> covers the stack, commands, deploy, structure, the language switch, privacy, licences and AI use. <code>AGENTS.md</code> (with <code>CLAUDE.md</code> pointing to it) covers the scope, stack, commands, folder structure, code conventions and the acceptance criteria AC-01..AC-12.</li>
+<li><b>Semantic HTML:</b> one <code>h1</code> per page, landmarks (<code>header</code>, <code>nav</code>, <code>main</code>, <code>footer</code>), labelled form fields, and a skip link.</li>
+<li><b>Content separate from presentation:</b> every visible string is in the language files. Components hold only markup and styles.</li>
+<li><b>Clean-up of generated code:</b>
+  <ul>
+  <li>no Lorem ipsum, TODO or invented facts in the pages, checked by <code>npm run check</code> and by reading;</li>
+  <li>no secrets in the repository: the FTP password stays in my password manager, and <code>data/</code> and <code>.env</code> are git-ignored;</li>
+  <li>unused code removed after the review (A1 in section 7);</li>
+  <li>the smooth-scroll package <code>lenis</code> was not added: a small own function in <code>fx.ts</code> replaced it, so there is one dependency fewer.</li>
+  </ul></li>
+</ul>
+</section>
+
+<!-- ============================================================ 6 -->
+<section class="chapter">
+<h2>6. Testing, security and quality (T6)</h2>
+<h3>Automated checks</h3>
+<ul>
+<li><code>npm run check</code>: 330 keys in kk, ru, en and tr, the same keys, none empty, no placeholders.</li>
+<li><code>npm run build</code>: 30 pages without errors. <code>php -l public/contact.php</code>: no syntax errors.</li>
+<li><code>tests/e2e.cjs</code> (Playwright against <code>dist/</code> served with PHP 8): <b>14/14 PASS</b> on 6 Dec after the review fixes. It covers:
+  <ul>
+  <li>pages, <code>h1</code> and <code>lang</code>;</li>
+  <li>console errors;</li>
+  <li>the language switch, memory and first-visit language;</li>
+  <li>the 404 page and the theme;</li>
+  <li>client validation;</li>
+  <li>a valid message;</li>
+  <li>CSRF 403, invalid e-mail 422 and rate limit 429;</li>
+  <li>no horizontal scroll at 320/390/768.</li>
+  </ul></li>
+<li>An extra Playwright script on 6 Dec covered links, XSS, accessibility, the HTTPS redirect and performance on the live URL. Its results are in the table below.</li>
+</ul>
+
+<h3>Test plan, results and traceability (14 tests)</h3>
+<table><tr><th>Test</th><th>Area</th><th>Expected</th><th>Traces to</th><th>Result</th><th>Evidence</th></tr>
+<tr><td>TC-01</td><td>Navigation</td><td>Every menu item opens the right page; active item marked</td><td>AC-01, FR-10</td><td class="pass">Pass</td><td>e2e TC-01: all 30 local pages 200 with one h1. Live: 28 language pages answer 200.</td></tr>
+<tr><td>TC-02</td><td>Language switch</td><td>Same page in KZ, then RU; <code>lang</code> changes</td><td>AC-02</td><td class="pass">Pass</td><td>e2e TC-04 (<code>/ru/projects/</code> stays on Projects); e2e TC-01 checks <code>&lt;html lang&gt;</code></td></tr>
+<tr><td>TC-03</td><td>Language memory</td><td>KZ stays selected on other pages and on return</td><td>AC-03</td><td class="pass">Pass</td><td>e2e TC-05 (saved <code>ru</code>, root redirects to <code>/ru/</code>), TC-06</td></tr>
+<tr><td>TC-04</td><td>Content completeness</td><td>No missing or English-only strings; Kazakh letters render</td><td>AC-04, AC-05, AC-07, NFR-08</td><td class="pass">Pass</td><td><code>npm run check</code> 330/330 keys; live screenshots in kk/ru/en (section 8): Қ, Ә, Ү, І render in Onest and IBM Plex Mono</td></tr>
+<tr><td>TC-05</td><td>Links</td><td>No broken links; external links open in a new tab with <code>noopener</code></td><td>AC-06</td><td class="pass">Pass</td><td>28 unique internal links, 0 broken. External links (GitHub, LinkedIn, dium.kz, Dium commits, STUDbudget) all <code>target=_blank rel="noopener noreferrer"</code></td></tr>
+<tr><td>TC-06</td><td>Responsive</td><td>No horizontal scroll; the menu button works</td><td>AC-11, NFR-01</td><td class="pass">Pass</td><td>e2e TC-14 (320/390/768); manual audit at 320/390/768/1024. Two blank-gap defects found and fixed (D-06)</td></tr>
+<tr><td>TC-07</td><td>Form validation</td><td>Localized errors next to fields; nothing saved</td><td>AC-08</td><td class="pass">Pass</td><td>e2e TC-09 (empty form refused in the browser), TC-12 (bad e-mail answers 422)</td></tr>
+<tr><td>TC-08</td><td>Form success</td><td>Localized success message; row in messages.csv</td><td>AC-09</td><td class="pass">Pass</td><td>e2e TC-10. Live: "Сообщение отправлено…" shown, and <code>htdocs/data/messages.csv</code> (177 B) created</td></tr>
+<tr><td>TC-09</td><td>XSS / input security</td><td>Text escaped, no script runs</td><td>AC-10, NFR-05</td><td class="pass">Pass</td><td>Posted <code>&lt;script&gt;alert(1)&lt;/script&gt;</code> and <code>=HYPERLINK(…)</code>. Stored as <code>&amp;lt;script&amp;gt;…</code>, and messages are never rendered on the site</td></tr>
+<tr><td>TC-10</td><td>Accessibility</td><td>All reachable by keyboard, visible focus, alt on all images</td><td>AC-12, NFR-03</td><td class="pass">Pass</td><td>28 pages checked: lang set, one h1, every img has alt, every link and button named, every field labelled, 0 issues. Keyboard: 25 Tab stops on <code>/en/</code>, all with a visible focus ring. Lighthouse was not run (not installed).</td></tr>
+<tr><td>TC-11</td><td>Browser compatibility</td><td>Same layout and behaviour</td><td>NFR-08</td><td class="part">Partial</td><td>Chrome (my browser) and Chromium (Playwright) pass. Firefox and Safari were not tested and are left for the user test.</td></tr>
+<tr><td>TC-12</td><td>Error handling</td><td>Custom 404 in the current language; unknown prefix also shows 404</td><td>FR-10, FR-02</td><td class="pass">Pass</td><td>e2e TC-07; live <code>/nope-xyz/</code> answers 404 with the site's page</td></tr>
+<tr><td>TC-13</td><td>Deployed: HTTPS</td><td>http redirects to https; valid certificate</td><td>NFR-05</td><td class="pass">Pass</td><td><code>http://qsportfolio.freedev.app/en/</code> ended on <code>https://…/en/</code>; HSTS header set in <code>.htaccess</code></td></tr>
+<tr><td>TC-14</td><td>Deployed: performance</td><td>Under 3 s on 4G; under 1.5 MB</td><td>NFR-06</td><td class="pass">Pass</td><td>Live <code>/en/</code> at 1.6 Mbps / 150 ms (CDP throttling): first contentful paint 1.1 s, load 2.4 s, 319 KB transferred</td></tr></table>
+
+<h3>Traceability: acceptance criteria → tests</h3>
+<table><tr><th>AC</th><th>Requirement</th><th>Tests</th><th>Result</th></tr>
+<tr><td>AC-01</td><td>FR-01</td><td>TC-01</td><td class="pass">Pass</td></tr>
+<tr><td>AC-02</td><td>FR-02</td><td>TC-02</td><td class="pass">Pass</td></tr>
+<tr><td>AC-03</td><td>FR-03</td><td>TC-03</td><td class="pass">Pass</td></tr>
+<tr><td>AC-04</td><td>FR-04</td><td>TC-04</td><td class="pass">Pass</td></tr>
+<tr><td>AC-05</td><td>FR-05</td><td>TC-04</td><td class="pass">Pass</td></tr>
+<tr><td>AC-06</td><td>FR-06</td><td>TC-05</td><td class="pass">Pass</td></tr>
+<tr><td>AC-07</td><td>FR-07, FR-08</td><td>TC-04</td><td class="pass">Pass</td></tr>
+<tr><td>AC-08</td><td>FR-09</td><td>TC-07</td><td class="pass">Pass</td></tr>
+<tr><td>AC-09</td><td>FR-09</td><td>TC-08</td><td class="pass">Pass</td></tr>
+<tr><td>AC-10</td><td>FR-09, NFR-05</td><td>TC-09</td><td class="pass">Pass</td></tr>
+<tr><td>AC-11</td><td>FR-10, NFR-01</td><td>TC-06</td><td class="pass">Pass</td></tr>
+<tr><td>AC-12</td><td>NFR-03</td><td>TC-10</td><td class="pass">Pass</td></tr></table>
+
+<h3>Defect log</h3>
+<table><tr><th>ID</th><th>Defect</th><th>Found by</th><th>Severity</th><th>Fix / commit</th><th>Retested</th></tr>
+<tr><td>D-01</td><td>Form origin check ignored the port, so local posts were refused</td><td>e2e TC-10</td><td>High</td><td>Compare host with port, in <code>d13249d</code></td><td>e2e TC-10 pass</td></tr>
+<tr><td>D-02</td><td>CSRF token dropped after the first message; a second message from the same tab failed</td><td>e2e</td><td>Medium</td><td>Token kept for the session, in <code>d13249d</code></td><td>e2e TC-10, TC-13</td></tr>
+<tr><td>D-03</td><td>A PHP crash still answered 200, so the page said "sent"</td><td>e2e (agent's test run)</td><td>Medium</td><td><code>display_errors</code> off; errors answer 500, in <code>d13249d</code></td><td>e2e</td></tr>
+<tr><td>D-04</td><td>Kazakh "Қ" drawn from a fallback font (JetBrains Mono lacks it)</td><td>My visual check</td><td>Medium</td><td>IBM Plex Mono, in <code>f6d5532</code></td><td>Pages checked in kk and tr</td></tr>
+<tr><td>D-05</td><td>Pixelated, blurry page titles at 125% Windows scaling</td><td>My visual check</td><td>Medium</td><td>First fix failed (<code>fad3bf7</code>). Final: real text plus a CSS mask, in <code>7d44a7b</code></td><td>Checked at 125% and 150%</td></tr>
+<tr><td>D-06</td><td>Blank half-screens on phones and tablets (kit min-heights)</td><td>My phone screenshot, then a viewport audit</td><td>Medium</td><td><code>6fd4166</code></td><td>e2e TC-14; audit at 320/390/768/1024</td></tr>
+<tr><td>D-07</td><td>Hover preview failed: WebGL shader precision mismatch</td><td>Console error during testing</td><td>Low</td><td>Fragment shader set to <code>highp</code>, in <code>3b7f721</code></td><td>e2e TC-02 (no console errors)</td></tr>
+<tr><td>D-08</td><td>Smooth-wheel easing pulled the page back after anchor jumps</td><td>Manual test</td><td>Low</td><td>External jump cancels the easing, in <code>3b7f721</code></td><td>Manual</td></tr>
+<tr><td>D-09</td><td>Refused (422) form posts did not count toward the rate limit</td><td>Agentic review A2</td><td>Low</td><td><code>5baa25b</code></td><td>e2e TC-12, TC-13</td></tr>
+<tr><td>D-10</td><td>Student ID present in the public brief <code>docs/TZ.md</code></td><td>Review against the assignment</td><td>Medium (privacy)</td><td><code>bd0e5a3</code></td><td><code>git grep</code>: no matches</td></tr></table>
+
+<h3 class="todo">Manual user test with another person (to be completed by the author)</h3>
+<p class="todo">The tester was given three tasks: (1) find the author's school in Kazakh, (2) open a project on their phone, (3) send a message through the form.</p>
+<table class="todo"><tr><th>Tester (first name only, with consent)</th><th>Date</th><th>Device / browser</th><th>Task results</th><th>Remarks</th><th>Defect / fix</th></tr>
+<tr><td>&nbsp;</td><td>&nbsp;</td><td>&nbsp;</td><td>&nbsp;</td><td>&nbsp;</td><td>&nbsp;</td></tr></table>
+
+<h3>Security and dependability checklist</h3>
+<table><tr><th>Item</th><th>State</th></tr>
+<tr><td>HTTPS</td><td>HTTP redirects to HTTPS in <code>.htaccess</code> (also behind the proxy via <code>X-Forwarded-Proto</code>). HSTS, <code>X-Content-Type-Options</code>, <code>Referrer-Policy</code>, <code>X-Frame-Options</code> and <code>Permissions-Policy</code> headers are set.</td></tr>
+<tr><td>Input validation</td><td>Same rules in the browser and in PHP (lengths in characters, e-mail format). Control characters are stripped, <code>htmlspecialchars</code> is applied on store, and a leading <code>= + - @</code> is neutralised against CSV formula injection.</td></tr>
+<tr><td>Abuse protection</td><td>Session CSRF token (<code>hash_equals</code>), same-origin check, honeypot, and a rate limit of 3 per 10 minutes per hashed IP (refused attempts count too). Session cookie is <code>HttpOnly</code>, <code>SameSite=Strict</code> and <code>Secure</code> on HTTPS.</td></tr>
+<tr><td>Secret handling</td><td>No passwords or tokens in code or history. The FTP and hosting passwords stay in my password manager. <code>data/</code>, <code>.env</code> and the upload zip are git-ignored.</td></tr>
+<tr><td>Authentication</td><td>Not used (out of scope), so there is no login to attack.</td></tr>
+<tr><td>Graceful failure</td><td>Custom 404 in every language. The form shows a friendly localized error if the server cannot save (500), and keeps the typed text. PHP errors are never printed.</td></tr>
+<tr><td>Backup</td><td>GitHub repository and tags <code>v1.0</code> and <code>v1.1</code>, the local copy, and release zips of <code>dist/</code>.</td></tr></table>
+</section>
+
+<!-- ============================================================ 7 -->
+<section class="chapter">
+<h2>7. AI workflow and agentic code review (T7)</h2>
+<p>Seven exchanges are preserved word for word, with my evaluation, in <b>03_AI_Evidence.pdf</b>. Each record gives the tool, date, prompt summary, output used, problems found, changes made and verification.</p>
+<table><tr><th>#</th><th>Stage</th><th>Prompt summary</th><th>Outcome</th></tr>
+<tr><td>1</td><td>Planning + implementation</td><td>Build the site from <code>docs/TZ.md</code>, leave slots for my data</td><td>First version, 14/14 tests; the agent's tests found 4 form defects</td></tr>
+<tr><td>2</td><td>Implementation</td><td>Kazakh words look broken; add Turkish</td><td>Root cause was a missing glyph; font replaced; <code>tr.json</code> added</td></tr>
+<tr><td>3</td><td>Debugging</td><td>"Is this a bug? Fix the fonts" (screenshot)</td><td>Fix claimed but failed at 125% scaling, which I caught myself</td></tr>
+<tr><td>4</td><td>Refactoring</td><td>"Why did you remove it? Put it back and fix it"</td><td>Redesigned with a CSS mask; verified at 125% and 150%</td></tr>
+<tr><td>5</td><td>Testing</td><td>Fix bugs at other resolutions; remove Telegram</td><td>Two layout defects fixed; privacy decision applied</td></tr>
+<tr><td>6</td><td>Deployed testing</td><td>Send a test message, fill 04_Demo.txt</td><td>Live form verified in the File Manager</td></tr>
+<tr><td>7</td><td>Review</td><td>Check all tasks of the assignment</td><td>Missing items listed; student ID leak found</td></tr></table>
+<p><b>Context engineering:</b> the agent always worked with the requirements and repository map in <code>docs/TZ.md</code>, my facts in <code>docs/content.md</code>, and the rules in <code>AGENTS.md</code> (scope, commands, conventions, AC list, "never invent facts", "no secrets"). For bugs it also had screenshots, and for the final check the assignment PDF.</p>
+
+<h3>Agentic code review</h3>
+<p>On 6 Dec 2026 Claude Code reviewed <code>src/</code>, <code>contact.php</code>, the <code>.htaccess</code> files and <code>docs/</code> against the requirements, security, accessibility and maintainability. I checked every important finding myself before acting. The full record is in <code>docs/review.md</code>.</p>
+<table><tr><th>ID</th><th>Finding</th><th>Decision</th><th>Reason and evidence</th></tr>
+<tr><td>A1</td><td>Dead <code>effects</code> and <code>diagrams</code> props in <code>BaseLayout</code></td><td>Accepted</td><td>A search showed nothing reads them, because the kit mounts <code>[data-fx]</code> itself. Removed in <code>5baa25b</code>; build and TC-01/02 unchanged.</td></tr>
+<tr><td>A2</td><td>Refused (422) posts not counted by the rate limit</td><td>Accepted</td><td>A script with a token could post invalid data without limit. Now counted. Visitors are unaffected because the browser runs the same checks first. TC-12 and TC-13 pass.</td></tr>
+<tr><td>A3</td><td>Outdated "before deploy" checklist in <code>TO-FILL.md</code></td><td>Accepted</td><td>The site was already live; the docs were updated to the real state.</td></tr>
+<tr><td>C1</td><td>Session cookie lacks <code>Secure</code> behind the HTTPS proxy. Suggested fix: always <code>'secure' =&gt; true</code></td><td>Corrected</td><td>The problem is real: InfinityFree ends TLS at a proxy. But a forced Secure cookie is never sent over <code>http://127.0.0.1</code>, which would break the local CSRF tests. Instead, <code>secure</code> is set when <code>HTTPS</code> is on or <code>X-Forwarded-Proto: https</code>. Local TC-10..13 pass, and the live form works.</td></tr>
+<tr><td>R1</td><td>Refuse every POST without an <code>Origin</code> header</td><td>Rejected</td><td>Privacy extensions and the no-JS form fallback can omit <code>Origin</code> and <code>Referer</code>. Forgery is already blocked by the session CSRF token and the <code>SameSite=Strict</code> cookie, and a foreign <code>Origin</code> is still refused (403, TC-11).</td></tr></table>
+</section>
+
+<!-- ============================================================ 8 -->
+<section class="chapter">
+<h2>8. Deployment and launch evidence (T8)</h2>
+<ol>
+<li>I created the InfinityFree account myself, then a free hosting account with the subdomain <code>qsportfolio.freedev.app</code>. No host or domain was bought.</li>
+<li>Set <code>site</code> in <code>astro.config.mjs</code>, ran <code>npm run check</code> and <code>npm run build</code>, and zipped the contents of <code>dist/</code> with forward-slash paths.</li>
+<li>Uploaded the zip with File Manager → <code>htdocs</code> → Upload &amp; Unzip, and checked that <code>.htaccess</code>, <code>contact.php</code> and <code>data/.htaccess</code> arrived.</li>
+<li>Tested the public HTTPS URL:
+  <ul>
+  <li>all 28 language pages answer 200;</li>
+  <li>the root redirects to a language;</li>
+  <li><code>/data/</code> is refused;</li>
+  <li>a wrong address shows the site's 404 page;</li>
+  <li>the form saved a test message;</li>
+  <li>HTTP redirects to HTTPS;</li>
+  <li>the 4G performance measurement passed.</li>
+  </ul></li>
+<li>Tagged the release: <code>v1.0</code> (<code>3a585fc</code>, first upload), and <code>v1.1</code> (<code>f42136c</code>, after the review fixes, redeployed and re-checked). The zips of both releases are kept.</li>
+</ol>
+<table><tr><th>Public URL</th><td>https://qsportfolio.freedev.app/</td></tr>
+<tr><th>Final commit</th><td><code>f42136c353965560513cf6904a4347bb327585cf</code> (tag <code>v1.1</code>)</td></tr>
+<tr><th>Launch date</th><td>6 December 2026</td></tr></table>
+
+<h3>Hosting limitations seen during the launch</h3>
+<ul>
+<li>The control panel and File Manager show advertising; the site itself has none.</li>
+<li>Right after the launch the root address still showed the hosting's placeholder page because of caching. The panel warns that a new domain can take up to 72 hours to work everywhere.</li>
+<li>Every first visit passes an anti-bot check: a redirect with <code>?i=1</code> in the address. Command-line clients such as curl are refused.</li>
+<li>The host answered once with 502 Bad Gateway during testing; a reload worked.</li>
+<li>Form messages are stored in a file and read from the File Manager; they are not e-mailed.</li>
+</ul>
+
+<h3>Screenshots of the deployed site (6 Dec 2026)</h3>
+<div class="shots">
+<figure><img src="../screenshots/kk-home-desktop.png" alt="Kazakh home page on desktop"><figcaption>Kazakh, Home, desktop 1440</figcaption></figure>
+<figure><img src="../screenshots/ru-home-desktop.png" alt="Russian home page on desktop"><figcaption>Russian, Home, desktop 1440</figcaption></figure>
+<figure><img src="../screenshots/en-home-desktop.png" alt="English home page on desktop"><figcaption>English, Home, desktop 1440</figcaption></figure>
+<figure><img src="../screenshots/en-projects-desktop.png" alt="English projects page on desktop"><figcaption>English, Projects, desktop 1440</figcaption></figure>
+</div>
+<div class="mob" style="margin-top:8px">
+<figure><img src="../screenshots/kk-home-mobile.png" alt="Kazakh home page on mobile"><figcaption>Kazakh, Home, mobile 390</figcaption></figure>
+<figure><img src="../screenshots/ru-home-mobile.png" alt="Russian home page on mobile"><figcaption>Russian, Home, mobile 390</figcaption></figure>
+<figure><img src="../screenshots/kk-contact-mobile.png" alt="Kazakh contact page on mobile"><figcaption>Kazakh, Contact, mobile 390</figcaption></figure>
+</div>
+</section>
+
+<!-- ============================================================ 9 -->
+<section class="chapter">
+<h2>9. Reflection</h2>
+<p>My first prompt was four short lines in Russian: build a website from my brief, use the design skills I had installed, make it unusual, and leave room for my photos and personal texts. What came back on the first day was already a working trilingual Astro site with a contact form, tests and documentation. That was fast, but the real work turned out to be everything after it: checking, correcting and deciding.</p>
+<p>The biggest changes from the first version to the launch were about truth and privacy, not about code. The agent had shortened my name to "Kasym", so I asked for my full name in every language. I added the facts it could not know, like video editing in CapCut and Java and Python for the backend. Later I removed things I had first approved. Telegram went, because a direct messenger handle is not needed when there is a form. My student ID also went. The brief suggests the ID as the subdomain, but the same brief forbids publishing private identifiers, so I chose <code>qsportfolio.freedev.app</code>. Later the agent found the ID in the public project brief too, and I removed it.</p>
+<p>The most useful lesson came from one bug. The page titles looked pixelated on my laptop. The agent "fixed" it, reported that it had verified the fix, and the bug was still there. It had tested at 100% display scaling, and my Windows runs at 125%. When it could not reproduce the bug, it simply deleted the effect. I did not accept that, because the assignment encourages animation and the cause could be found. The final version keeps the title as real text and only masks the parts that fly away, and I checked it myself at 125% and 150%. Since then I do not treat "verified" from the agent as a fact until I have seen it on my own screen.</p>
+<p>What I verified: the 14 automated end-to-end tests pass, and the language files have the same 330 keys in four languages. On the live site I checked every page in every language, the HTTPS redirect, the closed data folder and the 404 page. I sent a real message through the form and found it on the server. I also checked that a <code>&lt;script&gt;</code> tag is stored escaped, that every image has alt text and every link is reachable by keyboard, and that the home page loads in about 2.4 seconds on simulated 4G. In the agentic review I accepted three findings, corrected one and rejected one. I corrected the cookie fix because the suggested version would have broken my local tests. I rejected the strict Origin check because the CSRF token already covers that risk.</p>
+<p>Some limitations remain. Four activity photos are licensed stand-ins from Wikimedia Commons, not my own, and the certificate image still has to be added with its ID hidden. The Turkish version was machine-assisted, and only Kazakh, Russian and English were reviewed carefully by me. Firefox and Safari were not tested, and Lighthouse was not run. The free hosting adds an anti-bot redirect and does not e-mail form messages.</p>
+<p>The next improvement is to replace the stand-in photos with my own photos from football and filming. After that I would run Lighthouse and test on real Firefox and iPhone Safari, then add an e-mail notice when a new message arrives. I would also start the next project the other way round: write the tests and the privacy rules first, and only then ask the agent for the design.</p>
+</section>
+
+</body>
+</html>
