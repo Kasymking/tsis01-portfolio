@@ -15,18 +15,6 @@ const DIUM = 'https://dium.kz/';
 const DIUM_COMMITS = 'https://github.com/crapxxi/dium-frontend/commits?author=Kasymking';
 const BUDGET = 'https://github.com/omkas07/STUDbudget';
 
-// the Dium flow as a diagram card (assets/diagrams, layout "timeline")
-const dium = {
-  layout: 'timeline',
-  alt: tr('projects.list.p2Diagram'),
-  steps: [
-    { label: tr('projects.list.p2Student'), icon: 'ui:user' },
-    { label: tr('projects.list.p2Order'), icon: 'ui:shopping-bag' },
-    { label: tr('projects.list.p2Kitchen'), icon: 'ui:chef-hat' },
-    { label: tr('projects.list.p2Pickup'), icon: 'ui:circle-check' },
-  ],
-};
-
 const skills = [
   { key: 'web', icons: [['html-5', 'HTML'], ['css', 'CSS'], ['javascript', 'JavaScript'], ['php', 'PHP']] },
   { key: 'prog', icons: [['python', 'Python'], ['c-plusplus', 'C++']] },
@@ -36,7 +24,7 @@ const skills = [
   { key: 'tools', icons: [['astro-icon', 'Astro'], ['tailwindcss-icon', 'Tailwind CSS'], ['typescript-icon', 'TypeScript']] },
 ];
 ---
-<BaseLayout lang={lang} page="projects" slug="projects" diagrams effects>
+<BaseLayout lang={lang} page="projects" slug="projects" effects>
   <PageHero lang={lang} page="projects" target="work" />
 
   <section class="section g2" id="work" aria-labelledby="work-h">
@@ -54,9 +42,7 @@ const skills = [
               <a class="link" href={DIUM} target="_blank" rel="noopener noreferrer">{tr('projects.list.p2Link')}<span class="sr-only"> ({tr('projects.list.newTab')})</span></a>
               <a class="link" href={DIUM_COMMITS} target="_blank" rel="noopener noreferrer">{tr('projects.list.p2Code')}<span class="sr-only"> ({tr('projects.list.newTab')})</span></a>
             </div>
-            <div class="panel" data-visual>
-              <div class="dg" data-diagram><script type="application/json" set:html={JSON.stringify(dium)} /></div>
-            </div>
+            <div class="panel"><PhotoSlot file="project-dium.webp" alt={tr('projects.list.p2Alt')} mark="D" width={1917} height={1078} position="50% 0%" /></div>
           </article>
           <article class="card card--row card--open span-6 m-nolift">
             <h3>{tr('projects.list.p4Title')}</h3>
@@ -110,8 +96,8 @@ const skills = [
           <h3>{tr('projects.list.p3Title')}</h3>
           <p>{tr('projects.list.p3Text')}</p>
           <p class="project__stack" translate="no">{tr('projects.list.p3Stack')}</p>
-          <!-- PHOTO SLOT: public/img/project-health.webp (a screenshot, 16:10) -->
-          <div class="panel"><PhotoSlot file="project-health.webp" alt={tr('projects.list.p3Alt')} mark="{ }" width={1600} height={1000} /></div>
+          <!-- PHOTO SLOT: public/img/project-health.webp (the dashboard, fictional patients) -->
+          <div class="panel"><PhotoSlot file="project-health.webp" alt={tr('projects.list.p3Alt')} mark="{ }" width={1917} height={1078} position="0% 0%" /></div>
         </article>
         <article class="card card--row card--open span-4 m-nolift">
           <h3>{tr('projects.list.p1Title')}</h3>
