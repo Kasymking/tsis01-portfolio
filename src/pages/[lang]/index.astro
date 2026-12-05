@@ -41,7 +41,7 @@ const cards = [
   { slug: 'contact', key: 'contact', n: '06', icon: icon('mail') },
 ];
 ---
-<BaseLayout lang={lang} page="home" slug="" moments={['counter-rolls']}>
+<BaseLayout lang={lang} page="home" slug="" moments={['liquid-hover', 'counter-rolls']}>
   <section class="hero hero--split bg-topglow" data-enter aria-labelledby="hero-h">
     <div class="wrap"><div class="hero-text grid hero__grid">
       <div class="hero__text span-5">
@@ -54,7 +54,7 @@ const cards = [
         </div>
       </div>
       <!-- PHOTO SLOT: public/img/profile.webp (portrait, about 1200x1500). liquid-hover ripples it under the pointer. -->
-      <div class="hero__media span-6 start-7 m-zoom" data-render>
+      <div class="hero__media span-6 start-7 m-zoom" data-render data-moment="liquid-hover" data-moment-opts='{"strength": 0.7}'>
         <PhotoSlot file="profile.webp" alt={tr('home.hero.photoAlt')} mark={initial} priority />
         <div class="ly-float">
           <div class="ly-float__row" translate="no"><span class="ly-live whoami">$ {tr('home.hero.floatRow')}</span><span class="whoami">2026</span></div>
