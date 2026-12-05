@@ -75,6 +75,11 @@
       "s4Label": "grade: when I built my first website",
       "stackLabel": "Tools I use"
     },
+    "work": {
+      "title": "Things I have built.",
+      "titleMuted": "Five projects, from my first site to team work.",
+      "all": "All projects"
+    },
     "map": {
       "title": "Everything about me on six pages.",
       "titleMuted": "Each one is a click away.",

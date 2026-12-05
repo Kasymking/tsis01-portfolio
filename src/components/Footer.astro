@@ -14,14 +14,6 @@ const year = 2026;
 const GITHUB = 'https://github.com/Kasymking';
 const LINKEDIN = 'https://www.linkedin.com/in/kasymzhomart-akhali-b7552227a/';
 const TELEGRAM = 'https://t.me/qasym00l';
-/* the stand-in photographs on Activities (free licences, attribution required): replace them with the author's own
-   and drop the line; see docs/PHOTOS.md */
-const CREDITS = [
-  { by: 'Tino.morales', lic: 'CC BY-SA 4.0', page: 'https://commons.wikimedia.org/wiki/File:%D0%9B%D0%B0%D0%BB%D0%B5%D1%82%D0%B8%D0%BD-%D0%9A%D1%80%D1%8B%D0%BB%D0%BE%D0%B2_PAL_Russia_CUP.jpg' },
-  { by: 'Speedrunz', lic: 'CC BY 4.0', page: 'https://commons.wikimedia.org/wiki/File:Soccer_ball_on_grass.jpg' },
-  { by: 'Jacek Halicki', lic: 'CC BY-SA 4.0', page: 'https://commons.wikimedia.org/wiki/File:2016_Operator_kamery_w_czasie_pracy.JPG' },
-  { by: 'Shixart1985', lic: 'CC BY 2.0', page: 'https://commons.wikimedia.org/wiki/File:Dual_monitor_setup_in_a_gaming_room_with_keyboard_and_mouse_in_focus.jpg' },
-];
 ---
 <footer class="footer closing footer--dark ground-inverse" aria-labelledby="close-h">
   <div class="wrap">
@@ -68,9 +60,6 @@ const CREDITS = [
         <span>&copy; {year} {name} &nbsp; <a href={`${localizedPath(lang, 'contact')}#privacy`}>{tr('footer.privacy')}</a></span>
         <span class="t-small muted">{tr('footer.rights')}</span>
       </div>
-      <p class="t-small muted footer__credits">{tr('footer.credits')}: {CREDITS.map((c, i) => (
-        <>{i > 0 && '; '}<a href={c.page} target="_blank" rel="noopener noreferrer">{c.by}</a>, {c.lic}</>
-      ))}.</p>
     </div>
   </div>
 </footer>

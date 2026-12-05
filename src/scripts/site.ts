@@ -6,6 +6,8 @@
  * Without JavaScript every page still shows all its content.
  */
 
+import { ditherDevelop } from './fx';
+
 const root = document.documentElement;
 
 function store(key: string, value: string) {
@@ -73,7 +75,7 @@ if (drawn.length && 'IntersectionObserver' in window && !matchMedia('(prefers-re
   drawn.forEach((el) => io.observe(el));
 }
 
-// 5. reveals: headings, cards as a wave, photographs opening with the scan line, the footer name letter by letter.
+// 5. reveals: headings, cards as a wave, photographs developing from dither dots, the footer name letter by letter.
 //    Nothing is hidden until this runs, and nothing at all with reduced motion.
 if ('IntersectionObserver' in window && !matchMedia('(prefers-reduced-motion: reduce)').matches) {
   const root = document.documentElement;
@@ -81,8 +83,8 @@ if ('IntersectionObserver' in window && !matchMedia('(prefers-reduced-motion: re
   const seen = new IntersectionObserver((entries) => {
     for (const e of entries) if (e.isIntersecting) {
       e.target.classList.add('is-in');
-      // a photo fully masked by its own clip-path never reports itself, so its frame opens it
-      e.target.querySelectorAll(':scope > .rv-img').forEach((img) => img.classList.add('is-in'));
+      // a hidden photo never reports itself, so its frame develops it: dots first, then the picture
+      e.target.querySelectorAll<HTMLImageElement>(':scope > .rv-img').forEach((img) => ditherDevelop(e.target as HTMLElement, img));
       seen.unobserve(e.target);
     }
   }, { rootMargin: '0px 0px -10% 0px' });

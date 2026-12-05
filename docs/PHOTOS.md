@@ -23,4 +23,8 @@
 
 Не загружай: документы, оценки, студенческий билет, фото других людей без согласия.
 
-Временные фото взяты с Wikimedia Commons под свободными лицензиями; авторы указаны одной строкой в футере (`CREDITS` в `src/components/Footer.astro`). Когда заменяете фото своим, удалите его строку из `CREDITS`.
+Временные фото взяты с Wikimedia Commons под свободными лицензиями. По просьбе автора сайта строка с авторами убрана из футера (сайт смотрит только преподаватель); лицензии CC BY / CC BY-SA требуют указывать автора, поэтому при публичном показе лучше заменить фото своими. Авторы:
+- Tino.morales, CC BY-SA 4.0 — https://commons.wikimedia.org/wiki/File:%D0%9B%D0%B0%D0%BB%D0%B5%D1%82%D0%B8%D0%BD-%D0%9A%D1%80%D1%8B%D0%BB%D0%BE%D0%B2_PAL_Russia_CUP.jpg
+- Speedrunz, CC BY 4.0 — https://commons.wikimedia.org/wiki/File:Soccer_ball_on_grass.jpg
+- Jacek Halicki, CC BY-SA 4.0 — https://commons.wikimedia.org/wiki/File:2016_Operator_kamery_w_czasie_pracy.JPG
+- Shixart1985, CC BY 2.0 — https://commons.wikimedia.org/wiki/File:Dual_monitor_setup_in_a_gaming_room_with_keyboard_and_mouse_in_focus.jpg

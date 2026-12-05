@@ -75,6 +75,11 @@
       "s4Label": "sınıf: ilk web sitemi o zaman yaptım",
       "stackLabel": "Kullandığım araçlar"
     },
+    "work": {
+      "title": "Yaptığım işler.",
+      "titleMuted": "İlk sitemden ekip çalışmasına beş proje.",
+      "all": "Tüm projeler"
+    },
     "map": {
       "title": "Benimle ilgili her şey altı sayfada.",
       "titleMuted": "Her biri bir tık uzakta.",
