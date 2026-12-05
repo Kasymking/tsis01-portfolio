@@ -18,13 +18,9 @@ interface Props {
   slug: string;
   /** moment ids from public/assets/moments the page mounts (dealt by the design skill) */
   moments?: string[];
-  /** the page uses the kit's UI fragments or a diagram card */
-  diagrams?: boolean;
-  /** load the effects engine for a [data-fx] frame */
-  effects?: boolean;
 }
 
-const { lang, page, slug, moments = [], diagrams = false } = Astro.props;
+const { lang, page, slug, moments = [] } = Astro.props;
 const title = t(lang, `${page}.title`);
 const description = t(lang, `${page}.description`);
 const site = Astro.site?.toString().replace(/\/$/, '') ?? '';
@@ -70,7 +66,6 @@ const ogImage = `${site}/share.jpg`;
 <link rel="stylesheet" href="/assets/backgrounds/backgrounds.css">
 <link rel="stylesheet" href="/assets/layout/layout.css">
 <link rel="stylesheet" href="/assets/icons/icon.css">
-{diagrams && <link rel="stylesheet" href="/assets/diagrams/diagram.css">}
 <script is:inline>document.documentElement.classList.add('m-enter');setTimeout(()=>document.documentElement.classList.add('m-enter-done'),700)</script>
 <!-- the pixel title (fx.ts): the h1 waits unseen until its pixels start flying in, 2.5s at most -->
 <script is:inline>if(!matchMedia('(prefers-reduced-motion: reduce)').matches){document.documentElement.classList.add('px-wait');setTimeout(()=>document.documentElement.classList.remove('px-wait'),2500)}</script>
@@ -99,7 +94,6 @@ const ogImage = `${site}/share.jpg`;
 <script type="module" src="/assets/system.js" is:inline></script>
 <script type="module" src="/assets/motion/motion.js" is:inline></script>
 <script type="module" src="/assets/layout/layout.js" is:inline></script>
-{diagrams && <script type="module" src="/assets/diagrams/mount.js" is:inline></script>}
 <script>
   import '../scripts/site';
 </script>

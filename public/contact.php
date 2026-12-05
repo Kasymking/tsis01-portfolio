@@ -34,7 +34,9 @@ header('Cache-Control: no-store');
 session_set_cookie_params([
     'lifetime' => 0,
     'path' => '/',
-    'secure' => !empty($_SERVER['HTTPS']) && $_SERVER['HTTPS'] !== 'off',
+    // InfinityFree ends HTTPS at its proxy, so PHP may see plain HTTP: trust the proxy's header too
+    'secure' => (!empty($_SERVER['HTTPS']) && $_SERVER['HTTPS'] !== 'off')
+        || strtolower($_SERVER['HTTP_X_FORWARDED_PROTO'] ?? '') === 'https',
     'httponly' => true,
     'samesite' => 'Strict',
 ]);
@@ -126,6 +128,9 @@ if ($len($name) < 2 || $len($name) > MAX_NAME) $errors['name'] = 'length';
 if ($len($email) > MAX_EMAIL || !filter_var($email, FILTER_VALIDATE_EMAIL)) $errors['email'] = 'format';
 if ($len($message) < MIN_MESSAGE || $len($message) > MAX_MESSAGE) $errors['message'] = 'length';
 if ($errors) {
+    // a refused attempt counts toward the limit too, so a script cannot post invalid data without end
+    $rates[$ipKey][] = $now;
+    file_put_contents($rateFile, json_encode($rates), LOCK_EX);
     finish(422, ['ok' => false, 'errors' => $errors], $lang);
 }
 
