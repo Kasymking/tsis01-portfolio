@@ -20,9 +20,9 @@ const hashes = ['a1f3c09', 'b72e4d1', 'c5d8e20', 'd09b7a4', 'e4c61f8', 'f8a2b3e'
       <div class="section-head">
         <h2 id="road-h">{tr('about.timeline.title')} <span class="muted">{tr('about.timeline.titleMuted')}</span></h2>
       </div>
-      <ol class="gitlog">
+      <ol class="gitlog" data-draw>
         {[1, 2, 3, 4, 5, 6].map((n, i) => (
-          <li>
+          <li style={`--i:${i}`}>
             <span class="gitlog__hash">{hashes[i]}</span><span class="gitlog__when">{tr(`about.timeline.e${n}When`)}</span>
             <h3>{tr(`about.timeline.e${n}Title`)}</h3>
             <p>{tr(`about.timeline.e${n}Text`)}</p>

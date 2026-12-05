@@ -362,7 +362,7 @@
       "sending": "Sending…",
       "sent": "Your message is sent. I reply within a few days.",
       "failed": "Not sent: the server did not accept it. Your words are still here; try again in a minute.",
-      "fix": "{n} field(s) to fix.",
+      "fix": "Fields to fix: {n}.",
       "reply": "I reply within a few days, to the email you give."
     },
     "privacy": {

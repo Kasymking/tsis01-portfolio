@@ -59,3 +59,13 @@ if (form) {
   form.addEventListener('focusin', fetchToken, { once: false });
   form.addEventListener('pointerenter', fetchToken, { once: true });
 }
+
+// 4. lists that draw themselves once on screen (About commit log, Plans road): hidden only once this runs
+const drawn = document.querySelectorAll<HTMLElement>('[data-draw]');
+if (drawn.length && 'IntersectionObserver' in window && !matchMedia('(prefers-reduced-motion: reduce)').matches) {
+  document.documentElement.classList.add('draw-ready');
+  const io = new IntersectionObserver((entries) => {
+    for (const e of entries) if (e.isIntersecting) { e.target.classList.add('is-drawn'); io.unobserve(e.target); }
+  }, { rootMargin: '0px 0px -15% 0px' });
+  drawn.forEach((el) => io.observe(el));
+}

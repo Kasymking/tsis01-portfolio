@@ -94,8 +94,8 @@
 /* ---- the terminal line in the hero's float card: types once on load, rests under reduced motion */
 .whoami { font-family: var(--font-mono); }
 .whoami__out { display: inline-block; overflow: hidden; white-space: nowrap; vertical-align: bottom; }
-html.mo-js .whoami__out[data-typed] { animation: type-in 1.4s steps(var(--chars, 28), end) 1.75s both; }
-.whoami__caret { display: inline-block; width: .55em; height: 1.1em; margin-left: 2px; vertical-align: -0.15em; background: var(--accent); animation: caret 1s steps(1) 4 3.15s both; }
+html.mo-js .whoami__out[data-typed] { animation: type-in .95s steps(var(--chars, 28), end) .9s both; }
+.whoami__caret { display: inline-block; width: .55em; height: 1.1em; margin-left: 2px; vertical-align: -0.15em; background: var(--accent); animation: caret 1s steps(1) 2 1.85s both; }
 @keyframes type-in { from { clip-path: inset(0 100% 0 0); } to { clip-path: inset(0); } }
 @keyframes caret { 0% { opacity: 0; } 50% { opacity: 1; } }
 @media (prefers-reduced-motion: reduce) {
@@ -118,7 +118,7 @@ html.mo-js .whoami__out[data-typed] { animation: type-in 1.4s steps(var(--chars,
   content: ""; position: absolute; top: -6px; left: 0; width: 11px; height: 11px; border-radius: 50%;
   background: var(--bg); border: 2px solid var(--accent);
 }
-.gitlog li:last-child::before { background: var(--accent); box-shadow: 0 0 0 6px color-mix(in oklab, var(--accent) 22%, transparent); }
+.gitlog li:last-child::before { background: var(--accent); }
 .gitlog__hash { font: 500 var(--t-label)/1 var(--font-mono); color: var(--accent); }
 .gitlog__when { font: 500 var(--t-label)/1 var(--font-mono); color: var(--muted); margin-left: var(--s-2); }
 .gitlog h3 { margin-top: var(--s-3); font-size: var(--t-card); line-height: 1.3; }
@@ -223,29 +223,52 @@ main section[id] { scroll-margin-top: calc(var(--nav, 72px) + 8px); }
 }
 
 /* ---------------------------------------------------------------- the hero photograph renders like terminal output
-   The portrait is printed into its frame top to bottom in 16 steps, line by line, while an accent scan line rides the
-   printed edge; the print comes up from a flat grey to its colours, then the whoami card rises and types its line.
-   Only with script and motion: without either the photograph, the card and the line stand as written. */
+   The command answers: the portrait opens top to bottom in one 0.8 s sweep while a 2px accent scan line rides its
+   printed edge, then the whoami card rises and types its line; settled by about 1.9 s. The kit's 1.05 settle is held
+   off this one picture so only one thing moves it. Only with script and motion: otherwise everything stands. */
 @media (prefers-reduced-motion: no-preference) {
   html.mo-js:not([data-motion="off"]) [data-render] > .frame__img {
-    animation: render-rows 1.05s steps(16, end) .2s both, render-develop 1.3s cubic-bezier(.16, 1, .3, 1) .45s both;
+    scale: none !important;
+    animation: render-open .8s cubic-bezier(.16, 1, .3, 1) .1s both;
   }
   html.mo-js:not([data-motion="off"]) [data-render]::after {
     content: ""; position: absolute; inset: 0; z-index: 1; pointer-events: none;
     background: linear-gradient(to bottom, var(--accent) 0 2px, transparent 2px);
-    animation: render-scan 1.05s steps(16, end) .2s both, render-scan-off .25s ease-out 1.25s both;
+    animation: render-scan .8s cubic-bezier(.16, 1, .3, 1) .1s both, render-scan-off .2s ease-out .8s both;
   }
   html.mo-js:not([data-motion="off"]) [data-render] > .ly-float {
-    animation: render-card .6s cubic-bezier(.16, 1, .3, 1) 1.25s both;
+    animation: render-card .45s cubic-bezier(.16, 1, .3, 1) .55s both;
   }
 }
-@keyframes render-rows { from { clip-path: inset(0 0 100% 0); } to { clip-path: inset(0); } }
-@keyframes render-develop { from { filter: grayscale(1) contrast(1.15) brightness(.8); } to { filter: none; } }
+@keyframes render-open { from { clip-path: inset(0 0 100% 0); } to { clip-path: inset(0); } }
 @keyframes render-scan { from { transform: translateY(0); } to { transform: translateY(100%); } }
 @keyframes render-scan-off { to { opacity: 0; } }
-@keyframes render-card { from { opacity: 0; transform: translateY(14px); } }
+@keyframes render-card { from { opacity: 0; transform: translateY(12px); } }
 
 /* the whoami card's dot stands still: nothing on it is live */
 .ly-live::before { animation: none; }
 /* no sideways scroll from either root (the kit clips body only) */
 html { overflow-x: clip; }
+
+/* the phone hero: the whoami card sits under the portrait, so the face is never covered */
+@media (max-width: 639px) {
+  .hero__media[data-render] { overflow: visible; }
+  .hero__media[data-render] > .frame__img { position: relative; aspect-ratio: 4 / 5; height: auto; border-radius: var(--r-lg); object-position: 50% 30%; }
+  .hero__media[data-render] > .ly-float { position: static; margin-top: var(--s-3); max-width: none; width: auto; }
+  .hero__media[data-render]::after { bottom: auto; aspect-ratio: 4 / 5; }
+  /* the portrait at 4:5 and the card under it are taller than the phone's first screen: the hero grows to hold them */
+  main > section.hero:has([data-render]) { height: auto; min-height: 100svh; }
+  main > section.hero:has([data-render]) > .wrap { height: auto; }
+  .hero--split .hero__media[data-render] { flex: none; min-height: 0; }
+}
+
+/* ---------------------------------------------------------------- the commit log and the plan draw themselves once
+   When the list comes on screen its rule lines draw from the left and the items come up one after another, 80 ms
+   apart, like commits landing. site.ts adds .draw-ready (so without script nothing is hidden) and .is-drawn. */
+@media (prefers-reduced-motion: no-preference) {
+  html.draw-ready [data-draw] > li { opacity: 0; transform: translateY(10px); transition: opacity .5s cubic-bezier(.16, 1, .3, 1), transform .5s cubic-bezier(.16, 1, .3, 1); transition-delay: calc(var(--i, 0) * 80ms); }
+  html.draw-ready [data-draw].is-drawn > li { opacity: 1; transform: none; }
+  html.draw-ready .gitlog[data-draw] > li { border-top-color: transparent; }
+  html.draw-ready .gitlog[data-draw] > li::after { content: ""; position: absolute; left: 0; right: 0; top: -1px; height: 1px; background: var(--line); transform: scaleX(0); transform-origin: left; transition: transform .7s cubic-bezier(.16, 1, .3, 1); transition-delay: calc(var(--i, 0) * 80ms); }
+  html.draw-ready .gitlog[data-draw].is-drawn > li::after { transform: scaleX(1); }
+}

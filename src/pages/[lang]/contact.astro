@@ -53,7 +53,7 @@ const f = (k: string) => tr(`contact.form.${k}`);
             <input id="f-email" name="email" type="email" autocomplete="email" inputmode="email" spellcheck="false" autocapitalize="off" required maxlength="120" aria-describedby="f-email-err">
             <p class="field__error" id="f-email-err" hidden>{f('emailErr')}</p>
           </div>
-          <div class="field">
+          <div class="field field--full">
             <label for="f-message">{f('message')}</label>
             <textarea id="f-message" name="message" rows="8" required minlength="10" maxlength="2000" aria-describedby="f-message-err"></textarea>
             <p class="field__error" id="f-message-err" hidden>{f('messageErr')}</p>

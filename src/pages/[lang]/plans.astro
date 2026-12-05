@@ -18,9 +18,9 @@ const tr = useTranslations(lang);
       <div class="section-head">
         <h2 id="plan-h">{tr('plans.road.title')} <span class="muted">{tr('plans.road.titleMuted')}</span></h2>
       </div>
-      <ol class="road">
+      <ol class="road" data-draw>
         {[1, 2, 3].map((n) => (
-          <li>
+          <li style={`--i:${n - 1}`}>
             <span class="road__n" aria-hidden="true">0{n}</span>
             <span class="road__when">{tr(`plans.road.s${n}When`)}</span>
             <h3>{tr(`plans.road.s${n}Title`)}</h3>
