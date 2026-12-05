@@ -1,0 +1,67 @@
+---
+/** Activities & Achievements (FR-07, AC-07): hobbies, achievements, extracurricular activities. */
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import PageHero from '../../components/PageHero.astro';
+import PhotoSlot from '../../components/PhotoSlot.astro';
+import { languages, useTranslations, type Lang } from '../../i18n/utils';
+
+export function getStaticPaths() {
+  return languages.map((lang) => ({ params: { lang } }));
+}
+const lang = Astro.params.lang as Lang;
+const tr = useTranslations(lang);
+const hobbies = [
+  { n: 1, file: 'hobby-football.webp', mark: '⚽' },
+  { n: 2, file: 'hobby-filming.webp', mark: '▶' },
+  { n: 3, file: 'hobby-games.webp', mark: '◆' },
+  { n: 4, file: 'certificate-web.webp', mark: '✓' },
+];
+---
+<BaseLayout lang={lang} page="activities" slug="activities">
+  <PageHero lang={lang} page="activities" target="sport" ground="bg-halo" index="04" />
+
+  <section class="section" id="sport" aria-labelledby="sport-h">
+    <div class="wrap">
+      <div class="section-head">
+        <h2 id="sport-h">{tr('activities.sport.title')} <span class="muted">{tr('activities.sport.titleMuted')}</span></h2>
+      </div>
+      <div class="grid grid--top sport-grid">
+        <div class="span-6 sport-text">
+          <p class="bigword" aria-hidden="true">{tr('activities.sport.big')}</p>
+          <p class="t-lead measure">{tr('activities.sport.text')}</p>
+        </div>
+        <!-- PHOTO SLOT: public/img/armwrestling.webp (only if nobody else is in the frame or they agreed) -->
+        <div class="frame frame--photo span-6 start-7 sport-photo">
+          <PhotoSlot file="armwrestling.webp" alt={tr('activities.sport.photoAlt')} mark={tr('activities.sport.big')} />
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="section ground-surface" id="hobbies" aria-labelledby="hobbies-h">
+    <div class="wrap">
+      <div class="section-head">
+        <h2 id="hobbies-h">{tr('activities.hobbies.title')} <span class="muted">{tr('activities.hobbies.titleMuted')}</span></h2>
+      </div>
+      <div class="grid">
+        {hobbies.map((h) => (
+          <article class="tile tile--portrait span-3">
+            <!-- PHOTO SLOT: public/img/{h.file} -->
+            <div class="tile__media"><PhotoSlot file={h.file} alt={tr(`activities.hobbies.h${h.n}Alt`)} mark={h.mark} /></div>
+            <div class="tile__head"><h3>{tr(`activities.hobbies.h${h.n}`)}</h3></div>
+            <p class="tile__facts">{tr(`activities.hobbies.h${h.n}Text`)}</p>
+          </article>
+        ))}
+      </div>
+    </div>
+  </section>
+</BaseLayout>
+
+<style>
+  .sport-text { display: grid; align-content: space-between; gap: var(--s-6); min-height: 100%; }
+  .sport-photo { position: relative; aspect-ratio: 4 / 3; border-radius: var(--r-lg); overflow: hidden; }
+  .sport-photo :global(.slot__mark) { font-size: 160px; }
+  #hobbies .tile__media :global(.slot__mark) { font-size: 96px; }
+  #hobbies .tile__facts { margin-top: 0; font-size: var(--t-body); color: var(--ink); }
+  @media (max-width: 1023px) { .sport-photo { margin-top: var(--s-5); } }
+</style>

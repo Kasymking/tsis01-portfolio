@@ -1,0 +1,73 @@
+---
+/**
+ * 404 (FR-10, TC-12): one page in all three languages. The script shows the block for the
+ * language in the URL (/kk/..., /ru/..., /en/...), else the saved one, else English, and sets
+ * <html lang>. An unknown prefix (/xx/) also lands here with links to KZ / RU / EN.
+ * Without JavaScript all three blocks show.
+ */
+import '../styles/global.css';
+import Arrow from '../components/Arrow.astro';
+import { languages, localizedPath, t, htmlLang } from '../i18n/utils';
+const titles = Object.fromEntries(languages.map((l) => [l, t(l, 'notFound.title')]));
+---
+<!doctype html>
+<html lang="en" data-type="software" data-radius="soft" data-buttons="pill" data-motion>
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>{t('en', 'notFound.title')}</title>
+<meta name="description" content={t('en', 'notFound.description')}>
+<meta name="robots" content="noindex">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<meta name="theme-color" content="#0a0d14">
+<script is:inline>
+  (function () {
+    var d = document.documentElement;
+    try { if (localStorage.getItem('theme') === 'light') d.dataset.theme = 'light'; } catch (e) {}
+  })();
+</script>
+<link rel="stylesheet" href="/assets/system.css">
+<link rel="stylesheet" href="/assets/motion/motion.css">
+<link rel="stylesheet" href="/assets/backgrounds/backgrounds.css">
+<link rel="stylesheet" href="/assets/layout/layout.css">
+</head>
+<body>
+<main id="top">
+  <section class="hero hero--statement bg-horizon" aria-labelledby="nf-en-h">
+    <div class="wrap"><div class="hero-text hero__in nf">
+      <p class="nf__code" aria-hidden="true">404</p>
+      {languages.map((l) => (
+        <div class="nf-block" data-nf={l} lang={htmlLang[l]}>
+          <p class="hero__kicker"><span class="dot" aria-hidden="true"></span>{t(l, 'notFound.kicker')}</p>
+          <h1 id={`nf-${l}-h`}>{t(l, 'notFound.heading')}</h1>
+          <p class="hero__lead">{t(l, 'notFound.lead')}</p>
+        </div>
+      ))}
+      <ul class="nf__langs tw:flex tw:flex-wrap tw:gap-3 tw:list-none tw:p-0 tw:m-0">
+        {languages.map((l) => (
+          <li><a class="btn btn--secondary" href={localizedPath(l)} lang={htmlLang[l]} hreflang={htmlLang[l]}>{t(l, `lang.${l}Full`)}<Arrow /></a></li>
+        ))}
+      </ul>
+    </div></div>
+  </section>
+</main>
+<script is:inline define:vars={{ titles }}>
+  (function () {
+    var langs = ['kk', 'ru', 'en'];
+    var first = location.pathname.split('/')[1];
+    var pick = langs.indexOf(first) >= 0 ? first : null;
+    if (!pick) { try { pick = localStorage.getItem('lang'); } catch (e) {} }
+    if (langs.indexOf(pick) < 0) pick = 'en';
+    document.documentElement.lang = pick;
+    document.title = titles[pick];
+    var blocks = document.querySelectorAll('[data-nf]');
+    for (var i = 0; i < blocks.length; i++) if (blocks[i].getAttribute('data-nf') !== pick) blocks[i].hidden = true;
+  })();
+</script>
+<style>
+  .nf { justify-content: center !important; gap: var(--s-6); }
+  .nf__code { font: var(--display-weight) clamp(120px, 22vw, 280px)/.8 var(--font-display); letter-spacing: -0.06em; color: var(--accent); }
+  .nf-block + .nf-block { margin-top: var(--s-5); }
+</style>
+</body>
+</html>

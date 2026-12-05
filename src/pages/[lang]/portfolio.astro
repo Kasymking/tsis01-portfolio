@@ -1,0 +1,38 @@
+---
+/** Learning Portfolio (FR-05, AC-05): completed subjects, each with a 1–2 sentence description. */
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import PageHero from '../../components/PageHero.astro';
+import { languages, useTranslations, type Lang } from '../../i18n/utils';
+
+export function getStaticPaths() {
+  return languages.map((lang) => ({ params: { lang } }));
+}
+const lang = Astro.params.lang as Lang;
+const tr = useTranslations(lang);
+const semesters = [
+  { id: 'fall', count: 5, start: 1 },
+  { id: 'spring', count: 4, start: 6 },
+];
+---
+<BaseLayout lang={lang} page="portfolio" slug="portfolio">
+  <PageHero lang={lang} page="portfolio" target="fall" ground="bg-halo" index="02" />
+
+  {semesters.map((s, si) => (
+    <section class={`section ${si % 2 ? 'ground-surface' : ''}`} id={s.id} aria-labelledby={`${s.id}-h`}>
+      <div class="wrap">
+        <div class="section-head">
+          <h2 id={`${s.id}-h`}>{tr(`portfolio.${s.id}.title`)} <span class="muted">{tr(`portfolio.${s.id}.titleMuted`)}</span></h2>
+        </div>
+        <ol class="courses">
+          {Array.from({ length: s.count }, (_, i) => i + 1).map((n) => (
+            <li>
+              <span class="courses__n">{String(s.start + n - 1).padStart(2, '0')}</span>
+              <h3>{tr(`portfolio.${s.id}.c${n}`)}</h3>
+              <p>{tr(`portfolio.${s.id}.c${n}Text`)}</p>
+            </li>
+          ))}
+        </ol>
+      </div>
+    </section>
+  ))}
+</BaseLayout>

@@ -1,0 +1,69 @@
+---
+/** About & Education (FR-04, AC-04): KBTU, major, year of study, the previous school. */
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import PageHero from '../../components/PageHero.astro';
+import { languages, useTranslations, type Lang } from '../../i18n/utils';
+
+export function getStaticPaths() {
+  return languages.map((lang) => ({ params: { lang } }));
+}
+const lang = Astro.params.lang as Lang;
+const tr = useTranslations(lang);
+// short commit-like ids for the timeline: stable, derived from the entry number
+const hashes = ['a1f3c09', 'b72e4d1', 'c5d8e20', 'd09b7a4', 'e4c61f8', 'f8a2b3e'];
+---
+<BaseLayout lang={lang} page="about" slug="about">
+  <PageHero lang={lang} page="about" target="road" ground="bg-liquid" index="01" />
+
+  <section class="section" id="road" aria-labelledby="road-h">
+    <div class="wrap">
+      <div class="section-head">
+        <h2 id="road-h">{tr('about.timeline.title')} <span class="muted">{tr('about.timeline.titleMuted')}</span></h2>
+      </div>
+      <ol class="gitlog">
+        {[1, 2, 3, 4, 5, 6].map((n, i) => (
+          <li>
+            <span class="gitlog__hash">{hashes[i]}</span><span class="gitlog__when">{tr(`about.timeline.e${n}When`)}</span>
+            <h3>{tr(`about.timeline.e${n}Title`)}</h3>
+            <p>{tr(`about.timeline.e${n}Text`)}</p>
+          </li>
+        ))}
+      </ol>
+    </div>
+  </section>
+
+  <section class="section ground-surface" id="education" aria-labelledby="edu-h">
+    <div class="wrap">
+      <div class="section-head">
+        <h2 id="edu-h">{tr('about.edu.title')} <span class="muted">{tr('about.edu.titleMuted')}</span></h2>
+      </div>
+      <div class="grid">
+        <article class="facts-card span-6 edu-card">
+          <p class="t-label muted">{tr('about.edu.uniLabel')}</p>
+          <h3>{tr('about.edu.uniName')}</h3>
+          <dl>
+            <div><dt>{tr('about.edu.uniMajorLabel')}</dt><dd>{tr('about.edu.uniMajor')}</dd></div>
+            <div><dt>{tr('about.edu.uniYearLabel')}</dt><dd>{tr('about.edu.uniYear')}</dd></div>
+            <div><dt>{tr('about.edu.cityLabel')}</dt><dd>{tr('about.edu.uniCity')}</dd></div>
+          </dl>
+        </article>
+        <article class="facts-card span-6 edu-card">
+          <p class="t-label muted">{tr('about.edu.schoolLabel')}</p>
+          <h3>{tr('about.edu.schoolName')}</h3>
+          <dl>
+            <div><dt>{tr('about.edu.schoolProfileLabel')}</dt><dd>{tr('about.edu.schoolProfile')}</dd></div>
+            <div><dt>{tr('about.edu.cityLabel')}</dt><dd>{tr('about.edu.schoolCity')}</dd></div>
+          </dl>
+          <p class="t-small muted edu-note">{tr('about.edu.schoolNote')}</p>
+        </article>
+      </div>
+    </div>
+  </section>
+</BaseLayout>
+
+<style>
+  .edu-card { background: var(--p-bg); border: 1px solid var(--line); min-height: 360px; display: flex; flex-direction: column; }
+  .edu-card h3 { margin-top: var(--s-3); }
+  .edu-note { margin-top: auto; padding-top: var(--s-5); }
+  @media (max-width: 639px) { .edu-card { min-height: 0; } .edu-card + .edu-card { margin-top: var(--s-4); } }
+</style>

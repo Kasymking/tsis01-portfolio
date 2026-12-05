@@ -1,0 +1,120 @@
+---
+/** Home (FR-01, AC-01): name, photo, short intro, the language switcher in the header. */
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import PhotoSlot from '../../components/PhotoSlot.astro';
+import Arrow from '../../components/Arrow.astro';
+import fs from 'node:fs';
+import path from 'node:path';
+import { languages, localizedPath, useTranslations, type Lang } from '../../i18n/utils';
+
+export function getStaticPaths() {
+  return languages.map((lang) => ({ params: { lang } }));
+}
+
+const lang = Astro.params.lang as Lang;
+const tr = useTranslations(lang);
+const initial = tr('meta.siteName').charAt(0);
+const whoami = tr('home.hero.floatTitle');
+
+// Lucide line icons (ISC), inlined so they take the text colour
+const icon = (name: string) => fs.readFileSync(path.join(process.cwd(), 'public', 'img', 'icons', 'ui-' + name + '.svg'), 'utf8').replace('<svg', '<svg aria-hidden="true" focusable="false"');
+const cards = [
+  { slug: 'about', key: 'about', n: '01', icon: icon('graduation-cap') },
+  { slug: 'portfolio', key: 'portfolio', n: '02', icon: icon('book-open') },
+  { slug: 'projects', key: 'projects', n: '03', icon: icon('code-xml') },
+  { slug: 'activities', key: 'activities', n: '04', icon: icon('trophy') },
+  { slug: 'plans', key: 'plans', n: '05', icon: icon('rocket') },
+  { slug: 'contact', key: 'contact', n: '06', icon: icon('mail') },
+];
+---
+<BaseLayout lang={lang} page="home" slug="" moments={['liquid-hover', 'counter-rolls']}>
+  <section class="hero hero--split bg-topglow" data-enter aria-labelledby="hero-h">
+    <div class="wrap"><div class="hero-text grid hero__grid">
+      <div class="hero__text span-5">
+        <p class="hero__kicker"><span class="dot" aria-hidden="true"></span>{tr('home.hero.kicker')}</p>
+        <h1 id="hero-h">{tr('home.hero.title')}</h1>
+        <p class="hero__lead">{tr('home.hero.lead')}</p>
+        <div class="btn-row">
+          <a class="btn btn--primary" href={localizedPath(lang, 'projects')}>{tr('home.hero.cta')}<Arrow /></a>
+          <a class="btn btn--secondary" href={localizedPath(lang, 'contact')}>{tr('home.hero.cta2')}</a>
+        </div>
+      </div>
+      <!-- PHOTO SLOT: public/img/profile.webp (portrait, about 1200x1500). liquid-hover ripples it under the pointer. -->
+      <div class="hero__media span-6 start-7" data-moment="liquid-hover" data-moment-opts='{"strength": 0.7}'>
+        <PhotoSlot file="profile.webp" alt={tr('home.hero.photoAlt')} mark={initial} priority />
+        <div class="ly-float">
+          <div class="ly-float__row" translate="no"><span class="ly-live whoami">$ {tr('home.hero.floatRow')}</span><span class="whoami">2026</span></div>
+          <div class="ly-float__title whoami" translate="no"><span class="whoami__out" data-typed style={`--chars:${whoami.length}`}>{whoami}</span><span class="whoami__caret" aria-hidden="true"></span></div>
+        </div>
+      </div>
+    </div></div>
+  </section>
+
+
+  <section class="section statement" id="numbers" aria-labelledby="numbers-h">
+    <div class="wrap">
+      <div class="section-head">
+        <h2 id="numbers-h">{tr('home.stats.title')} <span class="muted">{tr('home.stats.titleMuted')}</span></h2>
+      </div>
+      <div class="grid stats--big" data-moment="counter-rolls">
+        {[1, 2, 3, 4].map((n) => (
+          <div class="stat span-3">
+            <p class="t-stat">{tr(`home.stats.s${n}`)}</p>
+            <p class="t-small">{tr(`home.stats.s${n}Label`)}</p>
+          </div>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <section class="section ground-surface" id="map" aria-labelledby="map-h">
+    <div class="wrap">
+      <div class="section-head">
+        <h2 id="map-h">{tr('home.map.title')} <span class="muted">{tr('home.map.titleMuted')}</span></h2>
+      </div>
+      <div class="grid map-grid">
+        {cards.map((c) => (
+          <a class="card map-card span-4" href={localizedPath(lang, c.slug)}>
+            <span class="map-card__top"><span class="map-card__icon" set:html={c.icon} /><span class="map-card__n">{c.n}</span></span>
+            <h3>{tr(`home.map.${c.key}`)}</h3>
+            <p>{tr(`home.map.${c.key}Line`)}</p>
+            <span class="link map-card__go">{tr('home.map.open')}</span>
+          </a>
+        ))}
+      </div>
+    </div>
+  </section>
+</BaseLayout>
+
+<style>
+  /* the title names the course and the university: 60px keeps it to three lines in the five-column text half */
+  .hero__text h1 { font-size: clamp(40px, 4.2vw, 60px); }
+  .stats--big { margin-top: var(--s-8); row-gap: var(--s-7); }
+  .stat { display: flex; flex-direction: column; padding-top: var(--s-5); border-top: 1px solid var(--line); }
+  .stats--big .t-stat { font-size: clamp(64px, 9vw, 144px); line-height: 1; letter-spacing: -0.05em; }
+  .stats--big .t-small { margin-top: var(--s-4); font-size: var(--t-body); color: var(--ink); max-width: 24ch; }
+  .map-grid { row-gap: var(--s-4); }
+  .map-card {
+    display: grid; align-content: start; gap: var(--s-2); min-height: 196px; text-decoration: none; color: inherit;
+    /* a lit card: the accent glows from the icon's corner, so each page reads as its own panel */
+    background-image: radial-gradient(120% 90% at 0% 0%, color-mix(in oklab, var(--accent) 22%, transparent), transparent 62%);
+  }
+  .map-card__top { display: flex; align-items: center; justify-content: space-between; margin-bottom: var(--s-3); }
+  .map-card__icon { display: grid; place-items: center; width: 44px; height: 44px; border-radius: 12px; background: color-mix(in oklab, var(--accent) 16%, transparent); color: var(--accent); }
+  .map-card__icon :global(svg) { width: 22px; height: 22px; }
+  .map-card__n { font: 500 var(--t-label)/1 var(--font-mono); color: var(--muted); }
+  .map-card__go { margin-top: auto; padding-top: var(--s-4); justify-self: start; }
+  @media (min-width: 640px) and (max-width: 1023px) {
+    .stat.span-3 { grid-column: auto / span 6; }
+    .map-card.span-4 { grid-column: auto / span 6; min-height: 0; }
+  }
+  @media (max-width: 639px) {
+    .stat.span-3 { grid-column: auto / span 6; }
+    .stats--big .t-stat { font-size: 30px; }
+    .map-card.span-4 { grid-column: auto / span 6; min-height: 152px; padding: var(--s-4); }
+    .map-card p, .map-card__go { display: none; }
+    .map-card h3 { font-size: var(--t-body); }
+    .hero .btn-row { flex-direction: row; }
+    .hero .btn-row .btn { flex: 1 1 0; width: auto; padding-inline: var(--s-3); }
+  }
+</style>

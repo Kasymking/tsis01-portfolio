@@ -1,0 +1,44 @@
+---
+/** Future Plans (FR-08, AC-07): study and career plans. */
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import PageHero from '../../components/PageHero.astro';
+import { languages, useTranslations, type Lang } from '../../i18n/utils';
+
+export function getStaticPaths() {
+  return languages.map((lang) => ({ params: { lang } }));
+}
+const lang = Astro.params.lang as Lang;
+const tr = useTranslations(lang);
+---
+<BaseLayout lang={lang} page="plans" slug="plans" moments={['word-highlight']}>
+  <PageHero lang={lang} page="plans" target="plan" ground="bg-liquid" index="05" />
+
+  <section class="section" id="plan" aria-labelledby="plan-h">
+    <div class="wrap">
+      <div class="section-head">
+        <h2 id="plan-h">{tr('plans.road.title')} <span class="muted">{tr('plans.road.titleMuted')}</span></h2>
+      </div>
+      <ol class="road">
+        {[1, 2, 3].map((n) => (
+          <li>
+            <span class="road__n" aria-hidden="true">0{n}</span>
+            <span class="road__when">{tr(`plans.road.s${n}When`)}</span>
+            <h3>{tr(`plans.road.s${n}Title`)}</h3>
+            <p>{tr(`plans.road.s${n}Text`)}</p>
+          </li>
+        ))}
+      </ol>
+    </div>
+  </section>
+
+  <section class="section statement ground-surface" id="why" data-moment="word-highlight" aria-labelledby="why-h">
+    <div class="wrap">
+      <p class="t-label muted" id="why-h">{tr('plans.statement.label')}</p>
+      <p class="statement__text mo-wh__text">{tr('plans.statement.text')}</p>
+    </div>
+  </section>
+</BaseLayout>
+
+<style>
+  .statement__text { margin-top: var(--s-6); font: var(--display-weight) clamp(32px, 4.4vw, 64px)/1.12 var(--font-display); letter-spacing: var(--display-tracking); max-width: 22ch; }
+</style>

@@ -1,0 +1,52 @@
+---
+/**
+ * The root "/" (FR-03, DD-02): sends the visitor to the saved language, else the browser's,
+ * else English. Without JavaScript it shows three links.
+ */
+import '../styles/global.css';
+import { languages, localizedPath, t } from '../i18n/utils';
+const site = Astro.site?.toString().replace(/\/$/, '') ?? '';
+---
+<!doctype html>
+<html lang="en" data-type="software" data-radius="soft" data-buttons="pill">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Kasym Akhali · Қасым Ахали · Касым Ахали</title>
+<meta name="description" content="Personal site of Kasymzhomart Akhali, Software Engineering student at KBTU: in Kazakh, Russian and English.">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<meta name="theme-color" content="#0a0d14">
+{languages.map((l) => <link rel="alternate" hreflang={l} href={`${site}${localizedPath(l)}`} />)}
+<link rel="alternate" hreflang="x-default" href={`${site}/`}>
+<script is:inline>
+  (function () {
+    var langs = ['kk', 'ru', 'en'], pick = null;
+    try { pick = localStorage.getItem('lang'); } catch (e) {}
+    if (langs.indexOf(pick) < 0) {
+      var nav = (navigator.languages || [navigator.language || '']).map(function (x) { return String(x).slice(0, 2).toLowerCase(); });
+      for (var i = 0; i < nav.length && !pick; i++) if (langs.indexOf(nav[i]) >= 0) pick = nav[i];
+    }
+    if (langs.indexOf(pick) < 0) pick = 'en';
+    location.replace('/' + pick + '/');
+  })();
+</script>
+<link rel="stylesheet" href="/assets/system.css">
+</head>
+<body>
+<main id="top" class="root-pick">
+  <div class="wrap">
+    <p class="t-label muted">Kasym Akhali</p>
+    <h1>{languages.map((l) => t(l, 'root.lead')).join(' · ')}</h1>
+    <ul class="root-pick__list tw:flex tw:flex-wrap tw:gap-3 tw:list-none tw:p-0 tw:mt-8">
+      {languages.map((l) => (
+        <li><a class="btn btn--secondary" href={localizedPath(l)} lang={l} hreflang={l}>{t(l, `lang.${l}Full`)}</a></li>
+      ))}
+    </ul>
+  </div>
+</main>
+<style>
+  .root-pick { min-height: 100svh; display: grid; align-items: center; }
+  .root-pick h1 { margin-top: var(--s-4); font-size: var(--t-h2); }
+</style>
+</body>
+</html>
