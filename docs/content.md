@@ -87,7 +87,7 @@ Not listed: Physical Education; Russian Language (in progress).
 - Contact form on the site (messages are stored privately).
 - GitHub: https://github.com/Kasymking
 - LinkedIn: https://www.linkedin.com/in/kasymzhomart-akhali-b7552227a/
-- Telegram: @qasym00l (https://t.me/qasym00l)
+- Telegram: не публикуется (решение автора: небезопасно)
 - NOT published: phone, home address, personal email, grades, student ID, documents.
 
 ## Photos (put files in docs/photos/)

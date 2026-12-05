@@ -18,7 +18,7 @@
 
 - О чём был школьный сайт 8 класса: `projects.list.p1Text`.
 - Активности в университете (клубы, хакатоны, волонтёрство), если есть: можно добавить плитку в `activities.hobbies`.
-- LinkedIn / Telegram, если хочешь их публиковать: ссылки в `src/components/Footer.astro` и `src/pages/[lang]/contact.astro`.
+- LinkedIn (уже на сайте); Telegram решено не публиковать: ссылки в `src/components/Footer.astro` и `src/pages/[lang]/contact.astro`.
 - Первый курс (2024–2025) в учебном портфолио, если нужен.
 
 ## Ссылки
