@@ -1,0 +1,25 @@
+# dependencies and build output
+node_modules/
+dist/
+.astro/
+
+# secrets: never in Git (FTP password lives only in a password manager)
+.env
+.env.*
+!.env.example
+
+# form submissions and rate-limit state written by contact.php
+data/*.csv
+public/data/*.csv
+public/data/*.json
+**/data/messages.csv
+**/data/rate.json
+
+# local tool output
+.taste-skill/chrome-*/
+.taste-skill/shots/
+.taste-skill/gate/
+shots/
+*.log
+.DS_Store
+Thumbs.db
