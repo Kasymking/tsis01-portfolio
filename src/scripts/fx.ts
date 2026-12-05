@@ -39,6 +39,7 @@ function pixelTitle(h: HTMLElement) {
   const PAD = 24, FLING = 260, STEP = 2;
   let pts: Px[] = [], W = 0, H = 0, ink = '#fff', colours: string[] = [], dpr = 1;
   let intro = 1, scroll = 0, drawn = -1;
+  const crisp = document.createElement('canvas');
 
   function build() {
     const r = h.getBoundingClientRect();
@@ -48,18 +49,26 @@ function pixelTitle(h: HTMLElement) {
     canvas.style.width = `${W + PAD + FLING}px`; canvas.style.height = `${H + PAD * 2 + 80}px`;
     const cs = getComputedStyle(h);
     ink = cs.color; colours = PALETTE();
-    // draw the words where the browser laid them out, then sample a lattice of the inked pixels
+    // draw the words where the browser laid them out: once crisp (what stays in place is painted from it),
+    // once at 1x to sample a lattice of the inked pixels (the pieces that fly)
+    const words: [string, number, number][] = [];
+    const font = `${cs.fontStyle} ${cs.fontWeight} ${cs.fontSize} ${cs.fontFamily}`;
+    const spacing = cs.letterSpacing === 'normal' ? '0px' : cs.letterSpacing;
+    const setup = (g: CanvasRenderingContext2D, colour: string) => {
+      g.font = font;
+      if ('letterSpacing' in g) (g as any).letterSpacing = spacing;
+      g.fillStyle = colour;
+    };
     const off = document.createElement('canvas');
     off.width = W; off.height = H;
     const o = off.getContext('2d', { willReadFrequently: true })!;
-    o.font = `${cs.fontStyle} ${cs.fontWeight} ${cs.fontSize} ${cs.fontFamily}`;
-    if ('letterSpacing' in o) (o as any).letterSpacing = cs.letterSpacing === 'normal' ? '0px' : cs.letterSpacing;
-    o.fillStyle = '#000';
+    setup(o, '#000');
     const m = o.measureText('Hg');
     const asc = m.fontBoundingBoxAscent || parseFloat(cs.fontSize) * 0.8, desc = m.fontBoundingBoxDescent || parseFloat(cs.fontSize) * 0.2;
     const walker = document.createTreeWalker(h, NodeFilter.SHOW_TEXT);
     const range = document.createRange();
     for (let n = walker.nextNode(); n; n = walker.nextNode()) {
+      if ((n.parentElement as HTMLElement).closest('canvas')) continue;
       const text = n.textContent || '';
       const re = /\S+/g;
       for (let w = re.exec(text); w; w = re.exec(text)) {
@@ -68,14 +77,19 @@ function pixelTitle(h: HTMLElement) {
         if (!rects.length) continue;
         // a word broken over two lines (rare in a title) is drawn on its first line
         const b = rects[0];
-        const y = b.top - r.top + asc * (b.height / (asc + desc));
-        o.fillText(w[0], b.left - r.left, y);
+        words.push([w[0], b.left - r.left, b.top - r.top + asc * (b.height / (asc + desc))]);
       }
     }
+    words.forEach(([w, x, y]) => o.fillText(w, x, y));
+    crisp.width = W * dpr; crisp.height = H * dpr;
+    const cg = crisp.getContext('2d')!;
+    cg.scale(dpr, dpr);
+    setup(cg, ink);
+    words.forEach(([w, x, y]) => cg.fillText(w, x, y));
     const data = o.getImageData(0, 0, W, H).data;
     pts = [];
     for (let y = 0; y < H; y += STEP) for (let x = 0; x < W; x += STEP) {
-      if (data[(y * W + x) * 4 + 3] < 110) continue;
+      if (data[(y * W + x) * 4 + 3] < 40) continue;
       const k = x / W;
       pts.push({
         x, y,
@@ -96,17 +110,21 @@ function pixelTitle(h: HTMLElement) {
     ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
     ctx.clearRect(0, 0, W + PAD + FLING, H + PAD * 2 + 80);
     if (p <= 0) return;
-    // one pass per colour: index 0 is the title's own ink, the rest the confetti
+    // the title as the browser sets it, with a hole wherever a pixel has left
+    ctx.drawImage(crisp, 0, PAD, W, H);
+    ctx.globalCompositeOperation = 'destination-out';
+    for (const q of pts) if (p * 1.8 - q.d > 0) ctx.fillRect(q.x, PAD + q.y, STEP, STEP);
+    ctx.globalCompositeOperation = 'source-over';
+    // the pixels in flight, one pass per colour: index 0 is the title's own ink, the rest the confetti
     for (let c = 0; c <= colours.length; c++) {
       ctx.fillStyle = c === 0 ? ink : colours[c - 1];
       for (const q of pts) {
         const t = clamp((p * 1.8 - q.d) / 0.75);
-        if ((t < 0.08 ? 0 : q.c) !== c) continue;
-        if (t >= 1) continue;
+        if (t <= 0 || t >= 1 || (t < 0.08 ? 0 : q.c) !== c) continue;
         const e = t * t * (3 - 2 * t);
         ctx.globalAlpha = 1 - t * t;
         const s = q.w * (1 - t * 0.4);
-        ctx.fillRect(PAD * 0 + q.x + q.dx * e, PAD + q.y + q.dy * e - 26 * Math.sin(t * Math.PI) * (q.c % 2 ? 1 : -0.4), s, s);
+        ctx.fillRect(q.x + q.dx * e, PAD + q.y + q.dy * e - 26 * Math.sin(t * Math.PI) * (q.c % 2 ? 1 : -0.4), s, s);
       }
     }
     ctx.globalAlpha = 1;
