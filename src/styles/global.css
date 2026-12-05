@@ -94,24 +94,21 @@
 /* ---- the terminal line in the hero's float card: types once on load, rests under reduced motion */
 .whoami { font-family: var(--font-mono); }
 .whoami__out { display: inline-block; overflow: hidden; white-space: nowrap; vertical-align: bottom; }
-html.m-ready .whoami__out[data-typed] { animation: type-in 1.6s steps(var(--chars, 28), end) .5s both; }
-.whoami__caret { display: inline-block; width: .55em; height: 1.1em; margin-left: 2px; vertical-align: -0.15em; background: var(--accent); animation: caret 1s steps(1) 4 2.1s both; }
-@keyframes type-in { from { max-width: 0; } to { max-width: 100%; } }
-@keyframes caret { 50% { opacity: 0; } }
+html.mo-js .whoami__out[data-typed] { animation: type-in 1.4s steps(var(--chars, 28), end) 1.75s both; }
+.whoami__caret { display: inline-block; width: .55em; height: 1.1em; margin-left: 2px; vertical-align: -0.15em; background: var(--accent); animation: caret 1s steps(1) 4 3.15s both; }
+@keyframes type-in { from { clip-path: inset(0 100% 0 0); } to { clip-path: inset(0); } }
+@keyframes caret { 0% { opacity: 0; } 50% { opacity: 1; } }
 @media (prefers-reduced-motion: reduce) {
-  html.m-ready .whoami__out[data-typed] { animation: none; }
+  html.mo-js .whoami__out[data-typed] { animation: none; }
   .whoami__caret { animation: none; }
 }
 
 /* ---- a photograph slot the author fills later (docs/PHOTOS.md): a finished-looking ground until then */
 .slot {
   position: absolute; inset: 0; display: grid; place-items: center; overflow: hidden;
-  background:
-    radial-gradient(120% 80% at 20% 10%, color-mix(in oklab, var(--accent) 34%, transparent), transparent 60%),
-    radial-gradient(90% 70% at 90% 100%, color-mix(in oklab, var(--accent) 18%, transparent), transparent 70%),
-    var(--surface);
+  background: var(--surface);
 }
-.slot__mark { font: var(--display-weight) clamp(96px, 16vw, 220px)/1 var(--font-display); letter-spacing: -0.06em; color: color-mix(in oklab, var(--ink) 14%, transparent); user-select: none; }
+.slot__mark { font: var(--display-weight) clamp(96px, 16vw, 220px)/1 var(--font-display); letter-spacing: -0.06em; color: color-mix(in oklab, var(--ink) 9%, transparent); user-select: none; }
 .slot__note { position: absolute; left: var(--s-4); bottom: var(--s-4); padding: 6px 10px; border-radius: 6px; font: 500 13px/1.3 var(--font-mono); background: #ffd54a; color: #111; }
 
 /* ---- the commit-log timeline on About */
@@ -177,7 +174,7 @@ html.m-ready .whoami__out[data-typed] { animation: type-in 1.6s steps(var(--char
 @media (max-width: 639px) {
   .ly-float__title.whoami { font-size: 13px; }
   .whoami__out { white-space: normal; }
-  html.m-ready .whoami__out[data-typed] { animation: none; }
+  html.mo-js .whoami__out[data-typed] { animation: none; }
 }
 
 /* the diagram sits on the lit (pale) panel: its words take the dark ink there */
@@ -224,3 +221,31 @@ main section[id] { scroll-margin-top: calc(var(--nav, 72px) + 8px); }
 @media (max-width: 439px) {
   .nav__name { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
 }
+
+/* ---------------------------------------------------------------- the hero photograph renders like terminal output
+   The portrait is printed into its frame top to bottom in 16 steps, line by line, while an accent scan line rides the
+   printed edge; the print comes up from a flat grey to its colours, then the whoami card rises and types its line.
+   Only with script and motion: without either the photograph, the card and the line stand as written. */
+@media (prefers-reduced-motion: no-preference) {
+  html.mo-js:not([data-motion="off"]) [data-render] > .frame__img {
+    animation: render-rows 1.05s steps(16, end) .2s both, render-develop 1.3s cubic-bezier(.16, 1, .3, 1) .45s both;
+  }
+  html.mo-js:not([data-motion="off"]) [data-render]::after {
+    content: ""; position: absolute; inset: 0; z-index: 1; pointer-events: none;
+    background: linear-gradient(to bottom, var(--accent) 0 2px, transparent 2px);
+    animation: render-scan 1.05s steps(16, end) .2s both, render-scan-off .25s ease-out 1.25s both;
+  }
+  html.mo-js:not([data-motion="off"]) [data-render] > .ly-float {
+    animation: render-card .6s cubic-bezier(.16, 1, .3, 1) 1.25s both;
+  }
+}
+@keyframes render-rows { from { clip-path: inset(0 0 100% 0); } to { clip-path: inset(0); } }
+@keyframes render-develop { from { filter: grayscale(1) contrast(1.15) brightness(.8); } to { filter: none; } }
+@keyframes render-scan { from { transform: translateY(0); } to { transform: translateY(100%); } }
+@keyframes render-scan-off { to { opacity: 0; } }
+@keyframes render-card { from { opacity: 0; transform: translateY(14px); } }
+
+/* the whoami card's dot stands still: nothing on it is live */
+.ly-live::before { animation: none; }
+/* no sideways scroll from either root (the kit clips body only) */
+html { overflow-x: clip; }

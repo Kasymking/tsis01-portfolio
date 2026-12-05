@@ -11,10 +11,10 @@ export function getStaticPaths() {
 const lang = Astro.params.lang as Lang;
 const tr = useTranslations(lang);
 const hobbies = [
-  { n: 1, file: 'hobby-football.webp', mark: '⚽' },
-  { n: 2, file: 'hobby-filming.webp', mark: '▶' },
-  { n: 3, file: 'hobby-games.webp', mark: '◆' },
-  { n: 4, file: 'certificate-web.webp', mark: '✓' },
+  { n: 1, file: 'hobby-football.webp' },
+  { n: 2, file: 'hobby-filming.webp' },
+  { n: 3, file: 'hobby-games.webp' },
+  { n: 4, file: 'certificate-web.webp' },
 ];
 ---
 <BaseLayout lang={lang} page="activities" slug="activities">
@@ -47,7 +47,7 @@ const hobbies = [
         {hobbies.map((h) => (
           <article class="tile tile--portrait span-3">
             <!-- PHOTO SLOT: public/img/{h.file} -->
-            <div class="tile__media"><PhotoSlot file={h.file} alt={tr(`activities.hobbies.h${h.n}Alt`)} mark={h.mark} /></div>
+            <div class="tile__media"><PhotoSlot file={h.file} alt={tr(`activities.hobbies.h${h.n}Alt`)} mark={tr(`activities.hobbies.h${h.n}`).charAt(0)} /></div>
             <div class="tile__head"><h3>{tr(`activities.hobbies.h${h.n}`)}</h3></div>
             <p class="tile__facts">{tr(`activities.hobbies.h${h.n}Text`)}</p>
           </article>
@@ -58,7 +58,9 @@ const hobbies = [
 </BaseLayout>
 
 <style>
-  .sport-text { display: grid; align-content: space-between; gap: var(--s-6); min-height: 100%; }
+  .sport-text { display: grid; align-content: space-between; gap: var(--s-6); min-height: 100%; min-width: 0; }
+  /* three letters at most (CMS / КМС / СШК / KMS): sized to stay inside its half, never under the photograph */
+  .sport-text .bigword { font-size: clamp(88px, 11vw, 190px); }
   .sport-photo { position: relative; aspect-ratio: 4 / 3; border-radius: var(--r-lg); overflow: hidden; }
   .sport-photo :global(.slot__mark) { font-size: 160px; }
   #hobbies .tile__media :global(.slot__mark) { font-size: 96px; }
