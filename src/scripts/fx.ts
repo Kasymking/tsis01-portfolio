@@ -1,5 +1,6 @@
 /**
  * Motion layer, written for this site:
+ * 0. Pixel title: page titles assemble from pixels and break into them on scroll (real text, masked).
  * 1. Hover preview: over a list [data-hover-img] a picture follows the pointer on a WebGL quad that bends
  *    with the pointer's speed, inside a dotted frame, and wipes on a curve from one row's picture to the next.
  * 2. Dither develop: section photos appear as 1-bit dots that grow finer, then the photograph itself.
@@ -20,6 +21,138 @@ function colour(value: string, where: Element = document.body): string {
   return c;
 }
 const rgb01 = (c: string) => ((c.match(/[\d.]+/g) || ['255', '255', '255']).slice(0, 3).map((n) => Number(n) / 255) as [number, number, number]);
+
+/* ------------------------------------------------------------------ 0. pixel title */
+/* The h1 [data-px] assembles from coloured pixels on load and breaks into them as the hero scrolls away.
+   The words are never painted on a canvas: the h1 stays real text in the real font, and a CSS mask hides it
+   from the right edge exactly where its pixels have flown. The canvas, a sibling of the h1, draws only the
+   pixels in flight, so no display scaling can blur or block the letters. */
+const PALETTE = () => [colour('var(--accent)'), '#f4a3c8', '#8ecbff', '#ffd36e', '#9fe2a6', '#c8b6ff'];
+type Px = { x: number; y: number; dx: number; dy: number; d: number; c: number; w: number };
+
+function pixelTitle(h: HTMLElement) {
+  const hero = h.closest('section') as HTMLElement;
+  const host = h.parentElement as HTMLElement;
+  if (getComputedStyle(host).position === 'static') host.style.position = 'relative';
+  const canvas = document.createElement('canvas');
+  canvas.className = 'px-canvas';
+  canvas.setAttribute('aria-hidden', 'true');
+  h.after(canvas);
+  const ctx = canvas.getContext('2d')!;
+  // LEAD: how far the break travels across the title; SPREAD: how ragged its edge is
+  const PAD = 24, FLING = 260, STEP = 2, LEAD = 0.6, SPREAD = 0.12;
+  let pts: Px[] = [], W = 0, H = 0, ink = '#fff', colours: string[] = [], dpr = 1;
+  let intro = 1, scroll = 0, drawn = -1;
+
+  function build() {
+    const r = h.getBoundingClientRect();
+    W = Math.ceil(h.offsetWidth); H = Math.ceil(h.offsetHeight);
+    dpr = Math.min(2, devicePixelRatio || 1);
+    const cw = W + FLING, ch = H + PAD * 2 + 80;
+    canvas.width = Math.round(cw * dpr); canvas.height = Math.round(ch * dpr);
+    canvas.style.width = `${cw}px`; canvas.style.height = `${ch}px`;
+    canvas.style.left = `${h.offsetLeft}px`; canvas.style.top = `${h.offsetTop - PAD}px`;
+    const cs = getComputedStyle(h);
+    ink = cs.color; colours = PALETTE();
+    // sample where the browser laid the words out (at 1x: these points only seed the pixels that fly)
+    const off = document.createElement('canvas');
+    off.width = W; off.height = H;
+    const o = off.getContext('2d', { willReadFrequently: true })!;
+    o.font = `${cs.fontStyle} ${cs.fontWeight} ${cs.fontSize} ${cs.fontFamily}`;
+    if ('letterSpacing' in o) (o as any).letterSpacing = cs.letterSpacing === 'normal' ? '0px' : cs.letterSpacing;
+    o.fillStyle = '#000';
+    const m = o.measureText('Hg');
+    const asc = m.fontBoundingBoxAscent || parseFloat(cs.fontSize) * 0.8, desc = m.fontBoundingBoxDescent || parseFloat(cs.fontSize) * 0.2;
+    // rects are read relative to the h1's own box, so a transform from the entrance cancels out
+    const sx = W / (r.width || W), sy = H / (r.height || H);
+    const walker = document.createTreeWalker(h, NodeFilter.SHOW_TEXT);
+    const range = document.createRange();
+    for (let n = walker.nextNode(); n; n = walker.nextNode()) {
+      const text = n.textContent || '';
+      const re = /\S+/g;
+      for (let w = re.exec(text); w; w = re.exec(text)) {
+        range.setStart(n, w.index); range.setEnd(n, w.index + w[0].length);
+        const b = range.getClientRects()[0];
+        if (!b) continue;
+        o.fillText(w[0], (b.left - r.left) * sx, (b.top - r.top) * sy + asc * ((b.height * sy) / (asc + desc)));
+      }
+    }
+    const data = o.getImageData(0, 0, W, H).data;
+    pts = [];
+    for (let y = 0; y < H; y += STEP) for (let x = 0; x < W; x += STEP) {
+      if (data[(y * W + x) * 4 + 3] < 110) continue;
+      const k = x / W;
+      pts.push({
+        x, y,
+        dx: (0.35 + Math.random() * 0.9) * FLING * (0.4 + k * 0.6),
+        dy: (Math.random() - 0.62) * 90,
+        d: (1 - k) * LEAD + Math.random() * SPREAD,   // the right of the title goes first
+        c: 1 + Math.floor(Math.random() * colours.length),
+        w: Math.random() < 0.18 ? STEP * 1.5 : STEP,
+      });
+    }
+    drawn = -1;
+  }
+
+  function mask(p: number) {
+    if (p <= 0) { h.style.maskImage = h.style.webkitMaskImage = ''; return; }
+    // the text stays solid left of a (no pixel has left there yet) and is gone right of b (all have)
+    const a = (1 - (p * 1.8) / LEAD) * 100, b = (1 - (p * 1.8 - SPREAD) / LEAD) * 100;
+    const g = `linear-gradient(90deg, #000 ${a.toFixed(2)}%, transparent ${b.toFixed(2)}%)`;
+    h.style.maskImage = g; h.style.webkitMaskImage = g;
+  }
+
+  function draw(p: number) {
+    if (p === drawn) return;
+    drawn = p;
+    ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+    ctx.clearRect(0, 0, W + FLING, H + PAD * 2 + 80);
+    if (p > 0) for (let c = 0; c <= colours.length; c++) {
+      ctx.fillStyle = c === 0 ? ink : colours[c - 1];
+      for (const q of pts) {
+        const t = clamp((p * 1.8 - q.d) / 0.75);
+        if (t <= 0 || t >= 1 || (t < 0.08 ? 0 : q.c) !== c) continue;
+        const e = t * t * (3 - 2 * t);
+        ctx.globalAlpha = 1 - t * t;
+        const s = q.w * (1 - t * 0.4);
+        ctx.fillRect(q.x + q.dx * e, PAD + q.y + q.dy * e - 26 * Math.sin(t * Math.PI) * (q.c % 2 ? 1 : -0.4), s, s);
+      }
+    }
+    ctx.globalAlpha = 1;
+    mask(p);
+  }
+
+  const frame = () => draw(Math.max(intro, scroll) > 0.001 ? Math.max(intro, scroll) : 0);
+
+  function onScroll() {
+    const r = hero.getBoundingClientRect();
+    // the title breaks up over the first two thirds of the hero leaving the screen
+    scroll = clamp(-r.top / (Math.max(r.height, innerHeight * 0.6) * 0.66));
+    if (intro <= 0) frame();
+  }
+
+  let rt = 0;
+  const rebuild = () => { cancelAnimationFrame(rt); rt = requestAnimationFrame(() => { build(); frame(); }); };
+
+  const start = () => {
+    build();
+    onScroll();
+    html.classList.remove('px-wait');
+    const t0 = performance.now(), dur = 1400;
+    const tick = (now: number) => {
+      const k = clamp((now - t0) / dur);
+      intro = Math.pow(1 - k, 3);   // ease out: fast in, settling at the end
+      frame();
+      if (k < 1) requestAnimationFrame(tick); else { intro = 0; frame(); }
+    };
+    requestAnimationFrame(tick);
+  };
+  (document.fonts ? Promise.race([document.fonts.ready, new Promise((r) => setTimeout(r, 1200))]) : Promise.resolve()).then(start);
+
+  addEventListener('scroll', onScroll, { passive: true });
+  addEventListener('resize', rebuild);
+  new MutationObserver(rebuild).observe(html, { attributes: true, attributeFilter: ['data-theme'] });
+}
 
 /* ------------------------------------------------------------------ 1. hover preview */
 const VERT = `attribute vec2 a; varying vec2 v; uniform vec2 res, pos, size, bend; uniform float scale;
@@ -283,6 +416,7 @@ function smoothWheel() {
 
 /* ------------------------------------------------------------------ start */
 if (!reduced()) {
+  document.querySelectorAll<HTMLElement>('h1[data-px]').forEach(pixelTitle);
   if (matchMedia('(hover: hover) and (pointer: fine)').matches) document.querySelectorAll<HTMLElement>('[data-hover-img]').forEach(hoverPreview);
   if (!matchMedia('(pointer: coarse)').matches) smoothWheel();
-}
+} else html.classList.remove('px-wait');

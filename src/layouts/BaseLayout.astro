@@ -72,6 +72,8 @@ const ogImage = `${site}/share.jpg`;
 <link rel="stylesheet" href="/assets/icons/icon.css">
 {diagrams && <link rel="stylesheet" href="/assets/diagrams/diagram.css">}
 <script is:inline>document.documentElement.classList.add('m-enter');setTimeout(()=>document.documentElement.classList.add('m-enter-done'),700)</script>
+<!-- the pixel title (fx.ts): the h1 waits unseen until its pixels start flying in, 2.5s at most -->
+<script is:inline>if(!matchMedia('(prefers-reduced-motion: reduce)').matches){document.documentElement.classList.add('px-wait');setTimeout(()=>document.documentElement.classList.remove('px-wait'),2500)}</script>
 <script is:inline src="/assets/backgrounds/backgrounds.js"></script>
 {moments.length > 0 && (
   <>
