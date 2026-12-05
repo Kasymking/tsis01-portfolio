@@ -41,7 +41,8 @@
     "colElsewhere": "Başka yerlerde",
     "privacy": "Gizlilik",
     "rights": "Metinler ve fotoğraflar: tüm hakları saklıdır. Kod: MIT.",
-    "github": "GitHub"
+    "github": "GitHub",
+    "credits": "Geçici fotoğraflar (Wikimedia Commons)"
   },
   "close": {
     "title": "Bir backend işiniz veya staj teklifiniz mi var?",
@@ -71,7 +72,8 @@
       "s3": "4",
       "s3Label": "dil: bu site bu dillerde yazıldı",
       "s4": "8",
-      "s4Label": "sınıf: ilk web sitemi o zaman yaptım"
+      "s4Label": "sınıf: ilk web sitemi o zaman yaptım",
+      "stackLabel": "Kullandığım araçlar"
     },
     "map": {
       "title": "Benimle ilgili her şey altı sayfada.",
@@ -213,10 +215,10 @@
     "list": {
       "title": "Projeler.",
       "titleMuted": "Her birinde rolüm yazıyor.",
-      "p1Title": "Okul web projesi",
-      "p1Text": "8. sınıfta bir web arayüz kodlama kursunu bitirdim ve bitirme projemi savundum: HTML, CSS ve JavaScript ile yapılmış bir web sitesi.",
-      "p1Stack": "HTML · CSS · JavaScript",
-      "p1Alt": "Okul web projemin ekran görüntüsü",
+      "p1Title": "Jamboflix, ilk web sitem",
+      "p1Text": "8. sınıfta bir web arayüz kodlama kursunu bitirdim ve bitirme projemi savundum: menüsü, film kartları, açılır bir satırı ve jQuery ile yazılmış video penceresi olan bir film kataloğu sayfası, Jamboflix.",
+      "p1Stack": "HTML · CSS · JavaScript · jQuery · Font Awesome",
+      "p1Alt": "Okul projem Jamboflix'in ilk ekranı: yıldızlı gökyüzü başlığı, menü ve bir buton",
       "p2Title": "Dium, kampüste önceden yemek siparişi platformu",
       "p2Text": "Bir KBTU ekip projesi. Rolüm sistem analizi ve gereksinimlerdi, ana geliştirme değil.",
       "p2Stack": "Sistem analizi · Gereksinimler · UML",
@@ -275,20 +277,20 @@
       "titleMuted": "9. sınıfta kazanıldı.",
       "big": "Bilek güreşi",
       "text": "Spor ustalığı adayı (KMS, Kazakçası ‘СШК’) ulusal bir spor unvanıdır. Bilek güreşinde 9. sınıftayken kazandım.",
-      "photoAlt": "Kasymzhomart bir bilek güreşi yarışmasında"
+      "photoAlt": "Yarışma masasında iki bilek güreşçisi"
     },
     "hobbies": {
       "title": "Hobiler.",
       "titleMuted": "Boş zamanımda yaptıklarım.",
       "h1": "Futbol",
       "h1Text": "Ders dışında oynadığım bir takım sporu.",
-      "h1Alt": "Kasymzhomart futbol oynarken",
+      "h1Alt": "Çimlerin üzerinde bir futbol topu",
       "h2": "Video kurgusu ve çekimi",
       "h2Text": "Video çekiyor ve CapCut'ta kurguluyorum.",
-      "h2Alt": "Kasymzhomart kamerayla çekim yaparken",
+      "h2Alt": "Dışarıda kamerayla çekim yapan bir kameraman",
       "h3": "Video oyunları",
       "h3Text": "Spor ve videonun yanında hobilerimden biri.",
-      "h3Alt": "Bir oyun düzeneği",
+      "h3Alt": "İki monitör, klavye ve fare olan bir oyun masası",
       "h4": "Web arayüz kodlama sertifikası",
       "h4Text": "8. sınıftaki kurstan, kişisel bilgiler gizlenmiş olarak gösteriliyor.",
       "h4Alt": "Kişisel bilgileri gizlenmiş web arayüz kodlama kursu sertifikası"

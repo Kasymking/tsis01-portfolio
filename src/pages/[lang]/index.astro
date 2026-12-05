@@ -15,6 +15,12 @@ const lang = Astro.params.lang as Lang;
 const tr = useTranslations(lang);
 const initial = tr('meta.siteName').charAt(0);
 const whoami = tr('home.hero.floatTitle');
+/* the tools from docs/content.md and the skills list, as a slow running row under the figures */
+const STACK: [string, string][] = [
+  ['html-5', 'HTML'], ['css', 'CSS'], ['javascript', 'JavaScript'], ['php', 'PHP'], ['python', 'Python'], ['java', 'Java'],
+  ['c-plusplus', 'C++'], ['typescript-icon', 'TypeScript'], ['astro-icon', 'Astro'], ['tailwindcss-icon', 'Tailwind CSS'],
+  ['git-icon', 'Git'], ['github-icon', 'GitHub'],
+];
 
 // Lucide line icons (ISC), inlined so they take the text colour
 const icon = (name: string) => fs.readFileSync(path.join(process.cwd(), 'public', 'img', 'icons', 'ui-' + name + '.svg'), 'utf8').replace('<svg', '<svg aria-hidden="true" focusable="false"');
@@ -62,6 +68,15 @@ const cards = [
             <p class="t-stat">{tr(`home.stats.s${n}`)}</p>
             <p class="t-small">{tr(`home.stats.s${n}Label`)}</p>
           </div>
+        ))}
+      </div>
+      <div class="stack-run" data-run role="region" aria-label={tr('home.stats.stackLabel')}>
+        {[0, 1].map((copy) => (
+          <ul class="stack-run__track" aria-hidden={copy === 1 ? 'true' : undefined} translate="no">
+            {STACK.map(([file, name]) => (
+              <li><img src={`/img/icons/${file}.svg`} alt="" width="28" height="28" loading="lazy" decoding="async" /><span>{name}</span></li>
+            ))}
+          </ul>
         ))}
       </div>
     </div>

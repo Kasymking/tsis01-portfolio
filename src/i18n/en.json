@@ -41,7 +41,8 @@
     "colElsewhere": "Elsewhere",
     "privacy": "Privacy",
     "rights": "Texts and photographs: all rights reserved. Code: MIT.",
-    "github": "GitHub"
+    "github": "GitHub",
+    "credits": "Stand-in photos (Wikimedia Commons)"
   },
   "close": {
     "title": "Have a backend task or an internship?",
@@ -71,7 +72,8 @@
       "s3": "4",
       "s3Label": "languages this site is written in",
       "s4": "8",
-      "s4Label": "grade: when I built my first website"
+      "s4Label": "grade: when I built my first website",
+      "stackLabel": "Tools I use"
     },
     "map": {
       "title": "Everything about me on six pages.",
@@ -213,10 +215,10 @@
     "list": {
       "title": "Projects.",
       "titleMuted": "My role is named in each one.",
-      "p1Title": "School web project",
-      "p1Text": "In 8th grade I completed a web layout course and defended a final project: a website built with HTML, CSS and JavaScript.",
-      "p1Stack": "HTML · CSS · JavaScript",
-      "p1Alt": "Screenshot of my school web project",
+      "p1Title": "Jamboflix, my first website",
+      "p1Text": "In 8th grade I completed a web layout course and defended my final project: Jamboflix, a film catalogue page with a menu, movie cards, an expandable row and a video pop-up written in jQuery.",
+      "p1Stack": "HTML · CSS · JavaScript · jQuery · Font Awesome",
+      "p1Alt": "First screen of Jamboflix, my school web project: a starry-sky header with a menu and a button",
       "p2Title": "Dium, campus pre-order food platform",
       "p2Text": "A KBTU team project. My role was system analysis and requirements, not the main development.",
       "p2Stack": "System analysis · Requirements · UML",
@@ -275,20 +277,20 @@
       "titleMuted": "Earned in 9th grade.",
       "big": "Armwrestling",
       "text": "Candidate Master of Sport (CMS, in Kazakh ‘СШК’) is a national sports title. I earned it in armwrestling while in 9th grade.",
-      "photoAlt": "Kasymzhomart at an armwrestling competition"
+      "photoAlt": "Two armwrestlers at a competition table"
     },
     "hobbies": {
       "title": "Hobbies.",
       "titleMuted": "What I do in my free time.",
       "h1": "Football",
       "h1Text": "A team sport I play outside of study.",
-      "h1Alt": "Kasymzhomart playing football",
+      "h1Alt": "A football on grass",
       "h2": "Video editing and filming",
       "h2Text": "I film videos and edit them in CapCut.",
-      "h2Alt": "Kasymzhomart filming with a camera",
+      "h2Alt": "A camera operator filming outdoors",
       "h3": "Video games",
       "h3Text": "One of my hobbies alongside sport and video.",
-      "h3Alt": "A gaming setup",
+      "h3Alt": "A gaming desk with two monitors, a keyboard and a mouse",
       "h4": "Web layout certificate",
       "h4Text": "From the course in 8th grade, shown with personal data hidden.",
       "h4Alt": "Web layout course certificate with personal data hidden"

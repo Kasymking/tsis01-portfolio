@@ -69,3 +69,38 @@ if (drawn.length && 'IntersectionObserver' in window && !matchMedia('(prefers-re
   }, { rootMargin: '0px 0px -15% 0px' });
   drawn.forEach((el) => io.observe(el));
 }
+
+// 5. reveals: headings, cards as a wave, photographs opening with the scan line, the footer name letter by letter.
+//    Nothing is hidden until this runs, and nothing at all with reduced motion.
+if ('IntersectionObserver' in window && !matchMedia('(prefers-reduced-motion: reduce)').matches) {
+  const root = document.documentElement;
+  const outside = (el: Element) => !el.closest('.hero, [data-draw], [data-moment]');
+  const seen = new IntersectionObserver((entries) => {
+    for (const e of entries) if (e.isIntersecting) { e.target.classList.add('is-in'); seen.unobserve(e.target); }
+  }, { rootMargin: '0px 0px -10% 0px' });
+  const mark = (el: Element, cls: string) => { el.classList.add(cls); seen.observe(el); };
+
+  document.querySelectorAll('main > section h2').forEach((h) => outside(h) && mark(h, 'rv-h'));
+
+  const groups = new Map<Element, number>();
+  document.querySelectorAll('main :is(.card, .facts-card, .tile, .contact-card, .stat, .chip, .t-card, .menu-card, .frame--photo)').forEach((el) => {
+    if (!outside(el)) return;
+    const parent = el.parentElement!;
+    const i = groups.get(parent) ?? 0;
+    groups.set(parent, i + 1);
+    (el as HTMLElement).style.setProperty('--i', String(Math.min(i, 10)));
+    mark(el, 'rv');
+  });
+
+  document.querySelectorAll('main :is(.frame__img, .tile__media > img, .slot)').forEach((img) => {
+    if (!outside(img)) return;
+    const box = img.parentElement!;
+    if (getComputedStyle(box).position === 'static') box.style.position = 'relative';
+    box.classList.add('rv-scan');
+    mark(img, 'rv-img');
+    seen.observe(box);
+  });
+
+  document.querySelectorAll('[data-letters]').forEach((el) => seen.observe(el));
+  root.classList.add('rv-ready');
+}

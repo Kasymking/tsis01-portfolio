@@ -12,6 +12,14 @@ const tr = useTranslations(lang);
 const name = tr('meta.siteName');
 const year = 2026;
 const GITHUB = 'https://github.com/Kasymking';
+/* the stand-in photographs on Activities (free licences, attribution required): replace them with the author's own
+   and drop the line; see docs/PHOTOS.md */
+const CREDITS = [
+  { by: 'Tino.morales', lic: 'CC BY-SA 4.0', page: 'https://commons.wikimedia.org/wiki/File:%D0%9B%D0%B0%D0%BB%D0%B5%D1%82%D0%B8%D0%BD-%D0%9A%D1%80%D1%8B%D0%BB%D0%BE%D0%B2_PAL_Russia_CUP.jpg' },
+  { by: 'Speedrunz', lic: 'CC BY 4.0', page: 'https://commons.wikimedia.org/wiki/File:Soccer_ball_on_grass.jpg' },
+  { by: 'Jacek Halicki', lic: 'CC BY-SA 4.0', page: 'https://commons.wikimedia.org/wiki/File:2016_Operator_kamery_w_czasie_pracy.JPG' },
+  { by: 'Shixart1985', lic: 'CC BY 2.0', page: 'https://commons.wikimedia.org/wiki/File:Dual_monitor_setup_in_a_gaming_room_with_keyboard_and_mouse_in_focus.jpg' },
+];
 ---
 <footer class="footer closing footer--dark ground-inverse" aria-labelledby="close-h">
   <div class="wrap">
@@ -20,7 +28,7 @@ const GITHUB = 'https://github.com/Kasymking';
         <div><h2 id="close-h">{tr('close.title')}</h2><p class="t-lead">{tr('close.lead')}</p></div>
         <a class="btn btn--primary" href={localizedPath(lang, 'contact')}>{tr('close.cta')}<Arrow /></a>
       </div>
-      <p class="close__word" aria-hidden="true">{name.split(' ')[0]}</p>
+      <p class="close__word" aria-hidden="true" data-letters>{[...name.split(' ')[0]].map((ch, i) => <span class="cw" style={`--i:${i}`}>{ch}</span>)}</p>
     </div>
     <div class="closing__links">
       <div class="grid">
@@ -56,6 +64,9 @@ const GITHUB = 'https://github.com/Kasymking';
         <span>&copy; {year} {name} &nbsp; <a href={`${localizedPath(lang, 'contact')}#privacy`}>{tr('footer.privacy')}</a></span>
         <span class="t-small muted">{tr('footer.rights')}</span>
       </div>
+      <p class="t-small muted footer__credits">{tr('footer.credits')}: {CREDITS.map((c, i) => (
+        <>{i > 0 && '; '}<a href={c.page} target="_blank" rel="noopener noreferrer">{c.by}</a>, {c.lic}</>
+      ))}.</p>
     </div>
   </div>
 </footer>
