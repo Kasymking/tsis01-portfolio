@@ -27,6 +27,9 @@ function applyTheme(theme: 'light' | 'dark') {
   if (theme === 'light') root.dataset.theme = 'light';
   else delete root.dataset.theme;
   themeColor?.setAttribute('content', theme === 'light' ? '#f3f5f8' : '#0a0d14');
+  // the kit reads <html data-tone> once on load to keep its dark footer dark on a dark page; a switch at run time
+  // must update it too, or the footer mixes the light ground with black (a grey band with dark text)
+  root.dataset.tone = theme;
   document.querySelectorAll('.theme-switch').forEach((b) => b.setAttribute('aria-pressed', String(theme === 'light')));
 }
 applyTheme(root.dataset.theme === 'light' ? 'light' : 'dark');
@@ -76,7 +79,12 @@ if ('IntersectionObserver' in window && !matchMedia('(prefers-reduced-motion: re
   const root = document.documentElement;
   const outside = (el: Element) => !el.closest('.hero, [data-draw], [data-moment]');
   const seen = new IntersectionObserver((entries) => {
-    for (const e of entries) if (e.isIntersecting) { e.target.classList.add('is-in'); seen.unobserve(e.target); }
+    for (const e of entries) if (e.isIntersecting) {
+      e.target.classList.add('is-in');
+      // a photo fully masked by its own clip-path never reports itself, so its frame opens it
+      e.target.querySelectorAll(':scope > .rv-img').forEach((img) => img.classList.add('is-in'));
+      seen.unobserve(e.target);
+    }
   }, { rootMargin: '0px 0px -10% 0px' });
   const mark = (el: Element, cls: string) => { el.classList.add(cls); seen.observe(el); };
 
@@ -97,7 +105,7 @@ if ('IntersectionObserver' in window && !matchMedia('(prefers-reduced-motion: re
     const box = img.parentElement!;
     if (getComputedStyle(box).position === 'static') box.style.position = 'relative';
     box.classList.add('rv-scan');
-    mark(img, 'rv-img');
+    img.classList.add('rv-img');
     seen.observe(box);
   });
 

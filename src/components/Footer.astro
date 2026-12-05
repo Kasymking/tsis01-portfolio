@@ -12,6 +12,8 @@ const tr = useTranslations(lang);
 const name = tr('meta.siteName');
 const year = 2026;
 const GITHUB = 'https://github.com/Kasymking';
+const LINKEDIN = 'https://www.linkedin.com/in/kasymzhomart-akhali-b7552227a/';
+const TELEGRAM = 'https://t.me/qasym00l';
 /* the stand-in photographs on Activities (free licences, attribution required): replace them with the author's own
    and drop the line; see docs/PHOTOS.md */
 const CREDITS = [
@@ -56,6 +58,8 @@ const CREDITS = [
           <h3>{tr('footer.colElsewhere')}</h3>
           <ul>
             <li><a href={GITHUB} target="_blank" rel="noopener noreferrer">{tr('footer.github')}</a></li>
+            <li><a href={LINKEDIN} target="_blank" rel="noopener noreferrer">LinkedIn</a></li>
+            <li><a href={TELEGRAM} target="_blank" rel="noopener noreferrer">Telegram</a></li>
             <li><a href={`${localizedPath(lang, 'contact')}#privacy`}>{tr('footer.privacy')}</a></li>
           </ul>
         </div>

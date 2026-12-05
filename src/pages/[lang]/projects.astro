@@ -12,6 +12,8 @@ const lang = Astro.params.lang as Lang;
 const tr = useTranslations(lang);
 const REPO = 'https://github.com/Kasymking';
 const DIUM = 'https://dium.kz/';
+const DIUM_COMMITS = 'https://github.com/crapxxi/dium-frontend/commits?author=Kasymking';
+const BUDGET = 'https://github.com/omkas07/STUDbudget';
 
 // the Dium flow as a diagram card (assets/diagrams, layout "timeline")
 const dium = {
@@ -50,6 +52,7 @@ const skills = [
             <p class="project__stack" translate="no">{tr('projects.list.p2Stack')}</p>
             <div class="project__links">
               <a class="link" href={DIUM} target="_blank" rel="noopener noreferrer">{tr('projects.list.p2Link')}<span class="sr-only"> ({tr('projects.list.newTab')})</span></a>
+              <a class="link" href={DIUM_COMMITS} target="_blank" rel="noopener noreferrer">{tr('projects.list.p2Code')}<span class="sr-only"> ({tr('projects.list.newTab')})</span></a>
             </div>
             <div class="panel" data-visual>
               <div class="dg" data-diagram><script type="application/json" set:html={JSON.stringify(dium)} /></div>
@@ -93,14 +96,24 @@ const skills = [
         </div>
       </div>
       <div class="grid">
-        <article class="card card--row card--open span-6 m-nolift">
+        <article class="card card--row card--open span-4 m-nolift">
+          <h3>{tr('projects.list.p5Title')}</h3>
+          <p>{tr('projects.list.p5Text')}</p>
+          <p class="project__stack" translate="no">{tr('projects.list.p5Stack')}</p>
+          <div class="project__links">
+            <a class="link" href={BUDGET} target="_blank" rel="noopener noreferrer">{tr('projects.list.p5Link')}<span class="sr-only"> ({tr('projects.list.newTab')})</span></a>
+          </div>
+          <!-- a screenshot of the app with test data (no real person's budget) -->
+          <div class="panel"><PhotoSlot file="project-budget.webp" alt={tr('projects.list.p5Alt')} mark="₸" width={1440} height={900} position="0% 0%" /></div>
+        </article>
+        <article class="card card--row card--open span-4 m-nolift">
           <h3>{tr('projects.list.p3Title')}</h3>
           <p>{tr('projects.list.p3Text')}</p>
           <p class="project__stack" translate="no">{tr('projects.list.p3Stack')}</p>
           <!-- PHOTO SLOT: public/img/project-health.webp (a screenshot, 16:10) -->
           <div class="panel"><PhotoSlot file="project-health.webp" alt={tr('projects.list.p3Alt')} mark="{ }" width={1600} height={1000} /></div>
         </article>
-        <article class="card card--row card--open span-6 m-nolift">
+        <article class="card card--row card--open span-4 m-nolift">
           <h3>{tr('projects.list.p1Title')}</h3>
           <p>{tr('projects.list.p1Text')}</p>
           <p class="project__stack" translate="no">{tr('projects.list.p1Stack')}</p>
@@ -137,6 +150,9 @@ const skills = [
 
 <style>
   #work .panel { --p-h: 300px; }
+  /* three screenshots in a row: each panel keeps the same height and shows the top of its page */
+  #work .card.span-4 > .panel { height: var(--p-h); flex: none; }
+  #work .card.span-4 > .panel :global(.frame__img) { object-position: 50% 0% !important; }
   #work .card > .project__stack { margin-top: var(--s-1); }
   #work .card > .project__links { margin-top: var(--s-1); }
   #work .panel :global(.slot__mark) { font-size: 120px; }

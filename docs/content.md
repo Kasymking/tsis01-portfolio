@@ -27,7 +27,7 @@ Outside of code I play football, edit videos and film.
 - Year: 3rd year
 
 ### School
-- Bilim-Innovation Lyceum (BIL), Taraz — TODO: confirm official name / branch number
+- «Білім-Инновация» лицей-интернаты / Bilim-Innovation Boarding Lyceum (BIL), Taraz (name confirmed by me, 2026-12-06)
 - Profile subjects (UNT / ЕНТ): Mathematics and Computer Science
 - ⚠ Do NOT publish the UNT score, GPA or any grades (forbidden by the assignment brief).
 
@@ -56,7 +56,8 @@ Not listed: Physical Education; Russian Language (in progress).
 
 ### Projects
 1. **School web project (8th grade)** — completed a web layout course and defended a final project: a website built with HTML, CSS and JavaScript. TODO: what was the site about? screenshot if available.
-2. **Dium — campus pre-order food platform (KBTU team project)** — my role: system analysis and requirements (not the main developer). Public site: DIUM.kz. ⚠ Ask the team before linking their GitHub repos.
+5. **STUDbudget — student budget web app (with Omar)** — repo github.com/omkas07/STUDbudget. My part (my 2 commits): dashboard redesign, sign-in/registration with PBKDF2 hash, quick entry, floating AI-assistant chat, three languages (RU/KZ/EN); merged the statement-import and receipt-photo branch. Stack: HTML, CSS, JavaScript, Python (assistant server).
+2. **Dium — campus pre-order food platform (KBTU team project)** — my role: system analysis and requirements; 2 commits of mine in the frontend (search for venues and dishes; translations and cart counter), none in dium-java. Public site: DIUM.kz. Repos (I gave the links, 2026-12-06): github.com/crapxxi/dium-frontend, github.com/crapxxi/dium-java.
 3. **Health-monitoring website (Web development seminars)** — PHP form, JS events, XML/JSON + AJAX dashboard. TODO: link only if published and safe.
 4. **This website (TSIS #01)** — trilingual Astro site, built with Claude Code, deployed on InfinityFree.
 
@@ -85,7 +86,8 @@ Not listed: Physical Education; Russian Language (in progress).
 
 - Contact form on the site (messages are stored privately).
 - GitHub: https://github.com/Kasymking
-- LinkedIn / Telegram: TODO (only if I want them public)
+- LinkedIn: https://www.linkedin.com/in/kasymzhomart-akhali-b7552227a/
+- Telegram: @qasym00l (https://t.me/qasym00l)
 - NOT published: phone, home address, personal email, grades, student ID, documents.
 
 ## Photos (put files in docs/photos/)
