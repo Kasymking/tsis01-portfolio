@@ -388,3 +388,19 @@ html[data-theme="light"] .neon-trail { filter: drop-shadow(0 0 5px rgb(14 165 23
 }
 @keyframes vt-out { to { opacity: 0; transform: translateY(-18px); filter: blur(3px); } }
 @keyframes vt-in { from { opacity: 0; transform: translateY(28px); } }
+
+/* ------------------------------------------------------------------ small screens: no empty screens */
+/* The kit sizes each section to whole screens (--h). Below 1280px stacked content is shorter than those
+   screens on several pages, which left a blank screen under the text (phones: half a screen after every
+   inner hero, a full one before the next heading). Here a section is as tall as its content; the desktop
+   keeps the one-section-per-screen rhythm. */
+@media (max-width: 1279px) {
+  main > :is(section, .section):not(.hero, .section--hero) { min-height: 0; }
+  /* a two-screen section splits its .wrap into two equal rows: stacked, the taller half stretched the other */
+  main > :is(section, .section).g2 > :is(.wrap, .container) { grid-template-rows: none; grid-auto-rows: auto; }
+}
+@media (max-width: 639px) {
+  /* inner pages: the statement hero hides its facts on a phone, so it ends with its button */
+  main > .hero.hero--statement { min-height: 0; }
+  main > .hero.hero--statement > .wrap { row-gap: 0; }
+}
