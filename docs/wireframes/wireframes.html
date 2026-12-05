@@ -1,0 +1,108 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Low-fidelity wireframes: TSIS #01 portfolio</title>
+<!-- Low-fidelity wireframes (T3). Rendered to PNG with docs/wireframes/render.cjs. Boxes only: no colours, no real copy. -->
+<style>
+  body { margin: 0; padding: 32px; font: 14px/1.35 system-ui, sans-serif; background: #fff; color: #222; }
+  h1 { font-size: 20px; margin: 0 0 4px; }
+  .note { color: #666; margin: 0 0 24px; }
+  .frames { display: flex; gap: 40px; align-items: flex-start; }
+  .frame { border: 2px solid #222; background: #fff; }
+  .cap { font-weight: 600; margin: 0 0 8px; }
+  .desk { width: 1000px; }
+  .mob { width: 300px; }
+  .b { border: 1.5px dashed #888; background: #f1f1f1; color: #555; display: flex; align-items: center; justify-content: center; text-align: center; padding: 6px; box-sizing: border-box; font-size: 12px; }
+  .row { display: flex; gap: 10px; }
+  .pad { padding: 14px; display: grid; gap: 10px; }
+  .nav { height: 44px; justify-content: space-between; padding: 0 12px; border-style: solid; background: #e4e4e4; }
+  .x { background: repeating-linear-gradient(45deg, #eee 0 8px, #e2e2e2 8px 16px); }
+  .foot { background: #d9d9d9; border-style: solid; }
+  small { color: #777; }
+</style>
+</head>
+<body>
+<h1>Low-fidelity wireframes: personal portfolio (TSIS #01)</h1>
+<p class="note">Desktop 1440 px (scaled) and mobile 390 px (scaled). Every page shares the header (logo · navigation · language switch KZ/RU/EN/TR · theme · contact button) and the footer. Hatched box = photograph.</p>
+
+<div class="frames">
+  <div>
+    <p class="cap">1. Home: desktop</p>
+    <div class="frame desk">
+      <div class="b nav"><span>[Logo] Name</span><span>About ▾ · Courses · Projects · Activities · Plans</span><span>[KZ RU EN TR] [◐] (Write to me)</span></div>
+      <div class="pad">
+        <div class="row" style="height:300px">
+          <div class="b" style="flex:5;flex-direction:column;gap:8px">kicker: year at KBTU<br><b>H1: Name, Software Engineering student</b><br>short intro (2–3 lines)<br>(See projects) (Write to me)</div>
+          <div class="b x" style="flex:6">portrait photo + "whoami" terminal card</div>
+        </div>
+        <div class="b" style="height:40px">H2: figures</div>
+        <div class="row" style="height:70px"><div class="b" style="flex:1">count 1</div><div class="b" style="flex:1">count 2</div><div class="b" style="flex:1">count 3</div><div class="b" style="flex:1">count 4</div></div>
+        <div class="b" style="height:34px">running row of tool icons (HTML · CSS · JS · PHP · Python · Java …)</div>
+        <div class="b" style="height:40px">H2: selected work</div>
+        <div class="b" style="height:110px;flex-direction:column">01 project title ······ stack<br>02 project title ······ stack<br>03 … 05 (hover: picture follows the pointer)</div>
+        <div class="b" style="height:40px">H2: site map</div>
+        <div class="row" style="height:80px"><div class="b" style="flex:1">About</div><div class="b" style="flex:1">Portfolio</div><div class="b" style="flex:1">Projects</div></div>
+        <div class="row" style="height:80px"><div class="b" style="flex:1">Activities</div><div class="b" style="flex:1">Plans</div><div class="b" style="flex:1">Contact</div></div>
+      </div>
+      <div class="b foot" style="height:110px;flex-direction:column">closing line + (Write to me)<br>name set large<br>links: site · more · GitHub / LinkedIn / Privacy · © 2026</div>
+    </div>
+  </div>
+
+  <div>
+    <p class="cap">2. Home: mobile</p>
+    <div class="frame mob">
+      <div class="b nav"><span>[Logo]</span><span>[KZ RU EN TR] [◐] [☰]</span></div>
+      <div class="pad">
+        <div class="b" style="height:150px;flex-direction:column">kicker<br><b>H1 (3 lines)</b><br>intro<br>(Projects) (Write)</div>
+        <div class="b x" style="height:170px">portrait photo</div>
+        <div class="b" style="height:30px">H2: figures</div>
+        <div class="row" style="height:56px"><div class="b" style="flex:1">count</div><div class="b" style="flex:1">count</div></div>
+        <div class="row" style="height:56px"><div class="b" style="flex:1">count</div><div class="b" style="flex:1">count</div></div>
+        <div class="b" style="height:30px">H2: selected work</div>
+        <div class="b" style="height:90px">list of 5 projects (no hover picture on touch)</div>
+        <div class="row" style="height:56px"><div class="b" style="flex:1">About</div><div class="b" style="flex:1">Portfolio</div></div>
+        <div class="row" style="height:56px"><div class="b" style="flex:1">Projects</div><div class="b" style="flex:1">…</div></div>
+      </div>
+      <div class="b foot" style="height:90px">footer: CTA, links, privacy</div>
+    </div>
+  </div>
+</div>
+
+<div class="frames" style="margin-top:40px">
+  <div>
+    <p class="cap">3. Inner page (About, Portfolio, Projects, Activities, Plans): desktop</p>
+    <div class="frame desk">
+      <div class="b nav"><span>[Logo] Name</span><span>navigation (current page marked)</span><span>[KZ RU EN TR] [◐] (Write to me)</span></div>
+      <div class="pad">
+        <div class="b" style="height:150px;flex-direction:column">kicker<br><b>H1: page title</b><br>lead paragraph<br>(button to the first section)</div>
+        <div class="row" style="height:50px"><div class="b" style="flex:1">fact 1</div><div class="b" style="flex:1">fact 2</div><div class="b" style="flex:1">fact 3</div><div class="b" style="flex:1">fact 4</div></div>
+        <div class="row" style="height:190px">
+          <div class="b" style="flex:5;flex-direction:column">H2: section<br>text / list / timeline</div>
+          <div class="b x" style="flex:6">photo or project screenshot</div>
+        </div>
+        <div class="row" style="height:110px"><div class="b" style="flex:1">card</div><div class="b" style="flex:1">card</div><div class="b" style="flex:1">card</div></div>
+      </div>
+      <div class="b foot" style="height:70px">footer</div>
+    </div>
+  </div>
+
+  <div>
+    <p class="cap">4. Contact: mobile</p>
+    <div class="frame mob">
+      <div class="b nav"><span>[Logo]</span><span>[KZ RU EN TR] [◐] [☰]</span></div>
+      <div class="pad">
+        <div class="b" style="height:120px;flex-direction:column"><b>H1: write to me</b><br>lead: messages are private</div>
+        <div class="b" style="height:36px">label + input: name</div>
+        <div class="b" style="height:36px">label + input: e-mail</div>
+        <div class="b" style="height:80px">label + textarea: message</div>
+        <div class="b" style="height:24px"><small>hidden honeypot · CSRF token</small></div>
+        <div class="b" style="height:36px">(Send message) + status line</div>
+        <div class="b" style="height:70px;flex-direction:column">GitHub · LinkedIn<br>Privacy statement</div>
+      </div>
+      <div class="b foot" style="height:70px">footer</div>
+    </div>
+  </div>
+</div>
+</body>
+</html>
