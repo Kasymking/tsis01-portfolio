@@ -27,3 +27,4 @@ Thumbs.db
 # photo originals (may carry EXIF/GPS); only the resized public/img/*.webp are committed
 docs/photos/*
 !docs/photos/.gitkeep
+site-upload.zip

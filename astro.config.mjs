@@ -4,7 +4,7 @@ import tailwindcss from '@tailwindcss/vite';
 
 // The public HTTPS address on InfinityFree. Change it here once the subdomain is final:
 // it feeds canonical links, hreflang and og:url.
-const SITE = process.env.SITE_URL || 'https://24b031661.freedev.app';
+const SITE = process.env.SITE_URL || 'https://qsportfolio.freedev.app';
 
 export default defineConfig({
   site: SITE,
