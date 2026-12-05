@@ -1,0 +1,26 @@
+@startuml contact_form
+' Sequence: sending a message through the contact form (FR-09, NFR-05, AC-08..AC-10)
+actor Visitor
+participant "Contact page (JS)" as F
+participant "contact.php" as Api
+database "data/messages.csv" as Csv
+Visitor -> F : focus the form
+F -> Api : GET /contact.php?token=1
+Api --> F : {token} (bound to the PHP session)
+Visitor -> F : submit
+alt fields invalid in the browser
+  F --> Visitor : localized error next to the field, nothing sent
+else fields valid
+  F -> Api : POST name, email, message, csrf, lang, website(honeypot)
+  Api -> Api : same origin? CSRF? honeypot empty? under 3 per 10 min? field rules?
+  alt every check passes
+    Api -> Api : htmlspecialchars + neutralise = + - @
+    Api -> Csv : append one row (flock)
+    Api --> F : 200 {ok:true}
+    F --> Visitor : localized success message
+  else a check fails
+    Api --> F : 403 / 422 / 429
+    F --> Visitor : localized error, text kept
+  end
+end
+@enduml

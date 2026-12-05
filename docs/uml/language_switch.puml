@@ -1,0 +1,22 @@
+@startuml language_switch
+' Sequence: switching the language keeps the visitor on the same page (TZ 8.5, FR-02, FR-03)
+actor Visitor
+participant "Browser" as B
+participant "LangSwitcher (JS)" as LS
+participant "InfinityFree\n(static files)" as Host
+Visitor -> B : open /en/projects/
+B -> Host : GET /en/projects/
+Host --> B : prebuilt HTML (lang="en")
+Visitor -> LS : click "ҚАЗ"
+LS -> B : localStorage.lang = "kk"
+LS -> B : navigate to /kk/projects/
+B -> Host : GET /kk/projects/
+Host --> B : prebuilt HTML (lang="kk")
+B --> Visitor : same page in Kazakh (view transition)
+== later visit ==
+Visitor -> B : open /
+B -> Host : GET /
+Host --> B : index.html (redirect script)
+B -> B : read localStorage.lang = "kk"
+B -> Host : GET /kk/
+@enduml

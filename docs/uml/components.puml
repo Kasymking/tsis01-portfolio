@@ -1,0 +1,25 @@
+@startuml components
+' Component view: build time (Astro) and run time (InfinityFree) (TZ 8.8)
+node "Build time (Astro)" {
+  [pages/[lang]/*.astro] as Pages
+  [BaseLayout] as Layout
+  [UI components\nHeader, LangSwitcher, ThemeToggle,\nPageHero, PhotoSlot, Footer] as UI
+  [i18n utils] as I18n
+  [kk.json / ru.json / en.json] as Dict
+  Pages --> Layout
+  Pages --> UI
+  Layout --> I18n
+  UI --> I18n
+  I18n --> Dict
+}
+node "InfinityFree (htdocs)" {
+  [Static HTML/CSS/JS\n/kk /ru /en] as Static
+  [contact.php] as Api
+  database "data/messages.csv" as Store
+  Api --> Store : append validated message
+}
+actor Visitor
+Pages ..> Static : npm run build → dist/
+Visitor --> Static : HTTPS GET
+Visitor --> Api : HTTPS POST (form)
+@enduml
