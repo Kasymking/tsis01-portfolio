@@ -200,3 +200,14 @@ main section[id] { scroll-margin-top: calc(var(--nav, 72px) + 8px); }
 @media (min-width: 640px) {
   .hero__media > .ly-float { width: max-content; max-width: calc(100% - 2 * var(--s-5)); }
 }
+
+/* a desktop window lower than the content (a short laptop screen, open dev tools): every section keeps at least
+   its screens and grows past them, as on the tablet, so the close's big name never runs over the footer links */
+@media (min-width: 1280px) {
+  main > :is(section, .section):not(.hero, .section--hero), footer.closing {
+    height: auto; min-height: calc(var(--h, 1) * 100vh); min-height: calc(var(--h, 1) * 100svh);
+  }
+  :where(main > :is(section, .section):not(.hero, .section--hero), footer.closing) { display: flex; flex-direction: column; }
+  main > :is(section, .section):not(.hero, .section--hero) > :is(.wrap, .container), footer.closing > .wrap { flex: 1 0 auto; height: auto; min-height: 0; }
+  footer.closing > .wrap { grid-template-rows: minmax(auto, 1fr) auto; }
+}

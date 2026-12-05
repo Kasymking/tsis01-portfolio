@@ -9,6 +9,7 @@ const SITE = process.env.SITE_URL || 'https://24b031661.freedev.app';
 export default defineConfig({
   site: SITE,
   output: 'static',
+  devToolbar: { enabled: false },
   trailingSlash: 'always',
   build: { format: 'directory', inlineStylesheets: 'auto' },
   i18n: {
