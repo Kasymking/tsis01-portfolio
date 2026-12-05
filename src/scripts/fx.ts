@@ -1,7 +1,6 @@
 /**
  * Motion layer, written for this site:
- * 1. Pixel title: each page's h1 [data-px] assembles from coloured pixels on load and scatters into them
- *    as the hero scrolls away. The real h1 stays in the DOM (screen readers, search, translation);
+ * 1. Pixel title: each page's h1 [data-px] assembles from coloured pixels on load, then is plain text. The real h1 stays in the DOM (screen readers, search, translation);
  *    only its paint is swapped for a canvas while the pixels move.
  * 2. Hover preview: over a list [data-hover-img] a picture follows the pointer on a WebGL quad that bends
  *    with the pointer's speed, inside a dotted frame, and wipes on a curve from one row's picture to the next.
@@ -30,7 +29,6 @@ const PALETTE = () => [colour('var(--accent)'), '#f4a3c8', '#8ecbff', '#ffd36e',
 type Px = { x: number; y: number; dx: number; dy: number; d: number; c: number; w: number };
 
 function pixelTitle(h: HTMLElement) {
-  const hero = h.closest('section') as HTMLElement;
   const canvas = document.createElement('canvas');
   canvas.className = 'px-canvas';
   canvas.setAttribute('aria-hidden', 'true');
@@ -38,7 +36,7 @@ function pixelTitle(h: HTMLElement) {
   const ctx = canvas.getContext('2d')!;
   const PAD = 24, FLING = 260, STEP = 2;
   let pts: Px[] = [], W = 0, H = 0, ink = '#fff', colours: string[] = [], dpr = 1;
-  let intro = 1, scroll = 0, drawn = -1;
+  let intro = 1, drawn = -1;
   const crisp = document.createElement('canvas');
 
   function build() {
@@ -131,16 +129,9 @@ function pixelTitle(h: HTMLElement) {
   }
 
   function frame() {
-    const p = Math.max(intro, scroll);
+    const p = intro;
     h.classList.toggle('px-live', p > 0.001);
     draw(p > 0.001 ? p : 0);
-  }
-
-  function onScroll() {
-    const r = hero.getBoundingClientRect();
-    // the title breaks up over the first two thirds of the hero leaving the screen
-    scroll = clamp(-r.top / (Math.max(r.height, innerHeight * 0.6) * 0.66));
-    if (intro <= 0) frame();
   }
 
   let rt = 0;
@@ -153,14 +144,14 @@ function pixelTitle(h: HTMLElement) {
     const tick = (now: number) => {
       const k = clamp((now - t0) / dur);
       intro = 1 - (1 - Math.pow(1 - k, 3));   // ease out: fast in, settling at the end
-      onScroll(); frame();
+      frame();
       if (k < 1) requestAnimationFrame(tick); else { intro = 0; frame(); }
     };
     requestAnimationFrame(tick);
   };
   (document.fonts ? Promise.race([document.fonts.ready, new Promise((r) => setTimeout(r, 1200))]) : Promise.resolve()).then(start);
 
-  addEventListener('scroll', onScroll, { passive: true });
+  // the title stays as real text once assembled: no scatter on scroll (a half-painted title read as a broken font)
   addEventListener('resize', rebuild);
   new MutationObserver(rebuild).observe(html, { attributes: true, attributeFilter: ['data-theme'] });
 }
