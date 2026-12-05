@@ -1,11 +1,9 @@
 /**
  * Motion layer, written for this site:
- * 1. Pixel title: each page's h1 [data-px] assembles from coloured pixels on load, then is plain text. The real h1 stays in the DOM (screen readers, search, translation);
- *    only its paint is swapped for a canvas while the pixels move.
- * 2. Hover preview: over a list [data-hover-img] a picture follows the pointer on a WebGL quad that bends
+ * 1. Hover preview: over a list [data-hover-img] a picture follows the pointer on a WebGL quad that bends
  *    with the pointer's speed, inside a dotted frame, and wipes on a curve from one row's picture to the next.
- * 3. Dither develop: section photos appear as 1-bit dots that grow finer, then the photograph itself.
- * 4. Smooth wheel scrolling: the wheel sets a target and the page eases to it.
+ * 2. Dither develop: section photos appear as 1-bit dots that grow finer, then the photograph itself.
+ * 3. Smooth wheel scrolling: the wheel sets a target and the page eases to it.
  * Nothing runs with reduced motion or data-motion="off"; without JavaScript every page reads as written.
  */
 const html = document.documentElement;
@@ -22,141 +20,8 @@ function colour(value: string, where: Element = document.body): string {
   return c;
 }
 const rgb01 = (c: string) => ((c.match(/[\d.]+/g) || ['255', '255', '255']).slice(0, 3).map((n) => Number(n) / 255) as [number, number, number]);
-/* the confetti the letters break into: the accent first, then soft pinks, blues, yellows and greens */
-const PALETTE = () => [colour('var(--accent)'), '#f4a3c8', '#8ecbff', '#ffd36e', '#9fe2a6', '#c8b6ff'];
 
-/* ------------------------------------------------------------------ 1. pixel title */
-type Px = { x: number; y: number; dx: number; dy: number; d: number; c: number; w: number };
-
-function pixelTitle(h: HTMLElement) {
-  const canvas = document.createElement('canvas');
-  canvas.className = 'px-canvas';
-  canvas.setAttribute('aria-hidden', 'true');
-  h.appendChild(canvas);
-  const ctx = canvas.getContext('2d')!;
-  const PAD = 24, FLING = 260, STEP = 2;
-  let pts: Px[] = [], W = 0, H = 0, ink = '#fff', colours: string[] = [], dpr = 1;
-  let intro = 1, drawn = -1;
-  const crisp = document.createElement('canvas');
-
-  function build() {
-    const r = h.getBoundingClientRect();
-    W = Math.ceil(r.width); H = Math.ceil(r.height);
-    dpr = Math.min(2, devicePixelRatio || 1);
-    canvas.width = (W + PAD + FLING) * dpr; canvas.height = (H + PAD * 2 + 80) * dpr;
-    canvas.style.width = `${W + PAD + FLING}px`; canvas.style.height = `${H + PAD * 2 + 80}px`;
-    const cs = getComputedStyle(h);
-    ink = cs.color; colours = PALETTE();
-    // draw the words where the browser laid them out: once crisp (what stays in place is painted from it),
-    // once at 1x to sample a lattice of the inked pixels (the pieces that fly)
-    const words: [string, number, number][] = [];
-    const font = `${cs.fontStyle} ${cs.fontWeight} ${cs.fontSize} ${cs.fontFamily}`;
-    const spacing = cs.letterSpacing === 'normal' ? '0px' : cs.letterSpacing;
-    const setup = (g: CanvasRenderingContext2D, colour: string) => {
-      g.font = font;
-      if ('letterSpacing' in g) (g as any).letterSpacing = spacing;
-      g.fillStyle = colour;
-    };
-    const off = document.createElement('canvas');
-    off.width = W; off.height = H;
-    const o = off.getContext('2d', { willReadFrequently: true })!;
-    setup(o, '#000');
-    const m = o.measureText('Hg');
-    const asc = m.fontBoundingBoxAscent || parseFloat(cs.fontSize) * 0.8, desc = m.fontBoundingBoxDescent || parseFloat(cs.fontSize) * 0.2;
-    const walker = document.createTreeWalker(h, NodeFilter.SHOW_TEXT);
-    const range = document.createRange();
-    for (let n = walker.nextNode(); n; n = walker.nextNode()) {
-      if ((n.parentElement as HTMLElement).closest('canvas')) continue;
-      const text = n.textContent || '';
-      const re = /\S+/g;
-      for (let w = re.exec(text); w; w = re.exec(text)) {
-        range.setStart(n, w.index); range.setEnd(n, w.index + w[0].length);
-        const rects = range.getClientRects();
-        if (!rects.length) continue;
-        // a word broken over two lines (rare in a title) is drawn on its first line
-        const b = rects[0];
-        words.push([w[0], b.left - r.left, b.top - r.top + asc * (b.height / (asc + desc))]);
-      }
-    }
-    words.forEach(([w, x, y]) => o.fillText(w, x, y));
-    crisp.width = W * dpr; crisp.height = H * dpr;
-    const cg = crisp.getContext('2d')!;
-    cg.scale(dpr, dpr);
-    setup(cg, ink);
-    words.forEach(([w, x, y]) => cg.fillText(w, x, y));
-    const data = o.getImageData(0, 0, W, H).data;
-    pts = [];
-    for (let y = 0; y < H; y += STEP) for (let x = 0; x < W; x += STEP) {
-      if (data[(y * W + x) * 4 + 3] < 40) continue;
-      const k = x / W;
-      pts.push({
-        x, y,
-        dx: (0.35 + Math.random() * 0.9) * FLING * (0.4 + k * 0.6),
-        dy: (Math.random() - 0.62) * 90,
-        // the right of the title goes first, like a page torn from its edge
-        d: (1 - k) * 0.55 + Math.random() * 0.25,
-        c: 1 + Math.floor(Math.random() * (colours.length)),
-        w: Math.random() < 0.18 ? STEP * 1.5 : STEP,
-      });
-    }
-    drawn = -1;
-  }
-
-  function draw(p: number) {
-    if (p === drawn) return;
-    drawn = p;
-    ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
-    ctx.clearRect(0, 0, W + PAD + FLING, H + PAD * 2 + 80);
-    if (p <= 0) return;
-    // the title as the browser sets it, with a hole wherever a pixel has left
-    ctx.drawImage(crisp, 0, PAD, W, H);
-    ctx.globalCompositeOperation = 'destination-out';
-    for (const q of pts) if (p * 1.8 - q.d > 0) ctx.fillRect(q.x, PAD + q.y, STEP, STEP);
-    ctx.globalCompositeOperation = 'source-over';
-    // the pixels in flight, one pass per colour: index 0 is the title's own ink, the rest the confetti
-    for (let c = 0; c <= colours.length; c++) {
-      ctx.fillStyle = c === 0 ? ink : colours[c - 1];
-      for (const q of pts) {
-        const t = clamp((p * 1.8 - q.d) / 0.75);
-        if (t <= 0 || t >= 1 || (t < 0.08 ? 0 : q.c) !== c) continue;
-        const e = t * t * (3 - 2 * t);
-        ctx.globalAlpha = 1 - t * t;
-        const s = q.w * (1 - t * 0.4);
-        ctx.fillRect(q.x + q.dx * e, PAD + q.y + q.dy * e - 26 * Math.sin(t * Math.PI) * (q.c % 2 ? 1 : -0.4), s, s);
-      }
-    }
-    ctx.globalAlpha = 1;
-  }
-
-  function frame() {
-    const p = intro;
-    h.classList.toggle('px-live', p > 0.001);
-    draw(p > 0.001 ? p : 0);
-  }
-
-  let rt = 0;
-  const rebuild = () => { cancelAnimationFrame(rt); rt = requestAnimationFrame(() => { build(); frame(); }); };
-
-  const start = () => {
-    build();
-    html.classList.remove('px-wait');
-    const t0 = performance.now(), dur = 1400;
-    const tick = (now: number) => {
-      const k = clamp((now - t0) / dur);
-      intro = 1 - (1 - Math.pow(1 - k, 3));   // ease out: fast in, settling at the end
-      frame();
-      if (k < 1) requestAnimationFrame(tick); else { intro = 0; frame(); }
-    };
-    requestAnimationFrame(tick);
-  };
-  (document.fonts ? Promise.race([document.fonts.ready, new Promise((r) => setTimeout(r, 1200))]) : Promise.resolve()).then(start);
-
-  // the title stays as real text once assembled: no scatter on scroll (a half-painted title read as a broken font)
-  addEventListener('resize', rebuild);
-  new MutationObserver(rebuild).observe(html, { attributes: true, attributeFilter: ['data-theme'] });
-}
-
-/* ------------------------------------------------------------------ 2. hover preview */
+/* ------------------------------------------------------------------ 1. hover preview */
 const VERT = `attribute vec2 a; varying vec2 v; uniform vec2 res, pos, size, bend; uniform float scale;
 void main(){
   v = a;
@@ -322,7 +187,7 @@ function hoverPreview(list: HTMLElement) {
   addEventListener('scroll', () => { if (st.on) { st.on = false; st.ts = 0.35; st.ta = 0; wake(); } }, { passive: true });
 }
 
-/* ------------------------------------------------------------------ 3. dither develop */
+/* ------------------------------------------------------------------ 2. dither develop */
 const BAYER = [0, 8, 2, 10, 12, 4, 14, 6, 3, 11, 1, 9, 15, 7, 13, 5].map((n) => (n + 0.5) / 16);
 
 export function ditherDevelop(box: HTMLElement, img: HTMLImageElement): Promise<void> {
@@ -380,7 +245,7 @@ export function ditherDevelop(box: HTMLElement, img: HTMLImageElement): Promise<
   });
 }
 
-/* ------------------------------------------------------------------ 4. smooth wheel */
+/* ------------------------------------------------------------------ 3. smooth wheel */
 function smoothWheel() {
   let target = scrollY, current = scrollY, running = false;
   const max = () => document.documentElement.scrollHeight - innerHeight;
@@ -418,7 +283,6 @@ function smoothWheel() {
 
 /* ------------------------------------------------------------------ start */
 if (!reduced()) {
-  document.querySelectorAll<HTMLElement>('h1[data-px]').forEach(pixelTitle);
   if (matchMedia('(hover: hover) and (pointer: fine)').matches) document.querySelectorAll<HTMLElement>('[data-hover-img]').forEach(hoverPreview);
   if (!matchMedia('(pointer: coarse)').matches) smoothWheel();
-} else html.classList.remove('px-wait');
+}

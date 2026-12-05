@@ -25,7 +25,7 @@ const k = (s: string) => tr(`${page}.hero.${s}`);
   <div class="wrap"><div class="hero-text hero__in">
     <div>
       <p class="hero__kicker"><span class="dot" aria-hidden="true"></span>{k('kicker')}</p>
-      <h1 id="hero-h" data-px data-enter-whole>{k('title')}</h1>
+      <h1 id="hero-h">{k('title')}</h1>
       <p class="hero__lead">{k('lead')}</p>
       <div class="btn-row"><a class="btn btn--primary" href={`#${target}`}>{k('cta')}<Arrow /></a></div>
     </div>

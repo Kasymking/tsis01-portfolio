@@ -26,10 +26,10 @@ const STACK: [string, string][] = [
 const icon = (name: string) => fs.readFileSync(path.join(process.cwd(), 'public', 'img', 'icons', 'ui-' + name + '.svg'), 'utf8').replace('<svg', '<svg aria-hidden="true" focusable="false"');
 /* the work index: each project's row with its picture (or its card's mark) for the hover preview */
 const WORK = [
-  { key: 'p2', mark: 'D' },
+  { key: 'p2', img: '/img/project-dium.webp', mark: 'D' },
   { key: 'p5', img: '/img/project-budget.webp', mark: '₸' },
   { key: 'p4', img: '/img/project-site.webp', mark: '/' },
-  { key: 'p3', mark: '{ }' },
+  { key: 'p3', img: '/img/project-health.webp', mark: '{ }' },
   { key: 'p1', img: '/img/project-school.webp', mark: '</>' },
 ];
 const cards = [
@@ -46,7 +46,7 @@ const cards = [
     <div class="wrap"><div class="hero-text grid hero__grid">
       <div class="hero__text span-5">
         <p class="hero__kicker"><span class="dot" aria-hidden="true"></span>{tr('home.hero.kicker')}</p>
-        <h1 id="hero-h" data-px data-enter-whole>{tr('home.hero.title')}</h1>
+        <h1 id="hero-h">{tr('home.hero.title')}</h1>
         <p class="hero__lead">{tr('home.hero.lead')}</p>
         <div class="btn-row">
           <a class="btn btn--primary" href={localizedPath(lang, 'projects')}>{tr('home.hero.cta')}<Arrow /></a>
@@ -95,7 +95,7 @@ const cards = [
       <div class="section-head">
         <h2 id="work-h">{tr('home.work.title')} <span class="muted">{tr('home.work.titleMuted')}</span></h2>
       </div>
-      <!-- hover preview (fx.ts): the row's picture follows the pointer; Dium and the health site have no screenshot yet, their mark stands in -->
+      <!-- hover preview (fx.ts): the row's picture follows the pointer -->
       <ol class="work-index" data-hover-img>
         {WORK.map((w, i) => (
           <li>

@@ -332,12 +332,6 @@ html:not([data-theme="light"]) :is(.stack-run li img[src*="github"], img.ic-ink)
 .dither { position: absolute; inset: 0; width: 100%; height: 100%; z-index: 1; pointer-events: none; transition: opacity .6s ease-out; }
 .dither.is-out { opacity: 0; }
 
-/* pixel title: the canvas paints the h1 while its pixels move; the words keep their place and their text */
-h1[data-px] { position: relative; }
-.px-canvas { position: absolute; left: 0; top: -24px; pointer-events: none; z-index: 1; }
-h1[data-px].px-live, h1[data-px].px-live * { -webkit-text-fill-color: transparent; }
-html.px-wait h1[data-px], html.px-wait h1[data-px] * { -webkit-text-fill-color: transparent; }
-
 /* the hover preview: one WebGL canvas over the page, never in the way of the pointer */
 .hover-gl { position: fixed; inset: 0; width: 100vw; height: 100vh; z-index: 60; pointer-events: none; }
 
