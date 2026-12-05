@@ -1,6 +1,6 @@
 {
   "meta": {
-    "siteName": "Kasym Akhali",
+    "siteName": "Kasymzhomart Akhali",
     "langName": "English",
     "ogLocale": "en_US"
   },
@@ -47,17 +47,17 @@
     "cta": "Write to me"
   },
   "home": {
-    "title": "Kasym Akhali: Software Engineering student at KBTU",
+    "title": "Kasymzhomart Akhali: Software Engineering student at KBTU",
     "description": "Personal site of Kasymzhomart Akhali, a 3rd-year Software Engineering student at KBTU in Almaty: courses, projects and plans in Kazakh, Russian and English.",
     "hero": {
       "kicker": "3rd year at KBTU, Almaty",
-      "title": "Kasym, Software Engineering student",
-      "lead": "Hi, I'm Kasym, a Software Engineering student at KBTU in Almaty. I have built websites with HTML, CSS and JavaScript since 8th grade, and now I'm heading toward backend. Outside of code: football, video editing and filming.",
+      "title": "Kasymzhomart, Software Engineering student",
+      "lead": "Hi, I'm Kasymzhomart, a Software Engineering student at KBTU in Almaty. I have built websites with HTML, CSS and JavaScript since 8th grade, and now I'm heading toward backend. Outside of code: football, video editing and filming.",
       "cta": "See my projects",
       "cta2": "Write to me",
       "photoAlt": "Portrait of Kasymzhomart Akhali",
       "floatRow": "whoami",
-      "floatTitle": "Kasym · KBTU · Software Engineering"
+      "floatTitle": "Kasymzhomart · KBTU · Software Engineering"
     },
     "stats": {
       "title": "Two years at KBTU, in numbers.",
@@ -90,7 +90,7 @@
     }
   },
   "about": {
-    "title": "About and education: Kasym Akhali, KBTU",
+    "title": "About and education: Kasymzhomart Akhali, KBTU",
     "description": "Education of Kasymzhomart Akhali: Software Engineering at KBTU in Almaty and Bilim-Innovation Lyceum in Taraz.",
     "hero": {
       "kicker": "About and education",
@@ -148,7 +148,7 @@
     }
   },
   "portfolio": {
-    "title": "Learning portfolio: KBTU courses of Kasym Akhali",
+    "title": "Learning portfolio: KBTU courses of Kasymzhomart Akhali",
     "description": "Nine Software Engineering courses completed at KBTU in 2025–2026, each with a short description of what was learned.",
     "hero": {
       "kicker": "Learning portfolio",
@@ -192,7 +192,7 @@
     }
   },
   "projects": {
-    "title": "Projects and skills: Kasym Akhali",
+    "title": "Projects and skills: Kasymzhomart Akhali",
     "description": "Projects of Kasymzhomart Akhali, from a school website to the Dium campus food platform, and the skills behind them.",
     "hero": {
       "kicker": "Projects and skills",
@@ -240,19 +240,19 @@
       "web": "Web",
       "webItems": "HTML, CSS, JavaScript, basic PHP",
       "prog": "Programming",
-      "progItems": "Python (basic), C++ (basic)",
+      "progItems": "Python, Java (learning for backend), C++ (basic)",
       "data": "Data",
       "dataItems": "SQL and relational databases",
       "eng": "Engineering",
       "engItems": "Requirements analysis, UML, OOP, Git and GitHub",
       "media": "Media",
-      "mediaItems": "Video editing and filming",
+      "mediaItems": "Filming and video editing in CapCut",
       "tools": "This site",
       "toolsItems": "Astro, Tailwind CSS, TypeScript, built with Claude Code"
     }
   },
   "activities": {
-    "title": "Activities and achievements: Kasym Akhali",
+    "title": "Activities and achievements: Kasymzhomart Akhali",
     "description": "Armwrestling (Candidate Master of Sport), football, video games, video editing and filming: life outside code.",
     "hero": {
       "kicker": "Activities and achievements",
@@ -273,17 +273,17 @@
       "titleMuted": "Earned in 9th grade.",
       "big": "CMS",
       "text": "CMS (Candidate Master of Sport, in Kazakh ‘СШК’) is a national sports title. I earned it in armwrestling while in 9th grade.",
-      "photoAlt": "Kasym at an armwrestling competition"
+      "photoAlt": "Kasymzhomart at an armwrestling competition"
     },
     "hobbies": {
       "title": "Hobbies.",
       "titleMuted": "What I do in my free time.",
       "h1": "Football",
       "h1Text": "A team sport I play outside of study.",
-      "h1Alt": "Kasym playing football",
+      "h1Alt": "Kasymzhomart playing football",
       "h2": "Video editing and filming",
-      "h2Text": "I film and edit videos.",
-      "h2Alt": "Kasym filming with a camera",
+      "h2Text": "I film videos and edit them in CapCut.",
+      "h2Alt": "Kasymzhomart filming with a camera",
       "h3": "Video games",
       "h3Text": "One of my hobbies alongside sport and video.",
       "h3Alt": "A gaming setup",
@@ -293,7 +293,7 @@
     }
   },
   "plans": {
-    "title": "Future plans: Kasym Akhali, backend developer to be",
+    "title": "Future plans: Kasymzhomart Akhali, backend developer to be",
     "description": "Study and career plans of Kasymzhomart Akhali: backend skills, an internship at a strong Kazakh tech company, then remote work.",
     "hero": {
       "kicker": "Future plans",
@@ -314,7 +314,7 @@
       "titleMuted": "Study, internship, remote work.",
       "s1When": "Now",
       "s1Title": "Grow backend skills",
-      "s1Text": "Finish my degree at KBTU and go deeper into server-side development, databases and networks.",
+      "s1Text": "Finish my degree at KBTU and go deeper into server-side development in Java and Python, databases and networks.",
       "s2When": "Next",
       "s2Title": "Internship or first job",
       "s2Text": "Join a strong Kazakh tech company, Kaspi.kz for example, as an intern or junior developer.",
@@ -328,7 +328,7 @@
     }
   },
   "contact": {
-    "title": "Contact and privacy: write to Kasym Akhali",
+    "title": "Contact and privacy: write to Kasymzhomart Akhali",
     "description": "Send Kasymzhomart Akhali a message through a private form, and read how your message is stored.",
     "hero": {
       "kicker": "Contact",
@@ -379,15 +379,15 @@
     }
   },
   "notFound": {
-    "title": "Page not found: Kasym Akhali",
-    "description": "This page does not exist on Kasym Akhali's site.",
+    "title": "Page not found: Kasymzhomart Akhali",
+    "description": "This page does not exist on Kasymzhomart Akhali's site.",
     "kicker": "Error 404",
     "heading": "This page does not exist",
     "lead": "The address may have a typo, or the page has moved. Choose a language to go to the home page.",
     "home": "Go to the home page"
   },
   "root": {
-    "title": "Kasym Akhali: choose a language",
+    "title": "Kasymzhomart Akhali: choose a language",
     "lead": "Choose a language"
   }
 }

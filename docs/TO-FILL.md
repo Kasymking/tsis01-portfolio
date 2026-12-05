@@ -6,17 +6,16 @@
 
 ## Подтвердить
 
+Уже внесено: полное имя (Қасымжомарт / Касымжомарт / Kasymzhomart), монтаж в CapCut, бэкенд на Java и Python.
+
 | Что | Где (ключ) | Сейчас |
 |---|---|---|
-| Написание имени на казахском | `meta.siteName`, `home.hero.title` в kk.json | «Қасым Ахали», «Қасым» |
 | Официальное название лицея / филиал | `about.edu.schoolName`, `about.timeline.e3Title` | «Лицей «Білім-Инновация» (БИЛ)», Тараз |
 | Цифра «8 класс — первый сайт» на главной | `home.stats.s4`, `home.stats.s4Label` | 8 / «класс: тогда я сделал первый сайт» |
 | Формулировка «почему бэкенд» | `plans.statement.text` | собрана только из фактов content.md; перепиши своими словами, если хочешь |
 
 ## Дописать (сейчас нейтральный текст без деталей)
 
-- В какой программе монтируешь видео (Premiere Pro / CapCut / DaVinci Resolve): `projects.skills.mediaItems`, `activities.hobbies.h2Text`.
-- Какой бэкенд-стек изучаешь (Python / Go / Java …): `plans.road.s1Text`, `projects.skills.*`.
 - О чём был школьный сайт 8 класса: `projects.list.p1Text`.
 - Активности в университете (клубы, хакатоны, волонтёрство), если есть: можно добавить плитку в `activities.hobbies`.
 - LinkedIn / Telegram, если хочешь их публиковать: ссылки в `src/components/Footer.astro` и `src/pages/[lang]/contact.astro`.

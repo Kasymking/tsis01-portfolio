@@ -211,3 +211,13 @@ main section[id] { scroll-margin-top: calc(var(--nav, 72px) + 8px); }
   main > :is(section, .section):not(.hero, .section--hero) > :is(.wrap, .container), footer.closing > .wrap { flex: 1 0 auto; height: auto; min-height: 0; }
   footer.closing > .wrap { grid-template-rows: minmax(auto, 1fr) auto; }
 }
+
+/* the close's name is the full first name (11 letters, not the kit's 8): set smaller so it stays inside the .wrap */
+.close__word { font-size: clamp(48px, 11.5vw, 184px); }
+@media (max-width: 639px) { .close__word { font-size: clamp(30px, 12.5vw, 72px); } }
+
+/* phones up to 439px: the full first name no longer fits beside the tools and the menu button, so the mark alone
+   stands for it there (the name stays for screen readers) */
+@media (max-width: 439px) {
+  .nav__name { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+}
