@@ -1,9 +1,7 @@
-# Kasym Akhali: personal portfolio (TSIS #01)
+# Kasymzhomart Akhali: personal portfolio (TSIS #01)
 
 A personal website in Kazakh, Russian, English and Turkish for the course *Software Engineering*, TSIS #01
 "Vibe-Coded Personal Website". Author: Akhali Kasymzhomart, KBTU.
-
-**Public URL:** https://24b031661.freedev.app *(replace with the real InfinityFree subdomain after deploy)*
 
 ## Stack
 
