@@ -7,6 +7,7 @@
  */
 import fs from 'node:fs';
 import path from 'node:path';
+import crypto from 'node:crypto';
 
 interface Props {
   /** file name inside public/img/, e.g. "profile.webp" */
@@ -22,13 +23,16 @@ interface Props {
 }
 
 const { file, alt, mark = '', position = '50% 40%', priority = false, width = 1200, height = 1500 } = Astro.props;
-const exists = fs.existsSync(path.join(process.cwd(), 'public', 'img', file));
+const filePath = path.join(process.cwd(), 'public', 'img', file);
+const exists = fs.existsSync(filePath);
+// a content hash in the URL, so a replaced photo is fetched again despite the 30-day image cache
+const version = exists ? crypto.createHash('sha1').update(fs.readFileSync(filePath)).digest('hex').slice(0, 8) : '';
 const isDev = import.meta.env.DEV;
 ---
 {exists ? (
   <img
     class="frame__img"
-    src={`/img/${file}`}
+    src={`/img/${file}?v=${version}`}
     alt={alt}
     width={width}
     height={height}
