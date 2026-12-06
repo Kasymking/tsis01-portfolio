@@ -12,8 +12,8 @@
 | `profile.webp` | Главная, первый экран справа | вертикальное 4:5 | только ты | готово |
 | `armwrestling.webp` | Активности, блок «Спорт» | 4:3 | без других людей или с их согласия | **временное (Wikimedia Commons, CC BY-SA 4.0)** |
 | `hobby-football.webp` | Активности, плитка «Футбол» | вертикальное 3:4 | люди в кадре — только с согласия | **временное (CC BY 4.0)** |
-| `hobby-filming.webp` | Активности, плитка «Монтаж и съёмка» | вертикальное 3:4 | можно кадр из своего видео | **временное (CC BY-SA 4.0)** |
-| `hobby-games.webp` | Активности, плитка «Видеоигры» | вертикальное 3:4 | свой скриншот | **временное (CC BY 2.0)** |
+| `hobby-filming.webp` | Активности, плитка «Монтаж и съёмка» | вертикальное 3:4 | можно кадр из своего видео | готово: фото автора (таймлайн CapCut) |
+| `hobby-games.webp` | Активности, плитка «Видеоигры» | вертикальное 3:4 | свой скриншот | готово: фото автора (диски PlayStation) |
 | `certificate-web.webp` | Активности, плитка «Сертификат» | вертикальное 3:4 | **ID, ФИО-номер, QR и подписи закрыть** до загрузки | **пусто — нужно ваше фото** |
 | `project-health.webp` | Проекты, «Health-monitoring» | 16:9, скриншот | вымышленные пациенты, учебные нормы | скриншот автора |
 | `project-dium.webp` | Проекты, Dium | 16:9, скриншот | главная страница dium.kz, без личных данных | скриншот автора |
@@ -27,5 +27,3 @@
 Временные фото взяты с Wikimedia Commons под свободными лицензиями. По просьбе автора сайта строка с авторами убрана из футера (сайт смотрит только преподаватель); лицензии CC BY / CC BY-SA требуют указывать автора, поэтому при публичном показе лучше заменить фото своими. Авторы:
 - Tino.morales, CC BY-SA 4.0 — https://commons.wikimedia.org/wiki/File:%D0%9B%D0%B0%D0%BB%D0%B5%D1%82%D0%B8%D0%BD-%D0%9A%D1%80%D1%8B%D0%BB%D0%BE%D0%B2_PAL_Russia_CUP.jpg
 - Speedrunz, CC BY 4.0 — https://commons.wikimedia.org/wiki/File:Soccer_ball_on_grass.jpg
-- Jacek Halicki, CC BY-SA 4.0 — https://commons.wikimedia.org/wiki/File:2016_Operator_kamery_w_czasie_pracy.JPG
-- Shixart1985, CC BY 2.0 — https://commons.wikimedia.org/wiki/File:Dual_monitor_setup_in_a_gaming_room_with_keyboard_and_mouse_in_focus.jpg
