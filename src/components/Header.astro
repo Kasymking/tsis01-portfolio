@@ -37,7 +37,16 @@ const words = [
               <a href={localizedPath(lang, 'plans')}>{tr('nav.plans')}<span>{tr('nav.plansItemLine')}</span></a>
             </div>
             <a class="menu-card span-3 start-10" href={localizedPath(lang, 'about')}>
-              <div class="panel menu-panel" aria-hidden="true"><span class="menu-panel__route">Taraz → Almaty</span></div>
+              <div class="menu-panel" aria-hidden="true">
+                <svg class="menu-route" viewBox="0 0 320 150">
+                  <path class="menu-route__line" d="M52 98 C 120 40, 210 40, 268 82" pathLength="100" />
+                  <circle class="menu-route__dot" cx="52" cy="98" r="5" />
+                  <circle class="menu-route__dot menu-route__dot--end" cx="268" cy="82" r="7" />
+                  <circle class="menu-route__ring" cx="268" cy="82" r="7" />
+                  <text x="52" y="124" text-anchor="middle">{tr('nav.cityFrom')}</text>
+                  <text x="268" y="110" text-anchor="middle">{tr('nav.cityTo')}</text>
+                </svg>
+              </div>
               <span class="t-card">{tr('nav.aboutCardTitle')}</span>
               <span class="t-small muted">{tr('nav.aboutCardLine')}</span>
             </a>
@@ -61,7 +70,14 @@ const words = [
   </div>
 </header>
 <style>
-  .menu-panel { display: grid; place-items: end start; padding: var(--s-4); background:
-    radial-gradient(120% 90% at 10% 0%, color-mix(in oklab, var(--accent) 40%, transparent), transparent 65%), var(--surface); }
-  .menu-panel__route { font: 500 var(--t-small)/1 var(--font-mono); color: var(--ink); }
+  .menu-panel { aspect-ratio: 320 / 150; border-radius: var(--r-md, 14px); border: 1px solid var(--line, color-mix(in oklab, var(--ink) 12%, transparent));
+    background: radial-gradient(circle at 1px 1px, color-mix(in oklab, var(--ink) 14%, transparent) 1px, transparent 0) 0 0 / 14px 14px, var(--surface); overflow: hidden; }
+  .menu-route { width: 100%; height: 100%; display: block; }
+  .menu-route__line { fill: none; stroke: var(--accent); stroke-width: 2; stroke-dasharray: 1.5 2.5; stroke-linecap: round; }
+  .menu-route__dot { fill: var(--muted); }
+  .menu-route__dot--end { fill: var(--accent); }
+  .menu-route__ring { fill: none; stroke: var(--accent); stroke-width: 1.5; transform-origin: 268px 82px; animation: menu-ping 2.8s ease-out infinite; }
+  .menu-route text { font: 500 13px var(--font-mono); fill: var(--ink); }
+  @keyframes menu-ping { from { transform: scale(1); opacity: .8; } to { transform: scale(2.6); opacity: 0; } }
+  @media (prefers-reduced-motion: reduce) { .menu-route__ring { animation: none; opacity: 0; } }
 </style>
