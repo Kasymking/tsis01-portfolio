@@ -270,7 +270,7 @@
     "hero": {
       "kicker": "Activities and achievements",
       "title": "Armwrestling, football and filming",
-      "lead": "Outside of code I do sport and make videos. One sports title, three hobbies and one certificate, all listed below.",
+      "lead": "Outside of code I do sport and make videos. One sports title and three hobbies, all listed below.",
       "cta": "See the achievement",
       "f1": "Sport title",
       "f1v": "Candidate Master of Sport",
@@ -299,10 +299,7 @@
       "h2Alt": "CapCut timeline on my laptop at night",
       "h3": "Video games",
       "h3Text": "One of my hobbies alongside sport and video.",
-      "h3Alt": "My PlayStation game discs with a DualSense controller",
-      "h4": "Web layout certificate",
-      "h4Text": "From the course in 8th grade, shown with personal data hidden.",
-      "h4Alt": "Web layout course certificate with personal data hidden"
+      "h3Alt": "My PlayStation game discs with a DualSense controller"
     }
   },
   "plans": {

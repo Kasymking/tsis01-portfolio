@@ -270,7 +270,7 @@
     "hero": {
       "kicker": "Etkinlikler ve başarılar",
       "title": "Bilek güreşi, futbol ve video çekimi",
-      "lead": "Kod dışında spor yapıyor ve video çekiyorum. Bir spor unvanı, üç hobi ve bir sertifika, hepsi aşağıda.",
+      "lead": "Kod dışında spor yapıyor ve video çekiyorum. Bir spor unvanı ve üç hobi, hepsi aşağıda.",
       "cta": "Başarıyı gör",
       "f1": "Spor unvanı",
       "f1v": "Spor ustalığı adayı",
@@ -299,10 +299,7 @@
       "h2Alt": "Gece dizüstü bilgisayarımda CapCut zaman çizelgesi",
       "h3": "Video oyunları",
       "h3Text": "Spor ve videonun yanında hobilerimden biri.",
-      "h3Alt": "PlayStation oyun disklerim ve bir DualSense oyun kumandası",
-      "h4": "Web arayüz kodlama sertifikası",
-      "h4Text": "8. sınıftaki kurstan, kişisel bilgiler gizlenmiş olarak gösteriliyor.",
-      "h4Alt": "Kişisel bilgileri gizlenmiş web arayüz kodlama kursu sertifikası"
+      "h3Alt": "PlayStation oyun disklerim ve bir DualSense oyun kumandası"
     }
   },
   "plans": {

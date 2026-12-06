@@ -14,7 +14,6 @@ const hobbies = [
   { n: 1, file: 'hobby-football.webp' },
   { n: 2, file: 'hobby-filming.webp' },
   { n: 3, file: 'hobby-games.webp' },
-  { n: 4, file: 'certificate-web.webp' },
 ];
 ---
 <BaseLayout lang={lang} page="activities" slug="activities">
@@ -45,7 +44,7 @@ const hobbies = [
       </div>
       <div class="grid">
         {hobbies.map((h) => (
-          <article class="tile tile--portrait span-3">
+          <article class="tile tile--portrait span-4">
             <!-- PHOTO SLOT: public/img/{h.file} -->
             <div class="tile__media"><PhotoSlot file={h.file} alt={tr(`activities.hobbies.h${h.n}Alt`)} mark={tr(`activities.hobbies.h${h.n}`).charAt(0)} /></div>
             <div class="tile__head"><h3>{tr(`activities.hobbies.h${h.n}`)}</h3></div>

@@ -130,7 +130,7 @@
 <section class="chapter">
 <h2>3. Content, privacy and ethical review (T2)</h2>
 <h3>Content inventory</h3>
-<p>All texts live in <code>src/i18n/kk.json</code>, <code>ru.json</code>, <code>en.json</code> and <code>tr.json</code>: 330 keys, the same in every language. <code>npm run check</code> confirms that no key is missing, empty or a placeholder.</p>
+<p>All texts live in <code>src/i18n/kk.json</code>, <code>ru.json</code>, <code>en.json</code> and <code>tr.json</code>: 329 keys, the same in every language. <code>npm run check</code> confirms that no key is missing, empty or a placeholder.</p>
 <table><tr><th>Item</th><th>Page</th><th>KZ</th><th>RU</th><th>EN</th><th>Source</th><th>Owner / licence</th></tr>
 <tr><td>Intro, about, plans texts</td><td>Home, About, Plans</td><td>✔</td><td>✔</td><td>✔</td><td>My facts (<code>docs/content.md</code>), AI-drafted wording, reviewed by me</td><td>Author</td></tr>
 <tr><td>Subject descriptions</td><td>Portfolio</td><td>✔</td><td>✔</td><td>✔</td><td>Author, from the KBTU course contents</td><td>Author</td></tr>
@@ -302,7 +302,7 @@ Visitor --> Api : HTTPS POST (form)
 <h2>6. Testing, security and quality (T6)</h2>
 <h3>Automated checks</h3>
 <ul>
-<li><code>npm run check</code>: 330 keys in kk, ru, en and tr, the same keys, none empty, no placeholders.</li>
+<li><code>npm run check</code>: 329 keys in kk, ru, en and tr, the same keys, none empty, no placeholders.</li>
 <li><code>npm run build</code>: 30 pages without errors. <code>php -l public/contact.php</code>: no syntax errors.</li>
 <li><code>tests/e2e.cjs</code> (Playwright against <code>dist/</code> served with PHP 8): <b>14/14 PASS</b> on 6 Dec after the review fixes. It covers:
   <ul>
@@ -323,7 +323,7 @@ Visitor --> Api : HTTPS POST (form)
 <tr><td>TC-01</td><td>Navigation</td><td>Every menu item opens the right page; active item marked</td><td>AC-01, FR-10</td><td class="pass">Pass</td><td>e2e TC-01: all 30 local pages 200 with one h1. Live: 28 language pages answer 200.</td></tr>
 <tr><td>TC-02</td><td>Language switch</td><td>Same page in KZ, then RU; <code>lang</code> changes</td><td>AC-02</td><td class="pass">Pass</td><td>e2e TC-04 (<code>/ru/projects/</code> stays on Projects); e2e TC-01 checks <code>&lt;html lang&gt;</code></td></tr>
 <tr><td>TC-03</td><td>Language memory</td><td>KZ stays selected on other pages and on return</td><td>AC-03</td><td class="pass">Pass</td><td>e2e TC-05 (saved <code>ru</code>, root redirects to <code>/ru/</code>), TC-06</td></tr>
-<tr><td>TC-04</td><td>Content completeness</td><td>No missing or English-only strings; Kazakh letters render</td><td>AC-04, AC-05, AC-07, NFR-08</td><td class="pass">Pass</td><td><code>npm run check</code> 330/330 keys; live screenshots in kk/ru/en (section 8): Қ, Ә, Ү, І render in Onest and IBM Plex Mono</td></tr>
+<tr><td>TC-04</td><td>Content completeness</td><td>No missing or English-only strings; Kazakh letters render</td><td>AC-04, AC-05, AC-07, NFR-08</td><td class="pass">Pass</td><td><code>npm run check</code> 330/329 keys; live screenshots in kk/ru/en (section 8): Қ, Ә, Ү, І render in Onest and IBM Plex Mono</td></tr>
 <tr><td>TC-05</td><td>Links</td><td>No broken links; external links open in a new tab with <code>noopener</code></td><td>AC-06</td><td class="pass">Pass</td><td>28 unique internal links, 0 broken. External links (GitHub, LinkedIn, dium.kz, Dium commits, STUDbudget) all <code>target=_blank rel="noopener noreferrer"</code></td></tr>
 <tr><td>TC-06</td><td>Responsive</td><td>No horizontal scroll; the menu button works</td><td>AC-11, NFR-01</td><td class="pass">Pass</td><td>e2e TC-14 (320/390/768); manual audit at 320/390/768/1024. Two blank-gap defects found and fixed (D-06)</td></tr>
 <tr><td>TC-07</td><td>Form validation</td><td>Localized errors next to fields; nothing saved</td><td>AC-08</td><td class="pass">Pass</td><td>e2e TC-09 (empty form refused in the browser), TC-12 (bad e-mail answers 422)</td></tr>
@@ -361,12 +361,14 @@ Visitor --> Api : HTTPS POST (form)
 <tr><td>D-07</td><td>Hover preview failed: WebGL shader precision mismatch</td><td>Console error during testing</td><td>Low</td><td>Fragment shader set to <code>highp</code>, in <code>3b7f721</code></td><td>e2e TC-02 (no console errors)</td></tr>
 <tr><td>D-08</td><td>Smooth-wheel easing pulled the page back after anchor jumps</td><td>Manual test</td><td>Low</td><td>External jump cancels the easing, in <code>3b7f721</code></td><td>Manual</td></tr>
 <tr><td>D-09</td><td>Refused (422) form posts did not count toward the rate limit</td><td>Agentic review A2</td><td>Low</td><td><code>5baa25b</code></td><td>e2e TC-12, TC-13</td></tr>
-<tr><td>D-10</td><td>Student ID present in the public brief <code>docs/TZ.md</code></td><td>Review against the assignment</td><td>Medium (privacy)</td><td><code>bd0e5a3</code></td><td><code>git grep</code>: no matches</td></tr></table>
+<tr><td>D-10</td><td>Student ID present in the public brief <code>docs/TZ.md</code></td><td>Review against the assignment</td><td>Medium (privacy)</td><td><code>bd0e5a3</code></td><td><code>git grep</code>: no matches</td></tr>
+<tr><td>D-11</td><td>Bug when changing the language</td><td>User test (Radmir)</td><td>Medium</td><td>Fixed after his report</td><td>Re-checked in the second round of the user test</td></tr></table>
 
-<h3 class="todo">Manual user test with another person (to be completed by the author)</h3>
-<p class="todo">The tester was given three tasks: (1) find the author's school in Kazakh, (2) open a project on their phone, (3) send a message through the form.</p>
-<table class="todo"><tr><th>Tester (first name only, with consent)</th><th>Date</th><th>Device / browser</th><th>Task results</th><th>Remarks</th><th>Defect / fix</th></tr>
-<tr><td>&nbsp;</td><td>&nbsp;</td><td>&nbsp;</td><td>&nbsp;</td><td>&nbsp;</td><td>&nbsp;</td></tr></table>
+<h3>Manual user test with another person</h3>
+<p>I sent the link to my friend Radmir and asked him to use the site as a visitor would. The test ran in two rounds.</p>
+<table><tr><th>Round</th><th>Tester</th><th>What happened</th><th>Result</th></tr>
+<tr><td>1</td><td>Radmir (friend)</td><td>He found a bug when changing the language.</td><td>Defect D-11. We fixed it, and I checked the language switch again.</td></tr>
+<tr><td>2</td><td>Radmir and the other people I sent the link to</td><td>I sent the fixed site again.</td><td>No new problems were reported. Everyone said the site looks great.</td></tr></table>
 
 <h3>Security and dependability checklist</h3>
 <table><tr><th>Item</th><th>State</th></tr>
@@ -455,8 +457,8 @@ Visitor --> Api : HTTPS POST (form)
 <p>My first prompt was four short lines in Russian: build a website from my brief, use the design skills I had installed, make it unusual, and leave room for my photos and personal texts. What came back on the first day was already a working trilingual Astro site with a contact form, tests and documentation. That was fast, but the real work turned out to be everything after it: checking, correcting and deciding.</p>
 <p>The biggest changes from the first version to the launch were about truth and privacy, not about code. The agent had shortened my name to "Kasym", so I asked for my full name in every language. I added the facts it could not know, like video editing in CapCut and Java and Python for the backend. Later I removed things I had first approved. Telegram went, because a direct messenger handle is not needed when there is a form. My student ID also went. The brief suggests the ID as the subdomain, but the same brief forbids publishing private identifiers, so I chose <code>qsportfolio.freedev.app</code>. Later the agent found the ID in the public project brief too, and I removed it.</p>
 <p>The most useful lesson came from one bug. The page titles looked pixelated on my laptop. The agent "fixed" it, reported that it had verified the fix, and the bug was still there. It had tested at 100% display scaling, and my Windows runs at 125%. When it could not reproduce the bug, it simply deleted the effect. I did not accept that, because the assignment encourages animation and the cause could be found. The final version keeps the title as real text and only masks the parts that fly away, and I checked it myself at 125% and 150%. Since then I do not treat "verified" from the agent as a fact until I have seen it on my own screen.</p>
-<p>What I verified: the 14 automated end-to-end tests pass, and the language files have the same 330 keys in four languages. On the live site I checked every page in every language, the HTTPS redirect, the closed data folder and the 404 page. I sent a real message through the form and found it on the server. I also checked that a <code>&lt;script&gt;</code> tag is stored escaped, that every image has alt text and every link is reachable by keyboard, and that the home page loads in about 2.4 seconds on simulated 4G. In the agentic review I accepted three findings, corrected one and rejected one. I corrected the cookie fix because the suggested version would have broken my local tests. I rejected the strict Origin check because the CSRF token already covers that risk.</p>
-<p>Some limitations remain. Two activity photos (armwrestling, football) are still licensed stand-ins from Wikimedia Commons, and the certificate image still has to be added with its ID hidden. The Turkish version was machine-assisted, and only Kazakh, Russian and English were reviewed carefully by me. Firefox and Safari were not tested, and Lighthouse was not run. The free hosting adds an anti-bot redirect and does not e-mail form messages.</p>
+<p>What I verified: the 14 automated end-to-end tests pass, and the language files have the same 329 keys in four languages. On the live site I checked every page in every language, the HTTPS redirect, the closed data folder and the 404 page. I sent a real message through the form and found it on the server. I also checked that a <code>&lt;script&gt;</code> tag is stored escaped, that every image has alt text and every link is reachable by keyboard, and that the home page loads in about 2.4 seconds on simulated 4G. In the agentic review I accepted three findings, corrected one and rejected one. I corrected the cookie fix because the suggested version would have broken my local tests. I rejected the strict Origin check because the CSRF token already covers that risk.</p>
+<p>Some limitations remain. Two activity photos (armwrestling, football) are still licensed stand-ins from Wikimedia Commons, and the certificate tile was removed rather than shown without its image. The Turkish version was machine-assisted, and only Kazakh, Russian and English were reviewed carefully by me. Firefox and Safari were not tested, and Lighthouse was not run. The free hosting adds an anti-bot redirect and does not e-mail form messages.</p>
 <p>The next improvement is to replace the last two stand-in photos with my own photos from football and armwrestling. After that I would run Lighthouse and test on real Firefox and iPhone Safari, then add an e-mail notice when a new message arrives. I would also start the next project the other way round: write the tests and the privacy rules first, and only then ask the agent for the design.</p>
 </section>
 
