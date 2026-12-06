@@ -30,7 +30,7 @@
   <table style="width:auto;margin-top:18px">
     <tr><th>Public HTTPS URL</th><td>https://qsportfolio.freedev.app/</td></tr>
     <tr><th>Repository</th><td>https://github.com/Kasymking/tsis01-portfolio</td></tr>
-    <tr><th>Final commit</th><td><code>93f73e74260945fa1db0b840229528fd8c1d93c2</code>, tag <code>v1.3</code></td></tr>
+    <tr><th>Final commit</th><td><code>58d3e39b5cd078c5e7fe3aabb3326339554f93ec</code>, tag <code>v1.4</code></td></tr>
     <tr><th>Launch date</th><td>6 December 2026</td></tr>
     <tr><th>Languages</th><td>Kazakh, Russian, English (required) + Turkish (optional)</td></tr>
     <tr><th>Stack</th><td>Astro 5, Tailwind CSS 4, TypeScript, one PHP file; InfinityFree hosting</td></tr>
@@ -123,7 +123,7 @@
 <tr><td>#02 Design</td><td>Sitemap, wireframes, UML, i18n plan</td><td>Path-based i18n chosen over runtime JSON swapping (DD-02). One PHP endpoint instead of a third-party form service (DD-03).</td></tr>
 <tr><td>#03 Prototype (Iteration 1, 5 Dec)</td><td>First working version: 9 commits <code>41680df</code>…<code>9b431b6</code>, 14/14 tests</td><td>Full first name used, and CapCut, Java and Python added from my facts. My own profile photo added. The Kazakh glyph defect fixed (font change). <b>Turkish added</b>: B-13 moved from Won't to Could, because a 4th language was cheap with path-based i18n.</td></tr>
 <tr><td>#04 Quality (Iteration 2, 5–6 Dec)</td><td>Traceability, tests, defects, agentic review</td><td>Motion layer and project screenshots added. Pixel-title bug fixed properly after a failed first attempt. Telegram removed for privacy. Blank gaps on phones and tablets fixed. Review fixes <code>5baa25b</code>. Student ID removed from the public brief <code>bd0e5a3</code>.</td></tr>
-<tr><td>#05 Launch (6 Dec)</td><td>Public URL, evidence, reflection</td><td>Subdomain chosen without the student ID (DD-06). Deployed (<code>v1.0</code>), redeployed after the review (<code>v1.1</code>), then with my own hobby photos (<code>v1.2</code>) and the route graphic in the About menu (<code>v1.3</code>). Live form verified.</td></tr></table>
+<tr><td>#05 Launch (6 Dec)</td><td>Public URL, evidence, reflection</td><td>Subdomain chosen without the student ID (DD-06). Deployed (<code>v1.0</code>), redeployed after the review (<code>v1.1</code>), then with my own hobby photos (<code>v1.2</code>) and the route graphic in the About menu (<code>v1.3</code>), then without the empty certificate tile (<code>v1.4</code>). Live form verified.</td></tr></table>
 </section>
 
 <!-- ============================================================ 3 -->
@@ -282,7 +282,7 @@ Visitor --> Api : HTTPS POST (form)
 оставь место для моих фотографий, тексты которые требует мои данные и тд, я потом дополню их</pre>
 <p class="muted">Translation: "I need a website, here is the brief. Use all the skills downloaded from GitHub. The site should be very unusual. Leave room for my photos and for the texts that need my data; I will fill them in later."</p>
 <p><b>First usable output:</b> 9 commits <code>41680df</code>…<code>9b431b6</code>. They contain the Astro project with i18n routing, the kk/ru/en dictionaries with a key-parity check, the layout, header, switcher, theme toggle and footer, all 7 pages and the 404 page, <code>contact.php</code> with CSRF, honeypot, rate limit and escaping, the e2e tests, the UML, the README and AGENTS.md. The full exchange is in 03_AI_Evidence.pdf, exchange 1.</p>
-<p><b>Repository:</b> https://github.com/Kasymking/tsis01-portfolio, more than 30 meaningful commits, tags <code>v1.0</code> to <code>v1.3</code>.</p>
+<p><b>Repository:</b> https://github.com/Kasymking/tsis01-portfolio, more than 30 meaningful commits, tags <code>v1.0</code> to <code>v1.4</code>.</p>
 <ul>
 <li><b>Instruction files:</b> <code>README.md</code> covers the stack, commands, deploy, structure, the language switch, privacy, licences and AI use. <code>AGENTS.md</code> (with <code>CLAUDE.md</code> pointing to it) covers the scope, stack, commands, folder structure, code conventions and the acceptance criteria AC-01..AC-12.</li>
 <li><b>Semantic HTML:</b> one <code>h1</code> per page, landmarks (<code>header</code>, <code>nav</code>, <code>main</code>, <code>footer</code>), labelled form fields, and a skip link.</li>
@@ -378,7 +378,7 @@ Visitor --> Api : HTTPS POST (form)
 <tr><td>Secret handling</td><td>No passwords or tokens in code or history. The FTP and hosting passwords stay in my password manager. <code>data/</code>, <code>.env</code> and the upload zip are git-ignored.</td></tr>
 <tr><td>Authentication</td><td>Not used (out of scope), so there is no login to attack.</td></tr>
 <tr><td>Graceful failure</td><td>Custom 404 in every language. The form shows a friendly localized error if the server cannot save (500), and keeps the typed text. PHP errors are never printed.</td></tr>
-<tr><td>Backup</td><td>GitHub repository and tags <code>v1.0</code> to <code>v1.3</code>, the local copy, and release zips of <code>dist/</code>.</td></tr></table>
+<tr><td>Backup</td><td>GitHub repository and tags <code>v1.0</code> to <code>v1.4</code>, the local copy, and release zips of <code>dist/</code>.</td></tr></table>
 </section>
 
 <!-- ============================================================ 7 -->
@@ -422,7 +422,7 @@ Visitor --> Api : HTTPS POST (form)
   <li>HTTP redirects to HTTPS;</li>
   <li>the 4G performance measurement passed.</li>
   </ul></li>
-<li>Tagged the release: <code>v1.0</code> (<code>3a585fc</code>, first upload), and <code>v1.1</code> (<code>f42136c</code>, after the review fixes, redeployed and re-checked), <code>v1.2</code> (<code>afb1a6e</code>, my own photos) and <code>v1.3</code> (<code>93f73e7</code>, route graphic). Each release was redeployed and checked on the live site, and the zips of all releases are kept.</li>
+<li>Tagged the release: <code>v1.0</code> (<code>3a585fc</code>, first upload), and <code>v1.1</code> (<code>f42136c</code>, after the review fixes, redeployed and re-checked), <code>v1.2</code> (<code>afb1a6e</code>, my own photos) <code>v1.3</code> (<code>93f73e7</code>, route graphic) and <code>v1.4</code> (<code>58d3e39</code>, certificate tile removed). Each release was redeployed and checked on the live site, and the zips of all releases are kept.</li>
 </ol>
 <table><tr><th>Public URL</th><td>https://qsportfolio.freedev.app/</td></tr>
 <tr><th>Final commit</th><td><code>f42136c353965560513cf6904a4347bb327585cf</code> (tag <code>v1.1</code>)</td></tr>
